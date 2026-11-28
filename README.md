@@ -1,9 +1,7 @@
 # DockLauncher
 
 <div align="center">
-  <a href="https://whiptheer.github.io/DockLauncher/">
-    <img src="docs/assets/docklauncher-hero.svg" alt="DockLauncher: launch, switch, and arrange your Mac apps with keyboard shortcuts." width="920">
-  </a>
+  <img src="docs/assets/docklauncher-icon.png" alt="DockLauncher app icon" width="144">
   <p><strong>Your Dock, one shortcut away.</strong><br>Launch, switch, and arrange your Mac apps from anywhere.</p>
   <p><a href="https://whiptheer.github.io/DockLauncher/">Website</a> · <a href="https://github.com/Whiptheer/DockLauncher/releases/latest">Download</a> · <a href="#installation">Installation</a></p>
 </div>

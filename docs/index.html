@@ -8,16 +8,16 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="DockLauncher — Your Dock, one shortcut away">
     <meta property="og:description" content="Launch, switch, and arrange your Mac apps from anywhere.">
-    <meta property="og:image" content="https://whiptheer.github.io/DockLauncher/assets/docklauncher-hero.svg">
+    <meta property="og:image" content="https://whiptheer.github.io/DockLauncher/assets/docklauncher-icon.png">
     <title>DockLauncher — Your Dock, one shortcut away</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/docklauncher-icon.png" type="image/png">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body id="top">
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="DockLauncher home">
-          <img src="assets/favicon.svg" width="36" height="36" alt="">
+          <img src="assets/docklauncher-icon.png" width="36" height="36" alt="">
           <span>DockLauncher</span>
         </a>
         <div class="nav-links">
@@ -44,8 +44,24 @@
           </div>
         </div>
         <div class="hero-art">
-          <img src="assets/docklauncher-hero.svg" alt="DockLauncher app switcher preview showing Finder, Safari, Code Editor, and Browser with their number shortcuts.">
-          <div class="art-caption"><span class="caption-pulse"></span> Your apps, right where you need them</div>
+          <div class="product-visual">
+            <div class="visual-grid" aria-hidden="true"></div>
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="visual-ring visual-ring-outer" aria-hidden="true"></div>
+            <div class="visual-ring visual-ring-inner" aria-hidden="true"></div>
+            <img class="product-icon" src="assets/docklauncher-icon.png" alt="DockLauncher app icon">
+            <div class="shortcut-float shortcut-float-top">
+              <span class="shortcut-float-label">OPEN AN APP</span>
+              <span class="shortcut-float-keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>1</kbd></span>
+              <span class="shortcut-float-name">Finder</span>
+            </div>
+            <div class="shortcut-float shortcut-float-bottom">
+              <span class="shortcut-float-label">ARRANGE A WINDOW</span>
+              <span class="shortcut-float-keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>←</kbd></span>
+              <span class="shortcut-float-name">Snap left</span>
+            </div>
+            <p class="visual-note">Real shortcuts. Your Dock order.</p>
+          </div>
         </div>
       </section>
 
@@ -149,7 +165,7 @@ brew install --cask docklauncher</code></pre>
 
     <footer class="site-footer">
       <div class="shell footer-content">
-        <a class="brand footer-brand" href="#top"><img src="assets/favicon.svg" width="30" height="30" alt=""><span>DockLauncher</span></a>
+        <a class="brand footer-brand" href="#top"><img src="assets/docklauncher-icon.png" width="30" height="30" alt=""><span>DockLauncher</span></a>
         <p>Made for macOS. Designed to stay out of your way.</p>
         <div class="footer-links"><a href="https://github.com/Whiptheer/DockLauncher">GitHub</a><a href="https://github.com/Whiptheer/DockLauncher/releases">Releases</a><a href="https://github.com/Whiptheer/DockLauncher/issues">Support</a></div>
         <span class="copyright">© 2026 DockLauncher</span>

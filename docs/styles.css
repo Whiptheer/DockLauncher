@@ -107,7 +107,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.eyebrow-dot, .caption-pulse {
+.eyebrow-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -174,9 +174,22 @@ h1 span, h2 span {
 .hero-meta i { width: 3px; height: 3px; border-radius: 50%; background: #59667b; }
 
 .hero-art { position: relative; min-width: 0; }
-.hero-art img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 17px; box-shadow: 0 34px 90px rgba(0,0,0,.24); }
-.art-caption { display: flex; align-items: center; gap: 8px; position: absolute; right: 2%; bottom: -19px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 30px; background: #172131; color: #bdc7d7; font-size: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
-.caption-pulse { width: 6px; height: 6px; }
+.product-visual { position: relative; display: grid; min-height: 430px; place-items: center; overflow: hidden; border: 1px solid rgba(209,220,241,.12); border-radius: 22px; background: radial-gradient(ellipse at 50% 46%, rgba(80,121,212,.18), transparent 49%), linear-gradient(145deg, #1a2435, #101724 72%); }
+.visual-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(190,207,239,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(190,207,239,.045) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
+.visual-glow { position: absolute; width: 245px; height: 245px; border-radius: 50%; background: rgba(91,140,255,.19); filter: blur(55px); }
+.visual-ring { position: absolute; left: 50%; top: 46%; border: 1px solid rgba(157,186,244,.12); border-radius: 50%; transform: translate(-50%, -50%); }
+.visual-ring-outer { width: 355px; height: 355px; }
+.visual-ring-inner { width: 290px; height: 290px; border-color: rgba(157,186,244,.09); }
+.product-icon { position: relative; z-index: 1; display: block; width: 205px; height: 205px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(0,0,0,.38)); }
+.shortcut-float { position: absolute; z-index: 2; display: grid; grid-template-columns: 1fr auto; min-width: 210px; align-items: center; gap: 7px 12px; padding: 12px 14px; border: 1px solid rgba(209,220,241,.16); border-radius: 11px; background: rgba(22,31,46,.94); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.shortcut-float-top { top: 54px; right: 14px; }
+.shortcut-float-bottom { bottom: 60px; left: 12px; }
+.shortcut-float-label { grid-column: 1 / -1; color: #8493aa; font-size: 8px; font-weight: 720; letter-spacing: .13em; }
+.shortcut-float-keys { display: inline-flex; gap: 4px; }
+.shortcut-float-keys kbd { min-width: 22px; height: 22px; padding: 0 4px; font-size: 10px; }
+.shortcut-float-keys kbd:last-child { border-color: rgba(91,140,255,.44); background: rgba(91,140,255,.18); color: #c5d6ff; }
+.shortcut-float-name { color: #dce4f2; font-size: 11px; font-weight: 600; }
+.visual-note { position: absolute; bottom: 19px; margin: 0; color: #8e9bb0; font-size: 10px; letter-spacing: .025em; }
 
 .trust-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
 .trust-items { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
@@ -253,7 +266,7 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 70px; }
   .hero-copy { max-width: 640px; }
   .hero-art { width: min(100%, 700px); justify-self: center; }
-  .hero-art img { width: 100%; margin-left: 0; }
+  .product-visual { min-height: 390px; }
   .shortcut-layout { grid-template-columns: 1fr; gap: 38px; }
   .shortcut-layout .section-heading { max-width: 620px; }
 }
@@ -272,7 +285,14 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .hero-description { font-size: 14px; }
   .hero-actions .button { flex: 1; padding-inline: 10px; font-size: 11px; }
   .hero-meta { gap: 7px; font-size: 9px; }
-  .art-caption { right: 0; bottom: -17px; font-size: 9px; }
+  .product-visual { min-height: 350px; }
+  .product-icon { width: 170px; height: 170px; }
+  .visual-ring-outer { width: 290px; height: 290px; }
+  .visual-ring-inner { width: 240px; height: 240px; }
+  .shortcut-float { min-width: 177px; padding: 9px 11px; }
+  .shortcut-float-top { top: 30px; right: 8px; }
+  .shortcut-float-bottom { bottom: 45px; left: 8px; }
+  .visual-note { bottom: 13px; font-size: 9px; }
   .trust-items { display: grid; grid-template-columns: 1fr 1fr; min-height: 90px; gap: 4px 12px; padding-block: 15px; }
   .trust-items span { font-size: 10px; }
   .section { padding-block: 78px; }
