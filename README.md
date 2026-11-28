@@ -1,31 +1,36 @@
 # DockLauncher
 
-Launch apps from your Dock with a global keyboard shortcut. DockLauncher keeps a compact menu bar icon and works on macOS 11 or later without Accessibility permissions.
+Launch apps from your Dock with a global keyboard shortcut. DockLauncher keeps a compact menu bar icon and works on macOS 11 or later.
 
 ## Features
 
 - **10 global shortcuts**: the default combination is **⌘⌥1** through **⌘⌥9**, plus **⌘⌥0**.
 - **Dock-aware app order**: Finder is first, followed by pinned Dock apps in Dock order.
 - **Active app indicators**: running apps outside the Dock fill the remaining shortcut slots.
-- **Option + click to quit**: hold Option while clicking the menu bar icon, then choose Quit.
-- **Floating shortcut menu / hold-to-peek HUD**: hold the configured modifier combination for about half a second to open the floating app menu. By default, hold **⌘⌥**. Release the modifiers to close it.
+- **Option + click to quit**: hold Option and click a running app in the menu bar app list.
+- **Floating shortcut menu / hold-to-peek HUD**: hold the configured modifier combination for 0.45 seconds by default to open the floating app menu; adjust the delay from 0.1 to 1.5 seconds in Preferences. By default, hold **⌘⌥**. Release the modifiers to close it.
 - **Clickable floating app icons**: click an icon while holding **⌘ + Option** to activate the app exactly as if you had typed its number shortcut.
 - **Finder-aware behavior**: pressing the Finder shortcut hides an active Finder window, and pressing it again restores that window without opening an unnecessary duplicate.
+- **Window snapping**: use the configured modifier combination plus an arrow to snap left/right, maximize up, or restore/minimize down. Add **Shift** to move the active window to an adjacent display; if the configured modifiers already include Shift, add **Control** instead.
+- **Window control**: macOS requests Accessibility access before DockLauncher resizes, minimizes or moves windows in other apps.
+- **Feature switches**: independently enable or disable app shortcuts, windowless-app reopening, window snapping, display movement, the hold-to-peek menu, Option-click to quit, and Finder-specific behavior in Preferences.
 - **Preferences**: choose the shortcut combination, exclude apps, ignore Finder, reorder apps, or reset to Dock order.
+- **Settings backup**: preferences are backed up in your user Library's Application Support folder and restored when the app's normal preferences are missing.
 - **8 languages**: English, French, Spanish, German, Japanese, Simplified Chinese, Portuguese and Russian.
 - **Universal build**: arm64 and x86_64 in one app bundle.
 - **Liquid Glass interface** with an AppKit fallback.
-- **No Accessibility permission** and no automation/AppleScript dependency.
+- macOS may request Accessibility and Automation consent for window control and app reopening.
 
 ## Installation
 
 ### From a release
 
-1. Download `DockLauncher-v2.0.1.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
-2. Unzip it and move `DockLauncher.app` to `/Applications`.
-3. On the first launch, macOS may open Privacy & Security instead of launching the app because the release uses an ad-hoc signature.
-4. Open **System Settings > Privacy & Security**, then click **Open Anyway** for DockLauncher.
-5. Optionally add it to **System Settings > General > Login Items**.
+1. Download `DockLauncher-v2.1.0.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
+2. Unzip it and move `DockLauncher.app` to `/Applications`, replacing the previous copy when updating.
+3. Launch DockLauncher from `/Applications` rather than from the ZIP, Downloads folder or a temporary extracted folder. macOS permissions are associated with the app's location and signature, so launching a different copy may require granting permissions again.
+4. On the first launch, macOS may open Privacy & Security instead of launching the app because the release uses an ad-hoc signature.
+5. Open **System Settings > Privacy & Security**, then click **Open Anyway** for DockLauncher.
+6. Optionally add it to **System Settings > General > Login Items**.
 
 ### From source
 
@@ -43,17 +48,20 @@ The script creates a universal `DockLauncher.app`, signs it ad-hoc and installs 
 ## Usage
 
 - Press the configured modifier combination plus a number to activate the app in that slot.
-- Hold the configured modifier combination for about half a second to open the floating app menu. By default, hold **⌘⌥**; the menu closes when the modifiers are released. You can change the combination in Preferences.
+- Press the configured modifier combination plus **Left/Right Arrow** to snap the active window to that half of the screen; **Up** restores minimized windows first, otherwise it maximizes the active window, and **Down** restores it or minimizes it. Add **Shift** to move it to an adjacent display.
+- Hold the configured modifier combination to open the floating app menu. The default delay is 0.45 seconds and can be adjusted from 0.1 to 1.5 seconds in Preferences. By default, hold **⌘⌥**; the menu closes when the modifiers are released.
 - With **⌘ + Option** held, click an app icon in the floating menu to perform the same action as typing that app's number shortcut.
 - Use the menu bar icon to open Preferences, change the language or quit.
 - In Preferences, drag rows to reorder apps or reset the app order to the Dock order.
 - Enable **Ignore Finder** to remove Finder from the shortcut list.
 
-No Accessibility, Automation, AppleScript or Apps Management permission is requested.
+DockLauncher does not request Apps Management permission. macOS may request Accessibility permission for window control, restoring minimized windows and reopening windowless apps, and Automation consent for the standard app-reopen event.
+
+Preferences are stored by macOS and backed up to `~/Library/Application Support/DockLauncher/UserPreferences.plist`. The backup is used only to restore preference values missing from UserDefaults; it does not overwrite existing settings.
 
 ## Privacy and security
 
-DockLauncher uses `NSRunningApplication`, `NSWorkspace` and window information from `CGWindowListCopyWindowInfo` only. It does not install an event tap, collect keystrokes, access Accessibility APIs or make network requests.
+DockLauncher uses `NSRunningApplication`, `NSWorkspace`, window information from `CGWindowListCopyWindowInfo`, the standard macOS app-reopen event, Accessibility APIs and targeted Command+N keystrokes as a fallback for apps that do not reopen a window themselves. It does not install an event tap, collect keystrokes or make network requests.
 
 ## Repository contents
 
@@ -69,8 +77,9 @@ DockLauncher uses `NSRunningApplication`, `NSWorkspace` and window information f
 
 ## Uninstalling
 
-Quit DockLauncher from its menu and move `DockLauncher.app` to the Trash. To remove saved settings:
+Quit DockLauncher from its menu and move `DockLauncher.app` to the Trash. To remove saved settings and their backup:
 
 ```bash
 defaults delete com.noam.docklauncher
+rm -rf "$HOME/Library/Application Support/DockLauncher"
 ```

@@ -1,10 +1,56 @@
 import Cocoa
 import Carbon
+import ApplicationServices
 
 struct ModifierOption {
     let title: String
     let symbols: String
     let flags: UInt32
+}
+
+private enum WindowShortcutAction: UInt32 {
+    case snapLeft = 100
+    case snapRight
+    case snapUp
+    case snapDown
+    case moveLeft = 110
+    case moveRight
+    case moveUp
+    case moveDown
+}
+
+private enum FeaturePreference: Int, CaseIterable {
+    case appShortcuts
+    case windowlessReopening
+    case windowSnapping
+    case displayMovement
+    case peekMenu
+    case optionClickQuit
+    case finderHandling
+
+    var defaultsKey: String {
+        switch self {
+        case .appShortcuts: return "enableAppShortcuts"
+        case .windowlessReopening: return "enableWindowlessReopening"
+        case .windowSnapping: return "enableWindowSnapping"
+        case .displayMovement: return "enableDisplayMovement"
+        case .peekMenu: return "enablePeekMenu"
+        case .optionClickQuit: return "enableOptionClickQuit"
+        case .finderHandling: return "enableFinderHandling"
+        }
+    }
+
+    var titleKey: String {
+        switch self {
+        case .appShortcuts: return "Enable app number shortcuts"
+        case .windowlessReopening: return "Open apps with no windows"
+        case .windowSnapping: return "Enable window snapping"
+        case .displayMovement: return "Enable moving windows between displays"
+        case .peekMenu: return "Enable hold-to-peek app menu"
+        case .optionClickQuit: return "Enable Option-click to quit"
+        case .finderHandling: return "Enable special Finder behavior"
+        }
+    }
 }
 
 let modifierOptions: [ModifierOption] = [
@@ -78,18 +124,40 @@ final class PeekAppView: NSView {
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewDataSource, NSTableViewDelegate {
     var hotKeyRefs: [EventHotKeyRef?] = []
     var eventHandlerRef: EventHandlerRef?
+    var restoreFrames: [CFHashCode: CGRect] = [:]
     var statusItem: NSStatusItem!
     let settingsMenu = NSMenu()
     var globalFlagsMonitor: Any?
     var localFlagsMonitor: Any?
     var peekTimer: DispatchWorkItem?
     var peekPanel: NSPanel?
+    private var settingsBackupWorkItem: DispatchWorkItem?
+    private var peekDelaySlider: NSSlider?
+    private var peekDelayValueLabel: NSTextField?
+    private let persistedPreferenceKeys = [
+        "modifierIndex",
+        "peekDelay",
+        "enableAppShortcuts",
+        "enableWindowlessReopening",
+        "enableWindowSnapping",
+        "enableDisplayMovement",
+        "enablePeekMenu",
+        "enableOptionClickQuit",
+        "enableFinderHandling",
+        "ignoreFinder",
+        "language",
+        "excludedAppPaths",
+        "customOrder"
+    ]
 
     // Fenêtre de préférences
     var settingsWindow: NSWindow?
     var shortcutPopup: NSPopUpButton?
     var languagePopup: NSPopUpButton?
     var finderCheckbox: NSButton?
+    private var finderShortcutHintLabel: NSTextField?
+    private var featureCheckboxes: [FeaturePreference: NSButton] = [:]
+    private var featureShortcutHintLabels: [FeaturePreference: NSTextField] = [:]
     var orderTable: NSTableView?
     var prefApps: [URL] = []
 
@@ -115,6 +183,29 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         }
     }
 
+    private var peekDelay: TimeInterval {
+        get {
+            guard UserDefaults.standard.object(forKey: "peekDelay") != nil else { return 0.45 }
+            return min(max(UserDefaults.standard.double(forKey: "peekDelay"), 0.1), 1.5)
+        }
+        set {
+            let steppedValue = (newValue / 0.05).rounded() * 0.05
+            UserDefaults.standard.set(min(max(steppedValue, 0.1), 1.5), forKey: "peekDelay")
+        }
+    }
+
+    private var peekDelayText: String {
+        String(format: "%.2f s", peekDelay)
+    }
+
+    private func isFeatureEnabled(_ feature: FeaturePreference) -> Bool {
+        UserDefaults.standard.object(forKey: feature.defaultsKey) as? Bool ?? true
+    }
+
+    private func setFeature(_ feature: FeaturePreference, enabled: Bool) {
+        UserDefaults.standard.set(enabled, forKey: feature.defaultsKey)
+    }
+
     var ignoreFinder: Bool {
         get { UserDefaults.standard.bool(forKey: "ignoreFinder") }
         set { UserDefaults.standard.set(newValue, forKey: "ignoreFinder") }
@@ -133,16 +224,98 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     // MARK: - Cycle de vie
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        restoreUserSettingsBackup()
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(userDefaultsDidChange(_:)),
+            name: UserDefaults.didChangeNotification,
+            object: UserDefaults.standard
+        )
         setupStatusItem()
         installEventHandler()
         registerHotKeys()
         installModifierMonitors()
+        backupUserSettings()
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
             selector: #selector(workspaceDidWake(_:)),
             name: NSWorkspace.didWakeNotification,
             object: nil
         )
+    }
+
+    @objc private func userDefaultsDidChange(_ notification: Notification) {
+        settingsBackupWorkItem?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            self?.backupUserSettings()
+        }
+        settingsBackupWorkItem = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: work)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        settingsBackupWorkItem?.cancel()
+        backupUserSettings()
+    }
+
+    private var userSettingsBackupURL: URL? {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
+            .first?
+            .appendingPathComponent("DockLauncher", isDirectory: true)
+            .appendingPathComponent("UserPreferences.plist")
+    }
+
+    private func restoreUserSettingsBackup() {
+        guard let backupURL = userSettingsBackupURL,
+              FileManager.default.fileExists(atPath: backupURL.path) else {
+            return
+        }
+
+        do {
+            let data = try Data(contentsOf: backupURL)
+            let propertyList = try PropertyListSerialization.propertyList(from: data,
+                                                                          options: [],
+                                                                          format: nil)
+            guard let backup = propertyList as? [String: Any] else {
+                NSLog("DockLauncher: preference backup has an invalid format")
+                return
+            }
+
+            for key in persistedPreferenceKeys where UserDefaults.standard.object(forKey: key) == nil {
+                if let value = backup[key] {
+                    UserDefaults.standard.set(value, forKey: key)
+                }
+            }
+        } catch {
+            NSLog("DockLauncher: could not restore preference backup: %@",
+                  error.localizedDescription)
+        }
+    }
+
+    private func backupUserSettings() {
+        guard let backupURL = userSettingsBackupURL else {
+            NSLog("DockLauncher: could not locate Application Support for preference backup")
+            return
+        }
+
+        var snapshot: [String: Any] = [:]
+        for key in persistedPreferenceKeys {
+            if let value = UserDefaults.standard.object(forKey: key) {
+                snapshot[key] = value
+            }
+        }
+
+        do {
+            try FileManager.default.createDirectory(at: backupURL.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            let data = try PropertyListSerialization.data(fromPropertyList: snapshot,
+                                                          format: .xml,
+                                                          options: 0)
+            try data.write(to: backupURL, options: .atomic)
+        } catch {
+            NSLog("DockLauncher: could not save preference backup: %@",
+                  error.localizedDescription)
+        }
     }
 
     @objc func workspaceDidWake(_ notification: Notification) {
@@ -152,6 +325,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     deinit {
+        settingsBackupWorkItem?.cancel()
+        NotificationCenter.default.removeObserver(self,
+                                                  name: UserDefaults.didChangeNotification,
+                                                  object: UserDefaults.standard)
         unregisterHotKeys()
         cancelPeek()
         if let eventHandlerRef = eventHandlerRef {
@@ -212,9 +389,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         appsHeader.isEnabled = false
         settingsMenu.addItem(appsHeader)
 
-        let appsHint = NSMenuItem(title: tr("Option-click a running app to quit"), action: nil, keyEquivalent: "")
-        appsHint.isEnabled = false
-        settingsMenu.addItem(appsHint)
+        if isFeatureEnabled(.optionClickQuit) {
+            let appsHint = NSMenuItem(title: tr("Option-click a running app to quit"), action: nil, keyEquivalent: "")
+            appsHint.isEnabled = false
+            settingsMenu.addItem(appsHint)
+        }
 
         let running = NSWorkspace.shared.runningApplications
         let runningBundles = Set(running.compactMap { $0.bundleIdentifier })
@@ -275,7 +454,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
     @objc func menuAppItemClicked(_ sender: NSMenuItem) {
         guard let url = sender.representedObject as? URL else { return }
-        if NSApp.currentEvent?.modifierFlags.contains(.option) == true {
+        if isFeatureEnabled(.optionClickQuit),
+           NSApp.currentEvent?.modifierFlags.contains(.option) == true {
             quitApplication(url)
         } else {
             activateApplication(url)
@@ -314,6 +494,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             self.shortcutPopup = nil
             self.languagePopup = nil
             self.finderCheckbox = nil
+            self.featureCheckboxes.removeAll()
             self.orderTable = nil
             if wasVisible {
                 self.showPreferences()
@@ -334,8 +515,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     func buildPreferencesWindow() {
-        let width: CGFloat = 500
-        let height: CGFloat = 596
+        let width: CGFloat = 620
+        let height: CGFloat = 760
 
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
                               styleMask: [.titled, .closable],
@@ -350,14 +531,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
         let titleLabel = NSTextField(labelWithString: tr("DockLauncher Settings"))
         titleLabel.font = NSFont.boldSystemFont(ofSize: 16)
-        titleLabel.frame = NSRect(x: 24, y: 552, width: 452, height: 24)
+        titleLabel.frame = NSRect(x: 24, y: 716, width: 572, height: 24)
         contentView.addSubview(titleLabel)
 
         let shortcutLabel = NSTextField(labelWithString: tr("Keyboard shortcut"))
-        shortcutLabel.frame = NSRect(x: 24, y: 510, width: 150, height: 20)
+        shortcutLabel.frame = NSRect(x: 24, y: 674, width: 150, height: 20)
         contentView.addSubview(shortcutLabel)
 
-        let popup = NSPopUpButton(frame: NSRect(x: 190, y: 506, width: 286, height: 26))
+        let popup = NSPopUpButton(frame: NSRect(x: 190, y: 670, width: 406, height: 26))
         popup.addItems(withTitles: modifierOptions.map { $0.title })
         popup.target = self
         popup.action = #selector(selectModifierFromPreferences(_:))
@@ -365,10 +546,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         shortcutPopup = popup
 
         let languageLabel = NSTextField(labelWithString: tr("Language"))
-        languageLabel.frame = NSRect(x: 24, y: 474, width: 150, height: 20)
+        languageLabel.frame = NSRect(x: 24, y: 638, width: 150, height: 20)
         contentView.addSubview(languageLabel)
 
-        let langPopup = NSPopUpButton(frame: NSRect(x: 190, y: 470, width: 286, height: 26))
+        let langPopup = NSPopUpButton(frame: NSRect(x: 190, y: 634, width: 406, height: 26))
         langPopup.addItems(withTitles: languageOptions.map { $0.code == nil ? tr("System default") : $0.name })
         langPopup.target = self
         langPopup.action = #selector(selectLanguageFromPreferences(_:))
@@ -378,19 +559,74 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         let checkbox = NSButton(checkboxWithTitle: tr("Ignore Finder in the app list"),
                                 target: self,
                                 action: #selector(toggleIgnoreFinderFromPreferences(_:)))
-        checkbox.frame = NSRect(x: 24, y: 434, width: 452, height: 20)
+        checkbox.frame = NSRect(x: 24, y: 598, width: 340, height: 20)
         contentView.addSubview(checkbox)
         finderCheckbox = checkbox
 
+        let finderHint = NSTextField(labelWithString: tr("Removes Finder from numbered shortcuts"))
+        finderHint.font = NSFont.systemFont(ofSize: 10)
+        finderHint.textColor = .secondaryLabelColor
+        finderHint.alignment = .right
+        finderHint.lineBreakMode = .byTruncatingTail
+        finderHint.frame = NSRect(x: 370, y: 598, width: 226, height: 20)
+        contentView.addSubview(finderHint)
+        finderShortcutHintLabel = finderHint
+
+        let featuresLabel = NSTextField(labelWithString: tr("Features"))
+        featuresLabel.font = NSFont.boldSystemFont(ofSize: 13)
+        featuresLabel.frame = NSRect(x: 24, y: 562, width: 572, height: 18)
+        contentView.addSubview(featuresLabel)
+
+        featureCheckboxes.removeAll()
+        featureShortcutHintLabels.removeAll()
+        for (index, feature) in FeaturePreference.allCases.enumerated() {
+            let checkbox = NSButton(checkboxWithTitle: tr(feature.titleKey),
+                                    target: self,
+                                    action: #selector(toggleFeatureFromPreferences(_:)))
+            checkbox.tag = feature.rawValue
+            checkbox.frame = NSRect(x: 24, y: 536 - CGFloat(index) * 26, width: 340, height: 20)
+            contentView.addSubview(checkbox)
+            featureCheckboxes[feature] = checkbox
+
+            let hint = NSTextField(labelWithString: "")
+            hint.font = NSFont.systemFont(ofSize: 10)
+            hint.textColor = .secondaryLabelColor
+            hint.alignment = .right
+            hint.lineBreakMode = .byTruncatingTail
+            hint.frame = NSRect(x: 370, y: 536 - CGFloat(index) * 26, width: 226, height: 20)
+            contentView.addSubview(hint)
+            featureShortcutHintLabels[feature] = hint
+        }
+
+        let peekDelayLabel = NSTextField(labelWithString: tr("Peek menu delay"))
+        peekDelayLabel.frame = NSRect(x: 24, y: 340, width: 150, height: 20)
+        contentView.addSubview(peekDelayLabel)
+
+        let peekDelaySlider = NSSlider(value: peekDelay,
+                                       minValue: 0.1,
+                                       maxValue: 1.5,
+                                       target: self,
+                                       action: #selector(selectPeekDelay(_:)))
+        peekDelaySlider.isContinuous = false
+        peekDelaySlider.frame = NSRect(x: 190, y: 338, width: 300, height: 24)
+        contentView.addSubview(peekDelaySlider)
+        self.peekDelaySlider = peekDelaySlider
+
+        let peekDelayValue = NSTextField(labelWithString: peekDelayText)
+        peekDelayValue.alignment = .right
+        peekDelayValue.frame = NSRect(x: 500, y: 340, width: 96, height: 20)
+        contentView.addSubview(peekDelayValue)
+        peekDelayValueLabel = peekDelayValue
+
         let sectionLabel = NSTextField(labelWithString: tr("App order"))
         sectionLabel.font = NSFont.boldSystemFont(ofSize: 13)
-        sectionLabel.frame = NSRect(x: 24, y: 398, width: 452, height: 18)
+        sectionLabel.frame = NSRect(x: 24, y: 302, width: 572, height: 18)
         contentView.addSubview(sectionLabel)
 
         let hintLabel = NSTextField(labelWithString: tr("Drag and drop rows to reorder. Your Dock is not modified."))
         hintLabel.font = NSFont.systemFont(ofSize: 11)
         hintLabel.textColor = .secondaryLabelColor
-        hintLabel.frame = NSRect(x: 24, y: 378, width: 452, height: 16)
+        hintLabel.frame = NSRect(x: 24, y: 282, width: 452, height: 16)
         contentView.addSubview(hintLabel)
 
         // Tableau réordonnable
@@ -418,7 +654,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         table.registerForDraggedTypes([rowDragType])
         table.draggingDestinationFeedbackStyle = .gap
 
-        let scrollView = NSScrollView(frame: NSRect(x: 24, y: 64, width: 452, height: 304))
+        let scrollView = NSScrollView(frame: NSRect(x: 24, y: 64, width: 572, height: 200))
         scrollView.documentView = table
         scrollView.hasVerticalScroller = true
         scrollView.borderType = .bezelBorder
@@ -447,14 +683,83 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         shortcutPopup?.selectItem(at: selectedModifierIndex)
         languagePopup?.selectItem(at: selectedLanguageIndex)
         finderCheckbox?.state = ignoreFinder ? .on : .off
+        finderShortcutHintLabel?.stringValue = tr("Removes Finder from numbered shortcuts")
+        finderShortcutHintLabel?.toolTip = finderShortcutHintLabel?.stringValue
+        for (feature, checkbox) in featureCheckboxes {
+            checkbox.state = isFeatureEnabled(feature) ? .on : .off
+        }
+        peekDelaySlider?.doubleValue = peekDelay
+        peekDelaySlider?.isEnabled = isFeatureEnabled(.peekMenu)
+        peekDelayValueLabel?.stringValue = peekDelayText
+        refreshFeatureShortcutHints()
         prefApps = orderedApps()
         orderTable?.reloadData()
+    }
+
+    private func refreshFeatureShortcutHints() {
+        let modifier = modifierOptions[selectedModifierIndex].symbols
+        let displayMoveModifier = modifierOptions[selectedModifierIndex].flags & UInt32(shiftKey) == 0
+            ? "⇧"
+            : "⌃"
+
+        for (feature, label) in featureShortcutHintLabels {
+            let hint: String
+            switch feature {
+            case .appShortcuts:
+                hint = String(format: tr("Apps: %@ + 1–0"), modifier)
+            case .windowlessReopening:
+                hint = String(format: tr("No-window apps: %@ + number"), modifier)
+            case .windowSnapping:
+                hint = String(format: tr("Snap: %@ + arrows"), modifier)
+            case .displayMovement:
+                hint = String(format: tr("Move display: %@ + %@ + arrows"),
+                              modifier,
+                              displayMoveModifier)
+            case .peekMenu:
+                hint = String(format: tr("Peek: hold %@ (%@)"), modifier, peekDelayText)
+            case .optionClickQuit:
+                hint = tr("Quit: ⌥-click a running app")
+            case .finderHandling:
+                if isFeatureEnabled(.appShortcuts),
+                   let finderIndex = getActiveShortcutApps().firstIndex(where: { isFinder($0) }),
+                   finderIndex < 10 {
+                    let number = finderIndex == 9 ? "0" : "\(finderIndex + 1)"
+                    hint = String(format: tr("Finder: %@ + %@"), modifier, number)
+                } else {
+                    hint = tr("Finder: no number shortcut")
+                }
+            }
+            label.stringValue = hint
+            label.toolTip = hint
+        }
+    }
+
+    @objc func toggleFeatureFromPreferences(_ sender: NSButton) {
+        guard let feature = FeaturePreference(rawValue: sender.tag) else { return }
+        let enabled = sender.state == .on
+        setFeature(feature, enabled: enabled)
+        if feature == .peekMenu && !enabled {
+            cancelPeek()
+        }
+        if feature == .peekMenu {
+            peekDelaySlider?.isEnabled = enabled
+        }
+        registerHotKeys()
+        refreshFeatureShortcutHints()
     }
 
     @objc func selectModifierFromPreferences(_ sender: NSPopUpButton) {
         selectedModifierIndex = sender.indexOfSelectedItem
         registerHotKeys()
+        refreshFeatureShortcutHints()
         orderTable?.reloadData() // met à jour les libellés de raccourci
+    }
+
+    @objc func selectPeekDelay(_ sender: NSSlider) {
+        peekDelay = sender.doubleValue
+        sender.doubleValue = peekDelay
+        peekDelayValueLabel?.stringValue = peekDelayText
+        refreshFeatureShortcutHints()
     }
 
     @objc func toggleIgnoreFinderFromPreferences(_ sender: NSButton) {
@@ -710,17 +1015,33 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         }
 
         if let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first {
-            if isFinder(url) {
+            if isFinder(url) && isFeatureEnabled(.finderHandling) {
                 activateFinder(running: running)
-            } else if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == bundleID {
+            } else if NSWorkspace.shared.frontmostApplication?.bundleIdentifier == bundleID
+                        && applicationHasVisibleWindow(running) {
                 running.hide()
             } else {
-                running.activate(options: [])
+                let restoredMinimizedWindow = restoreMinimizedWindows(running)
+                running.unhide()
+                running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
+
+                if !restoredMinimizedWindow,
+                   !applicationHasWindow(running),
+                   isFeatureEnabled(.windowlessReopening) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+                        guard let self,
+                              self.isFeatureEnabled(.windowlessReopening),
+                              !self.applicationHasWindow(running) else {
+                            return
+                        }
+                        self.reopenApplication(running)
+                    }
+                }
             }
             return
         }
 
-        if isFinder(url) {
+        if isFinder(url) && isFeatureEnabled(.finderHandling) {
             openFinderWindow()
         } else {
             NSWorkspace.shared.open(url)
@@ -743,6 +1064,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             return
         }
 
+        if restoreMinimizedWindows(running) {
+            running.unhide()
+            running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
+            return
+        }
+
         if hasVisibleWindow {
             if running.isHidden {
                 running.unhide()
@@ -752,6 +1079,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         }
 
         if windowInfo.hasAnyWindow {
+            running.unhide()
+            running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
             NSWorkspace.shared.openApplication(at: finderURL, configuration: configuration) { _, _ in }
             return
         }
@@ -801,6 +1130,332 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
     func finderHasWindow(for running: NSRunningApplication) -> Bool {
         detectFinderWindows(finderPID: running.processIdentifier).hasAnyWindow
+    }
+
+    private func reopenApplication(_ running: NSRunningApplication) {
+        let target = NSAppleEventDescriptor(processIdentifier: running.processIdentifier)
+        let event = NSAppleEventDescriptor(
+            eventClass: AEEventClass(kCoreEventClass),
+            eventID: AEEventID(kAEReopenApplication),
+            targetDescriptor: target,
+            returnID: AEReturnID(kAutoGenerateReturnID),
+            transactionID: AETransactionID(kAnyTransactionID)
+        )
+        do {
+            _ = try event.sendEvent(options: .noReply, timeout: 1)
+        } catch {
+            NSLog("DockLauncher: failed to send an app reopen event to %@: %@",
+                  running.bundleIdentifier ?? "application",
+                  error.localizedDescription)
+        }
+
+        running.unhide()
+        running.activate(options: [.activateIgnoringOtherApps])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            guard let self,
+                  self.isFeatureEnabled(.windowlessReopening),
+                  !self.applicationHasWindow(running) else {
+                return
+            }
+
+            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+            guard AXIsProcessTrustedWithOptions(options) else { return }
+            self.postNewWindowShortcut(to: running.processIdentifier,
+                                       appName: running.localizedName ?? "application")
+        }
+    }
+
+    private func postNewWindowShortcut(to processIdentifier: pid_t, appName: String) {
+        for keyDown in [true, false] {
+            guard let event = CGEvent(keyboardEventSource: nil,
+                                      virtualKey: CGKeyCode(kVK_ANSI_N),
+                                      keyDown: keyDown) else {
+                NSLog("DockLauncher: could not create Command+N for %@", appName)
+                return
+            }
+            event.flags = .maskCommand
+            event.postToPid(processIdentifier)
+        }
+    }
+
+    private func restoreMinimizedWindows(_ running: NSRunningApplication) -> Bool {
+        guard AXIsProcessTrusted() else { return false }
+
+        let application = AXUIElementCreateApplication(running.processIdentifier)
+        var windowsValue: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(application,
+                                            kAXWindowsAttribute as CFString,
+                                            &windowsValue) == .success,
+              let windows = windowsValue as? [AXUIElement] else {
+            return false
+        }
+
+        var restoredAnyWindow = false
+        for window in windows {
+            var minimizedValue: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(window,
+                                                kAXMinimizedAttribute as CFString,
+                                                &minimizedValue) == .success,
+                  let isMinimized = minimizedValue as? Bool,
+                  isMinimized else {
+                continue
+            }
+
+            let result = AXUIElementSetAttributeValue(window,
+                                                      kAXMinimizedAttribute as CFString,
+                                                      kCFBooleanFalse)
+            guard result == .success else {
+                NSLog("DockLauncher: could not restore a minimized window for %@ (AX error %d)",
+                      running.bundleIdentifier ?? "application",
+                      result.rawValue)
+                continue
+            }
+
+            restoredAnyWindow = true
+            let raiseResult = AXUIElementPerformAction(window, kAXRaiseAction as CFString)
+            if raiseResult != .success {
+                NSLog("DockLauncher: could not raise a restored window for %@ (AX error %d)",
+                      running.bundleIdentifier ?? "application",
+                      raiseResult.rawValue)
+            }
+        }
+
+        return restoredAnyWindow
+    }
+
+    private func applicationHasVisibleWindow(_ running: NSRunningApplication) -> Bool {
+        let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
+        guard let windowList = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] else {
+            return false
+        }
+
+        return windowList.contains { info in
+            guard let pid = info[kCGWindowOwnerPID as String] as? pid_t,
+                  pid == running.processIdentifier,
+                  let layer = info[kCGWindowLayer as String] as? Int,
+                  layer == 0,
+                  let bounds = info[kCGWindowBounds as String] as? [String: NSNumber],
+                  let width = bounds["Width"],
+                  let height = bounds["Height"],
+                  width.doubleValue > 100,
+                  height.doubleValue > 100 else {
+                return false
+            }
+
+            return (info[kCGWindowIsOnscreen as String] as? Bool) ?? false
+        }
+    }
+
+    private func applicationHasWindow(_ running: NSRunningApplication) -> Bool {
+        let options: CGWindowListOption = [.optionAll, .excludeDesktopElements]
+        guard let windowList = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] else {
+            return false
+        }
+
+        return windowList.contains { info in
+            guard let pid = info[kCGWindowOwnerPID as String] as? pid_t,
+                  pid == running.processIdentifier,
+                  let layer = info[kCGWindowLayer as String] as? Int,
+                  layer == 0,
+                  let bounds = info[kCGWindowBounds as String] as? [String: NSNumber],
+                  let width = bounds["Width"],
+                  let height = bounds["Height"],
+                  width.doubleValue > 100,
+                  height.doubleValue > 100 else {
+                return false
+            }
+
+            return true
+        }
+    }
+
+    private func performWindowShortcut(_ action: WindowShortcutAction) {
+        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        guard AXIsProcessTrustedWithOptions(options),
+              let running = NSWorkspace.shared.frontmostApplication,
+              running.processIdentifier != ProcessInfo.processInfo.processIdentifier else {
+            return
+        }
+
+        if action == .snapUp, restoreMinimizedWindows(running) {
+            running.unhide()
+            running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
+            return
+        }
+
+        let application = AXUIElementCreateApplication(running.processIdentifier)
+        var focusedWindow: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(application,
+                                            kAXFocusedWindowAttribute as CFString,
+                                            &focusedWindow) == .success,
+              let window = accessibilityElement(from: focusedWindow),
+              let currentAXFrame = accessibilityFrame(of: window) else {
+            if action == .snapUp {
+                running.unhide()
+                running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
+                return
+            }
+            NSLog("DockLauncher: could not read the focused window for %@",
+                  running.bundleIdentifier ?? "application")
+            return
+        }
+
+        let windowKey = CFHash(window)
+        let currentFrame = appKitFrame(fromAccessibilityFrame: currentAXFrame)
+        switch action {
+        case .snapLeft, .snapRight, .snapUp:
+            if restoreFrames[windowKey] == nil {
+                restoreFrames[windowKey] = currentAXFrame
+            }
+            guard let screen = screen(for: currentFrame) else { return }
+            let visible = screen.visibleFrame
+            let target: CGRect
+            switch action {
+            case .snapLeft:
+                target = CGRect(x: visible.minX, y: visible.minY,
+                                width: visible.width / 2, height: visible.height)
+            case .snapRight:
+                target = CGRect(x: visible.midX, y: visible.minY,
+                                width: visible.width / 2, height: visible.height)
+            default:
+                target = visible
+            }
+            setWindowFrame(accessibilityFrame(fromAppKitFrame: target), for: window)
+        case .snapDown:
+            if let restoreFrame = restoreFrames.removeValue(forKey: windowKey) {
+                setWindowFrame(restoreFrame, for: window)
+            } else {
+                var minimizeButtonRef: CFTypeRef?
+                let buttonResult = AXUIElementCopyAttributeValue(window,
+                                                                 kAXMinimizeButtonAttribute as CFString,
+                                                                 &minimizeButtonRef)
+                if buttonResult == .success,
+                   let minimizeButton = accessibilityElement(from: minimizeButtonRef) {
+                    let result = AXUIElementPerformAction(minimizeButton, kAXPressAction as CFString)
+                    if result != .success {
+                        NSLog("DockLauncher: could not minimize the focused window (AX error %d)", result.rawValue)
+                    }
+                } else {
+                    NSLog("DockLauncher: the focused window has no accessible minimize button")
+                }
+            }
+        case .moveLeft, .moveRight, .moveUp, .moveDown:
+            moveWindow(currentFrame, action: action, window: window, windowKey: windowKey)
+        }
+    }
+
+    private func accessibilityFrame(of window: AXUIElement) -> CGRect? {
+        var positionRef: CFTypeRef?
+        var sizeRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(window, kAXPositionAttribute as CFString, &positionRef) == .success,
+              AXUIElementCopyAttributeValue(window, kAXSizeAttribute as CFString, &sizeRef) == .success,
+              let positionRef,
+              let sizeRef,
+              CFGetTypeID(positionRef) == AXValueGetTypeID(),
+              CFGetTypeID(sizeRef) == AXValueGetTypeID() else {
+            return nil
+        }
+
+        let positionValue = positionRef as! AXValue
+        let sizeValue = sizeRef as! AXValue
+        var position = CGPoint.zero
+        var size = CGSize.zero
+        guard AXValueGetValue(positionValue, .cgPoint, &position),
+              AXValueGetValue(sizeValue, .cgSize, &size) else {
+            return nil
+        }
+        return CGRect(origin: position, size: size)
+    }
+
+    private func accessibilityElement(from value: CFTypeRef?) -> AXUIElement? {
+        guard let value, CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
+        return (value as! AXUIElement)
+    }
+
+    private func setWindowFrame(_ frame: CGRect, for window: AXUIElement) {
+        var size = frame.size
+        var position = frame.origin
+        guard let sizeValue = AXValueCreate(.cgSize, &size),
+              let positionValue = AXValueCreate(.cgPoint, &position) else {
+            NSLog("DockLauncher: could not create an Accessibility window frame")
+            return
+        }
+
+        let sizeResult = AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, sizeValue)
+        guard sizeResult == .success else {
+            NSLog("DockLauncher: could not resize the focused window (AX error %d)", sizeResult.rawValue)
+            return
+        }
+        let positionResult = AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, positionValue)
+        if positionResult != .success {
+            NSLog("DockLauncher: could not move the focused window (AX error %d)", positionResult.rawValue)
+        }
+    }
+
+    private var accessibilityDesktopTop: CGFloat {
+        NSScreen.screens.first?.frame.maxY ?? NSScreen.main?.frame.maxY ?? 0
+    }
+
+    private func appKitFrame(fromAccessibilityFrame frame: CGRect) -> CGRect {
+        CGRect(x: frame.minX,
+               y: accessibilityDesktopTop - frame.maxY,
+               width: frame.width,
+               height: frame.height)
+    }
+
+    private func accessibilityFrame(fromAppKitFrame frame: CGRect) -> CGRect {
+        CGRect(x: frame.minX,
+               y: accessibilityDesktopTop - frame.maxY,
+               width: frame.width,
+               height: frame.height)
+    }
+
+    private func screen(for frame: CGRect) -> NSScreen? {
+        NSScreen.screens.first(where: { $0.frame.intersects(frame) }) ?? NSScreen.main
+    }
+
+    private func moveWindow(_ frame: CGRect,
+                            action: WindowShortcutAction,
+                            window: AXUIElement,
+                            windowKey: CFHashCode) {
+        guard let currentScreen = screen(for: frame) else { return }
+        let destination: NSScreen? = NSScreen.screens
+            .filter { $0 !== currentScreen }
+            .filter { screen in
+                let deltaX = screen.frame.midX - currentScreen.frame.midX
+                let deltaY = screen.frame.midY - currentScreen.frame.midY
+                switch action {
+                case .moveLeft: return deltaX < 0
+                case .moveRight: return deltaX > 0
+                case .moveUp: return deltaY > 0
+                case .moveDown: return deltaY < 0
+                default: return false
+                }
+            }
+            .min { first, second in
+                let firstDX = first.frame.midX - currentScreen.frame.midX
+                let firstDY = first.frame.midY - currentScreen.frame.midY
+                let secondDX = second.frame.midX - currentScreen.frame.midX
+                let secondDY = second.frame.midY - currentScreen.frame.midY
+                return firstDX * firstDX + firstDY * firstDY < secondDX * secondDX + secondDY * secondDY
+            }
+        guard let destination = destination else { return }
+
+        let visible = destination.visibleFrame
+        let width = min(frame.width, visible.width)
+        let height = min(frame.height, visible.height)
+        let target = CGRect(x: visible.midX - width / 2,
+                            y: visible.midY - height / 2,
+                            width: width,
+                            height: height)
+        let deltaX = target.minX - frame.minX
+        let deltaY = target.minY - frame.minY
+        if let restoreFrame = restoreFrames[windowKey] {
+            let restoreAppKitFrame = appKitFrame(fromAccessibilityFrame: restoreFrame)
+                .offsetBy(dx: deltaX, dy: deltaY)
+            restoreFrames[windowKey] = accessibilityFrame(fromAppKitFrame: restoreAppKitFrame)
+        }
+        setWindowFrame(accessibilityFrame(fromAppKitFrame: target), for: window)
     }
 
     func openFinderWindow(running: NSRunningApplication? = nil) {
@@ -857,6 +1512,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     func modifierFlagsChanged(_ flags: NSEvent.ModifierFlags) {
+        guard isFeatureEnabled(.peekMenu) else {
+            cancelPeek()
+            return
+        }
+
         let relevant: NSEvent.ModifierFlags = [.command, .option, .control, .shift]
         let current = flags.intersection(relevant)
         let configured = configuredModifierFlags()
@@ -870,7 +1530,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             self?.showPeekHUD()
         }
         peekTimer = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + peekDelay, execute: work)
     }
 
     func cancelPeek() {
@@ -880,6 +1540,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     func showPeekHUD() {
+        guard isFeatureEnabled(.peekMenu) else { return }
+
         let apps: [(url: URL, badge: String)] = getActiveShortcutApps().enumerated().map { index, url in
             (url, index == 9 ? "0" : "\(index + 1)")
         }
@@ -998,8 +1660,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
                                nil,
                                &hotKeyID)
 
-            let index = Int(hotKeyID.id)
             DispatchQueue.main.async {
+                if let action = WindowShortcutAction(rawValue: hotKeyID.id) {
+                    mySelf.performWindowShortcut(action)
+                    return
+                }
+
+                let index = Int(hotKeyID.id)
                 let apps = mySelf.getActiveShortcutApps()
                 if index > 0 && index <= apps.count {
                     mySelf.cancelPeek()
@@ -1024,15 +1691,48 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         unregisterHotKeys()
         let modifiers = modifierOptions[selectedModifierIndex].flags
 
-        for (index, keyCode) in keyCodes {
+        func register(_ keyCode: UInt32, modifiers: UInt32, id: UInt32) {
             var hotKeyRef: EventHotKeyRef?
-            let hotKeyID = EventHotKeyID(signature: OSType(0x646f636b), id: UInt32(index)) // 'dock'
+            let hotKeyID = EventHotKeyID(signature: OSType(0x646f636b), id: id) // 'dock'
             let status = RegisterEventHotKey(keyCode, modifiers, hotKeyID,
                                               GetApplicationEventTarget(), 0, &hotKeyRef)
             if status != noErr {
-                print("Erreur enregistrement raccourci \(index): code \(status)")
+                print("Erreur enregistrement raccourci \(id): code \(status)")
             }
             hotKeyRefs.append(hotKeyRef)
+        }
+
+        if isFeatureEnabled(.appShortcuts) {
+            for (index, keyCode) in keyCodes {
+                register(keyCode, modifiers: modifiers, id: UInt32(index))
+            }
+        }
+
+        let snapActions: [(WindowShortcutAction, UInt32)] = [
+            (.snapLeft, UInt32(kVK_LeftArrow)),
+            (.snapRight, UInt32(kVK_RightArrow)),
+            (.snapUp, UInt32(kVK_UpArrow)),
+            (.snapDown, UInt32(kVK_DownArrow))
+        ]
+        let moveModifierFlags = modifiers & UInt32(shiftKey) == 0
+            ? modifiers | UInt32(shiftKey)
+            : modifiers | UInt32(controlKey)
+        let moveActions: [(WindowShortcutAction, UInt32)] = [
+            (.moveLeft, UInt32(kVK_LeftArrow)),
+            (.moveRight, UInt32(kVK_RightArrow)),
+            (.moveUp, UInt32(kVK_UpArrow)),
+            (.moveDown, UInt32(kVK_DownArrow))
+        ]
+
+        if isFeatureEnabled(.windowSnapping) {
+            for (action, keyCode) in snapActions {
+                register(keyCode, modifiers: modifiers, id: action.rawValue)
+            }
+        }
+        if isFeatureEnabled(.displayMovement) {
+            for (action, keyCode) in moveActions {
+                register(keyCode, modifiers: moveModifierFlags, id: action.rawValue)
+            }
         }
     }
 }

@@ -1,5 +1,22 @@
 # Patch notes
 
+## v2.1.0 — November 28, 2026
+
+### Fixed
+- Activating a running app with no windows sends the standard reopen event, then uses a targeted Command+N fallback if the app still has no window.
+
+### Changed
+- macOS Automation consent may be requested to reopen a running app with no windows; Accessibility access is required for window snapping and display movement.
+- User preferences are backed up in `~/Library/Application Support/DockLauncher/UserPreferences.plist` and restored only when their UserDefaults values are missing.
+- Window snapping and display movement use the selected DockLauncher modifier plus arrow keys. Add Shift to move displays, or Control when the selected modifiers already include Shift.
+- Preferences now has independent switches for app shortcuts, windowless-app reopening, window snapping, display movement, the hold-to-peek menu, Option-click to quit, and Finder-specific behavior.
+- Preferences shows each setting's shortcut beside it and updates the hint when the configured modifier changes.
+- A windowless running app is reopened before the active-app toggle behavior is considered.
+- The hold-to-peek delay is adjustable from 0.1 to 1.5 seconds in Preferences.
+- Activating an app restores minimized windows through Accessibility when permitted, with an activate-all-windows fallback.
+- The window-snap Up shortcut now restores minimized windows before attempting to maximize a focused window.
+- For updates, replace the existing `/Applications/DockLauncher.app` and launch that copy; launching from a temporary folder can change which app instance macOS associates with its permissions.
+
 ## v2.0.1 — November 18, 2026
 
 ### New
