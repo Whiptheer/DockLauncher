@@ -174,7 +174,7 @@ h1 span, h2 span {
 .hero-meta i { width: 3px; height: 3px; border-radius: 50%; background: #59667b; }
 
 .hero-art { position: relative; min-width: 0; }
-.product-visual { position: relative; display: grid; min-height: 430px; place-items: center; overflow: hidden; border: 1px solid rgba(209,220,241,.12); border-radius: 22px; background: radial-gradient(ellipse at 50% 46%, rgba(80,121,212,.18), transparent 49%), linear-gradient(145deg, #1a2435, #101724 72%); }
+.product-visual { position: relative; display: grid; min-height: 430px; place-items: center; overflow: visible; background: radial-gradient(ellipse at 50% 46%, rgba(80,121,212,.2), transparent 64%); }
 .visual-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(190,207,239,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(190,207,239,.045) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
 .visual-glow { position: absolute; width: 245px; height: 245px; border-radius: 50%; background: rgba(91,140,255,.19); filter: blur(55px); }
 .visual-ring { position: absolute; left: 50%; top: 46%; border: 1px solid rgba(157,186,244,.12); border-radius: 50%; transform: translate(-50%, -50%); }
