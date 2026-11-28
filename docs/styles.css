@@ -199,10 +199,11 @@ h1 span, h2 span {
 .shortcut-float-name { color: #dce4f2; font-size: 11px; font-weight: 600; }
 .visual-note { position: absolute; bottom: 19px; margin: 0; color: #8e9bb0; font-size: 10px; letter-spacing: .025em; }
 
-.trust-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
-.trust-items { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
+.trust-strip { padding-block: 12px 18px; }
+.trust-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.trust-items > span { display: flex; min-width: 0; min-height: 78px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; }
 .trust-items span { color: #9da9bc; font-size: 12px; }
-.trust-items strong { margin-right: 5px; color: #f0f3f9; font-size: 15px; font-weight: 700; }
+.trust-items strong { color: var(--blue); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
 
 .section { padding-block: 112px; }
 .section-heading { max-width: 590px; }
@@ -303,12 +304,11 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .shortcut-float-top { top: 30px; right: 8px; }
   .shortcut-float-bottom { bottom: 45px; left: 8px; }
   .visual-note { bottom: 13px; font-size: 9px; }
-  .trust-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; gap: 0; padding-block: 12px; }
-  .trust-items > span { display: flex; min-height: 62px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px; text-align: center; }
-  .trust-items > span:nth-child(odd) { border-right: 1px solid var(--line); }
-  .trust-items > span:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .trust-strip { padding-block: 10px 14px; }
+  .trust-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  .trust-items > span { min-height: 58px; }
   .trust-items span { font-size: 10px; }
-  .trust-items strong { margin-right: 0; font-size: 18px; line-height: 1; }
+  .trust-items strong { font-size: 21px; }
   .section { padding-block: 78px; }
   .section-heading h2 { font-size: 38px; }
   .feature-grid, .install-grid { grid-template-columns: 1fr; gap: 11px; margin-top: 32px; }
