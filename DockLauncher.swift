@@ -125,6 +125,25 @@ private final class PreferencesDocumentView: NSView {
     override var isFlipped: Bool { true }
 }
 
+private final class PreferencesColorView: NSView {
+    var layerBackgroundColor: NSColor = .clear {
+        didSet {
+            updateLayerBackgroundColor()
+        }
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateLayerBackgroundColor()
+    }
+
+    private func updateLayerBackgroundColor() {
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = layerBackgroundColor.cgColor
+        }
+    }
+}
+
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewDataSource, NSTableViewDelegate {
     private enum PreferencesSection: Int, CaseIterable {
         case keyboard
@@ -183,7 +202,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     private var featureCheckboxes: [FeaturePreference: NSButton] = [:]
     private var featureShortcutHintLabels: [FeaturePreference: NSTextField] = [:]
     private var preferencesSidebarButtons: [PreferencesSection: NSButton] = [:]
-    private var preferencesSidebarBackgrounds: [PreferencesSection: NSView] = [:]
+    private var preferencesSidebarBackgrounds: [PreferencesSection: PreferencesColorView] = [:]
     private var preferencesSectionAnchors: [PreferencesSection: NSView] = [:]
     private var preferencesScrollView: NSScrollView?
     private var preferencesScrollObserver: NSObjectProtocol?
@@ -565,9 +584,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         window.minSize = NSSize(width: 800, height: 420)
         window.center()
 
-        let contentView = NSView()
+        let contentView = PreferencesColorView()
         contentView.wantsLayer = true
-        contentView.layer?.backgroundColor = NSColor.underPageBackgroundColor.cgColor
+        contentView.layerBackgroundColor = .underPageBackgroundColor
         window.contentView = contentView
 
         let rootStack = NSStackView()
@@ -584,9 +603,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             rootStack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
         ])
 
-        let sidebarContainer = NSView()
+        let sidebarContainer = PreferencesColorView()
         sidebarContainer.wantsLayer = true
-        sidebarContainer.layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        sidebarContainer.layerBackgroundColor = .controlBackgroundColor
         rootStack.addArrangedSubview(sidebarContainer)
         sidebarContainer.widthAnchor.constraint(equalToConstant: 190).isActive = true
         sidebarContainer.heightAnchor.constraint(equalTo: rootStack.heightAnchor).isActive = true
@@ -633,7 +652,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             row.widthAnchor.constraint(equalTo: navigation.widthAnchor).isActive = true
             row.heightAnchor.constraint(equalToConstant: 34).isActive = true
 
-            let background = NSView()
+            let background = PreferencesColorView()
             background.wantsLayer = true
             background.layer?.cornerRadius = 7
             background.layer?.masksToBounds = true
@@ -931,9 +950,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             let color: NSColor = isSelected ? .controlAccentColor : .secondaryLabelColor
             button.state = isSelected ? .on : .off
             button.contentTintColor = isSelected ? .controlAccentColor : .secondaryLabelColor
-            preferencesSidebarBackgrounds[section]?.layer?.backgroundColor = isSelected
-                ? NSColor.controlAccentColor.withAlphaComponent(0.14).cgColor
-                : NSColor.clear.cgColor
+            preferencesSidebarBackgrounds[section]?.layerBackgroundColor = isSelected
+                ? NSColor.controlAccentColor.withAlphaComponent(0.14)
+                : .clear
             button.attributedTitle = NSAttributedString(
                 string: tr(section.titleKey),
                 attributes: [
