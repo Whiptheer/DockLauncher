@@ -29,10 +29,17 @@ Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on
 
 ```bash
 brew tap Whiptheer/tap
+brew trust Whiptheer/tap
 brew install --cask docklauncher
 ```
 
-Because DockLauncher is ad-hoc signed, macOS may block it the first time you open it. In Finder, Control-click `DockLauncher.app` in `/Applications`, choose **Open**, then confirm. macOS may also ask for Accessibility access for window control or Automation consent to reopen apps.
+To update to a newer version:
+
+```bash
+brew upgrade --cask docklauncher
+```
+
+Because DockLauncher is ad-hoc signed, macOS may block it the first time you open it. In Finder, Control-click `DockLauncher.app` in `/Applications`, choose **Open**, then confirm (or run `xattr -dr com.apple.quarantine /Applications/DockLauncher.app` in Terminal). macOS may also ask for Accessibility access for window control or Automation consent to reopen apps.
 
 ### From a release
 
@@ -88,7 +95,13 @@ DockLauncher uses `NSRunningApplication`, `NSWorkspace`, window information from
 
 ## Uninstalling
 
-Quit DockLauncher from its menu and move `DockLauncher.app` to the Trash. To remove saved settings and their backup:
+If installed with Homebrew:
+
+```bash
+brew uninstall --cask --zap docklauncher
+```
+
+Otherwise, quit DockLauncher from its menu and move `DockLauncher.app` to the Trash. To remove saved settings and their backup:
 
 ```bash
 defaults delete com.noam.docklauncher
