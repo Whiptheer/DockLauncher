@@ -1,6 +1,6 @@
 # DockLauncher
 
-Launch, switch, hide, and snap your macOS Dock apps with a single keyboard shortcut.**
+Launch, switch, hide, and snap your macOS Dock apps with a single keyboard shortcut.
 
 Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on through `0` (10 slots total) — from anywhere on your Mac. Hold your modifier keys to preview all shortcuts in a floating HUD, or combine them with arrow keys to snap windows and move them across displays. Works on macOS 11 or later.
 
