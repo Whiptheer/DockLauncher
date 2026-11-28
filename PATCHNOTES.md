@@ -1,5 +1,11 @@
 # Patch notes
 
+## v3.0.2 — November 28, 2026
+
+### Fixed
+- The Peek menu delay control now appears directly beneath its toggle in Preferences.
+- The Preferences sidebar now tracks the section visible while scrolling, including App order.
+
 ## v3.0.1 — November 28, 2026
 
 ### Fixed
