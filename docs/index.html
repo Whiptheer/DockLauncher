@@ -4,27 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101522">
-    <meta name="description" content="DockLauncher brings your Mac's Dock to your keyboard. Launch apps, preview shortcuts, and arrange windows with simple global shortcuts.">
+    <meta name="description" content="DockLauncher brings your Mac's Dock to your keyboard. Launch apps, preview shortcuts, and arrange windows with simple global shortcuts." data-i18n-content="meta.description">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="DockLauncher — Your Dock, one shortcut away">
-    <meta property="og:description" content="Launch, switch, and arrange your Mac apps from anywhere.">
+    <meta property="og:title" content="DockLauncher — Your Dock, one shortcut away" data-i18n-content="meta.title">
+    <meta property="og:description" content="Launch, switch, and arrange your Mac apps from anywhere." data-i18n-content="meta.ogDescription">
     <meta property="og:image" content="https://whiptheer.github.io/DockLauncher/assets/docklauncher-icon.png">
-    <title>DockLauncher — Your Dock, one shortcut away</title>
+    <title data-i18n-title="meta.title">DockLauncher — Your Dock, one shortcut away</title>
     <link rel="icon" href="assets/docklauncher-icon.png" type="image/png">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
   </head>
   <body id="top">
     <header class="site-header">
-      <nav class="nav shell" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="DockLauncher home">
+      <nav class="nav shell" aria-label="Main navigation" data-i18n-aria-label="nav.aria">
+        <a class="brand" href="#top" aria-label="DockLauncher home" data-i18n-aria-label="nav.home">
           <img src="assets/docklauncher-icon.png" width="36" height="36" alt="">
           <span>DockLauncher</span>
         </a>
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#shortcuts">Shortcuts</a>
-          <a href="#install">Install</a>
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
+          <a href="#install" data-i18n="nav.install">Install</a>
           <a class="nav-github" href="https://github.com/Whiptheer/DockLauncher">GitHub <span aria-hidden="true">↗</span></a>
+          <label class="language-picker">
+            <span class="sr-only" data-i18n="language.label">Website language</span>
+            <select id="language-select" class="language-select" aria-label="Website language" data-i18n-aria-label="language.label">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="es">Español</option>
+              <option value="de">Deutsch</option>
+              <option value="ja">日本語</option>
+              <option value="zh-Hans">简体中文</option>
+              <option value="pt">Português</option>
+              <option value="ru">Русский</option>
+            </select>
+          </label>
         </div>
       </nav>
     </header>
@@ -32,15 +45,15 @@
     <main>
       <section class="hero shell">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> A focused launcher for macOS</p>
-          <h1>Your Dock,<br><span>one shortcut away.</span></h1>
-          <p class="hero-description">Open the app you need without reaching for the Dock. Switch apps, preview your shortcuts, and put windows where you want them—all from your keyboard.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="hero.eyebrow">A focused launcher for macOS</span></p>
+          <h1 data-i18n-html="hero.title">Your Dock,<br><span>one shortcut away.</span></h1>
+          <p class="hero-description" data-i18n="hero.description">Open the app you need without reaching for the Dock. Switch apps, preview your shortcuts, and put windows where you want them—all from your keyboard.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#install">Get DockLauncher <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/Whiptheer/DockLauncher">Explore on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#install"><span data-i18n="hero.cta">Get DockLauncher</span> <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/Whiptheer/DockLauncher"><span data-i18n="hero.github">Explore on GitHub</span> <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-meta">
-            <span>macOS 11 and later</span><i></i><span>Apple silicon + Intel</span><i></i><span>8 languages</span>
+            <span data-i18n="hero.meta.os">macOS 11 and later</span><i></i><span data-i18n="hero.meta.arch">Apple silicon + Intel</span><i></i><span data-i18n="hero.meta.languages">8 languages</span>
           </div>
         </div>
         <div class="hero-art">
@@ -49,59 +62,59 @@
             <div class="visual-glow" aria-hidden="true"></div>
             <div class="visual-ring visual-ring-outer" aria-hidden="true"></div>
             <div class="visual-ring visual-ring-inner" aria-hidden="true"></div>
-            <img class="product-icon" src="assets/docklauncher-icon.png" alt="DockLauncher app icon">
+            <img class="product-icon" src="assets/docklauncher-icon.png" alt="DockLauncher app icon" data-i18n-alt="hero.iconAlt">
             <div class="shortcut-float shortcut-float-top">
-              <span class="shortcut-float-label">OPEN AN APP</span>
+              <span class="shortcut-float-label" data-i18n="hero.openLabel">OPEN AN APP</span>
               <span class="shortcut-float-keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>1</kbd></span>
               <span class="shortcut-float-name">Finder</span>
             </div>
             <div class="shortcut-float shortcut-float-bottom">
-              <span class="shortcut-float-label">ARRANGE A WINDOW</span>
+              <span class="shortcut-float-label" data-i18n="hero.arrangeLabel">ARRANGE A WINDOW</span>
               <span class="shortcut-float-keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>←</kbd></span>
-              <span class="shortcut-float-name">Snap left</span>
+              <span class="shortcut-float-name" data-i18n="hero.snapLeft">Snap left</span>
             </div>
-            <p class="visual-note">Real shortcuts. Your Dock order.</p>
+            <p class="visual-note" data-i18n="hero.visualNote">Real shortcuts. Your Dock order.</p>
           </div>
         </div>
       </section>
 
-      <section class="trust-strip" aria-label="At a glance">
+      <section class="trust-strip" aria-label="At a glance" data-i18n-aria-label="trust.aria">
         <div class="shell trust-items">
-          <span><strong>10</strong> app shortcuts</span>
-          <span><strong>8</strong> languages</span>
-          <span><strong>0</strong> network requests</span>
-          <span><strong>1</strong> simple modifier</span>
+          <span><strong>10</strong> <span data-i18n="trust.apps">app shortcuts</span></span>
+          <span><strong>8</strong> <span data-i18n="trust.languages">languages</span></span>
+          <span><strong>0</strong> <span data-i18n="trust.privacy">network requests</span></span>
+          <span><strong>1</strong> <span data-i18n="trust.modifier">simple modifier</span></span>
         </div>
       </section>
 
       <section class="section shell" id="features">
         <div class="section-heading">
-          <p class="eyebrow">Less reaching. More doing.</p>
-          <h2>Your everyday apps,<br><span>within easy reach.</span></h2>
-          <p>DockLauncher follows the order of your Dock, so your shortcuts feel familiar from the first press.</p>
+          <p class="eyebrow" data-i18n="features.eyebrow">Less reaching. More doing.</p>
+          <h2 data-i18n-html="features.title">Your everyday apps,<br><span>within easy reach.</span></h2>
+          <p data-i18n="features.description">DockLauncher follows the order of your Dock, so your shortcuts feel familiar from the first press.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card feature-card-wide">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M7 14h10"/></svg></div>
-            <h3>Ten instant shortcuts</h3>
-            <p>Press your modifier and a number to open or switch to an app. Your Dock order stays in sync, with running apps filling any open slots.</p>
-            <span class="feature-footnote">⌘⌥1 through ⌘⌥0 by default</span>
+            <h3 data-i18n="features.instant.title">Ten instant shortcuts</h3>
+            <p data-i18n="features.instant.description">Press your modifier and a number to open or switch to an app. Your Dock order stays in sync, with running apps filling any open slots.</p>
+            <span class="feature-footnote" data-i18n="features.instant.footnote">⌘⌥1 through ⌘⌥0 by default</span>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-            <h3>See before you switch</h3>
-            <p>Hold your modifier to bring up a floating app menu. Adjust the preview delay to match your pace.</p>
+            <h3 data-i18n="features.preview.title">See before you switch</h3>
+            <p data-i18n="features.preview.description">Hold your modifier to bring up a floating app menu. Adjust the preview delay to match your pace.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11"/></svg></div>
-            <h3>Put windows in place</h3>
-            <p>Snap a window to either side, maximize it, restore it, or move it to another display with arrow-key shortcuts.</p>
+            <h3 data-i18n="features.windows.title">Put windows in place</h3>
+            <p data-i18n="features.windows.description">Snap a window to either side, maximize it, restore it, or move it to another display with arrow-key shortcuts.</p>
           </article>
           <article class="feature-card feature-card-wide feature-card-soft">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
-            <h3>Make it yours</h3>
-            <p>Choose your modifier, reorder apps, exclude apps, and enable only the features you use. Your preferences stay on your Mac.</p>
-            <span class="feature-footnote">Preferences available in 8 languages</span>
+            <h3 data-i18n="features.custom.title">Make it yours</h3>
+            <p data-i18n="features.custom.description">Choose your modifier, reorder apps, exclude apps, and enable only the features you use. Your preferences stay on your Mac.</p>
+            <span class="feature-footnote" data-i18n="features.custom.footnote">Preferences available in 8 languages</span>
           </article>
         </div>
       </section>
@@ -109,56 +122,56 @@
       <section class="shortcut-section" id="shortcuts">
         <div class="shell shortcut-layout">
           <div class="section-heading">
-            <p class="eyebrow">Simple by design</p>
-            <h2>One modifier.<br><span>Plenty of control.</span></h2>
-            <p>Use the default ⌘⌥ combination or choose another in Preferences. Shortcut hints update automatically to match.</p>
+            <p class="eyebrow" data-i18n="shortcuts.eyebrow">Simple by design</p>
+            <h2 data-i18n-html="shortcuts.title">One modifier.<br><span>Plenty of control.</span></h2>
+            <p data-i18n="shortcuts.description">Use the default ⌘⌥ combination or choose another in Preferences. Shortcut hints update automatically to match.</p>
           </div>
           <div class="shortcut-list">
-            <div class="shortcut-row"><span class="shortcut-label">Open an app</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>1–0</kbd></span></div>
-            <div class="shortcut-row"><span class="shortcut-label">Preview your apps</span><span class="key-combo"><span class="key-hold">hold</span><kbd>⌘</kbd><kbd>⌥</kbd></span></div>
-            <div class="shortcut-row"><span class="shortcut-label">Snap a window</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>← ↑ → ↓</kbd></span></div>
-            <div class="shortcut-row"><span class="shortcut-label">Move to another display</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><b>+</b><kbd>← →</kbd></span></div>
-            <p class="shortcut-note">Window management requires Accessibility access. macOS may also ask for Automation consent when reopening an app with no open windows.</p>
+            <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.open">Open an app</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>1–0</kbd></span></div>
+            <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.preview">Preview your apps</span><span class="key-combo"><span class="key-hold" data-i18n="shortcuts.hold">hold</span><kbd>⌘</kbd><kbd>⌥</kbd></span></div>
+            <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.snap">Snap a window</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>← ↑ → ↓</kbd></span></div>
+            <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.display">Move to another display</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><b>+</b><kbd>← →</kbd></span></div>
+            <p class="shortcut-note" data-i18n="shortcuts.note">Window management requires Accessibility access. macOS may also ask for Automation consent when reopening an app with no open windows.</p>
           </div>
         </div>
       </section>
 
       <section class="section install-section shell" id="install">
         <div class="section-heading">
-          <p class="eyebrow">Ready when you are</p>
-          <h2>Up and running<br><span>in a few seconds.</span></h2>
-          <p>Install with Homebrew or grab the latest universal release. DockLauncher supports both Apple silicon and Intel Macs.</p>
+          <p class="eyebrow" data-i18n="install.eyebrow">Ready when you are</p>
+          <h2 data-i18n-html="install.title">Up and running<br><span>in a few seconds.</span></h2>
+          <p data-i18n="install.description">Install with Homebrew or grab the latest universal release. DockLauncher supports both Apple silicon and Intel Macs.</p>
         </div>
         <div class="install-grid">
           <article class="install-card install-card-primary">
-            <div class="install-card-top"><span class="install-icon" aria-hidden="true">⌘</span><span class="install-label">RECOMMENDED</span></div>
-            <h3>Install with Homebrew</h3>
-            <p>Install or upgrade from your Terminal.</p>
+            <div class="install-card-top"><span class="install-icon" aria-hidden="true">⌘</span><span class="install-label" data-i18n="install.brew.label">RECOMMENDED</span></div>
+            <h3 data-i18n="install.brew.title">Install with Homebrew</h3>
+            <p data-i18n="install.brew.description">Install or upgrade from your Terminal.</p>
             <pre><code>brew tap Whiptheer/tap
 brew trust Whiptheer/tap
 brew install --cask docklauncher</code></pre>
-            <a class="text-link" href="https://github.com/Whiptheer/homebrew-tap">View the Homebrew tap <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/Whiptheer/homebrew-tap"><span data-i18n="install.brew.link">View the Homebrew tap</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="install-card">
-            <div class="install-card-top"><span class="install-icon install-icon-download" aria-hidden="true">↓</span><span class="install-label">LATEST RELEASE</span></div>
-            <h3>Download the app</h3>
-            <p>Move DockLauncher to your Applications folder and launch it from there.</p>
-            <a class="button button-secondary install-download" href="https://github.com/Whiptheer/DockLauncher/releases/latest">Download for macOS <span aria-hidden="true">↗</span></a>
-            <p class="install-note">The universal app supports macOS 11 and later.</p>
+            <div class="install-card-top"><span class="install-icon install-icon-download" aria-hidden="true">↓</span><span class="install-label" data-i18n="install.download.label">LATEST RELEASE</span></div>
+            <h3 data-i18n="install.download.title">Download the app</h3>
+            <p data-i18n="install.download.description">Move DockLauncher to your Applications folder and launch it from there.</p>
+            <a class="button button-secondary install-download" href="https://github.com/Whiptheer/DockLauncher/releases/latest"><span data-i18n="install.download.button">Download for macOS</span> <span aria-hidden="true">↗</span></a>
+            <p class="install-note" data-i18n="install.download.note">The universal app supports macOS 11 and later.</p>
           </article>
         </div>
         <div class="permissions-note">
           <span class="permissions-mark" aria-hidden="true">i</span>
-          <p><strong>First launch:</strong> The app is ad-hoc signed, so macOS may ask you to confirm opening it. In Finder, Control-click DockLauncher in Applications, choose <strong>Open</strong>, then confirm. Grant Accessibility access only if you want to use window management; macOS may request Automation consent for app reopening.</p>
+          <p data-i18n-html="install.permissions"><strong>First launch:</strong> The app is ad-hoc signed, so macOS may ask you to confirm opening it. In Finder, Control-click DockLauncher in Applications, choose <strong>Open</strong>, then confirm. Grant Accessibility access only if you want to use window management; macOS may request Automation consent for app reopening.</p>
         </div>
       </section>
 
       <section class="closing">
         <div class="shell closing-content">
-          <p class="eyebrow">A little less friction</p>
-          <h2>Stay in your flow.</h2>
-          <p>Bring your Dock to your keyboard with DockLauncher.</p>
-          <a class="button button-light" href="#install">Get started <span aria-hidden="true">↑</span></a>
+          <p class="eyebrow" data-i18n="closing.eyebrow">A little less friction</p>
+          <h2 data-i18n="closing.title">Stay in your flow.</h2>
+          <p data-i18n="closing.description">Bring your Dock to your keyboard with DockLauncher.</p>
+          <a class="button button-light" href="#install"><span data-i18n="closing.button">Get started</span> <span aria-hidden="true">↑</span></a>
         </div>
       </section>
     </main>
@@ -166,10 +179,11 @@ brew install --cask docklauncher</code></pre>
     <footer class="site-footer">
       <div class="shell footer-content">
         <a class="brand footer-brand" href="#top"><img src="assets/docklauncher-icon.png" width="30" height="30" alt=""><span>DockLauncher</span></a>
-        <p>Made for macOS. Designed to stay out of your way.</p>
-        <div class="footer-links"><a href="https://github.com/Whiptheer/DockLauncher">GitHub</a><a href="https://github.com/Whiptheer/DockLauncher/releases">Releases</a><a href="https://github.com/Whiptheer/DockLauncher/issues">Support</a></div>
+        <p data-i18n="footer.tagline">Made for macOS. Designed to stay out of your way.</p>
+        <div class="footer-links"><a href="https://github.com/Whiptheer/DockLauncher">GitHub</a><a href="https://github.com/Whiptheer/DockLauncher/releases" data-i18n="footer.releases">Releases</a><a href="https://github.com/Whiptheer/DockLauncher/issues" data-i18n="footer.support">Support</a></div>
         <span class="copyright">© 2026 DockLauncher</span>
       </div>
     </footer>
+    <script src="language.js?v=1"></script>
   </body>
 </html>

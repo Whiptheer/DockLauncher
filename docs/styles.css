@@ -82,6 +82,14 @@ a:focus-visible {
 .nav-links a:hover, .footer-links a:hover { color: white; }
 .nav-links .nav-github { color: #f1f4fa; }
 .nav-github span { color: var(--blue); margin-left: 3px; }
+.language-picker { display: inline-flex; align-items: center; }
+.language-select { max-width: 100px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: #d6deec; font: inherit; font-size: 12px; cursor: pointer; }
+.language-select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.language-select option { background: var(--surface); color: var(--text); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+[lang="ja"] .eyebrow,
+[lang="zh-Hans"] .eyebrow { letter-spacing: .04em; }
 
 .hero {
   display: grid;
@@ -274,10 +282,12 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
 @media (max-width: 600px) {
   .shell { width: min(100% - 36px, 500px); }
   .nav { min-height: 66px; }
-  .nav-links { gap: 15px; }
+  .nav-links { gap: 10px; }
   .nav-links a { font-size: 11px; }
+  .nav-links a[href="#features"] { display: none; }
   .nav-links a:nth-child(2) { display: none; }
   .nav-github { display: none; }
+  .language-select { max-width: 66px; padding: 6px 4px; font-size: 10px; }
   .brand { gap: 8px; font-size: 14px; }
   .brand img { width: 31px; height: 31px; }
   .hero { min-height: 0; padding-block: 59px 60px; }
