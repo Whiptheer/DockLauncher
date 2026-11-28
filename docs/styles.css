@@ -174,7 +174,7 @@ h1 span, h2 span {
 .hero-meta i { width: 3px; height: 3px; border-radius: 50%; background: #59667b; }
 
 .hero-art { position: relative; min-width: 0; }
-.hero-art img { display: block; width: 118%; max-width: none; margin-left: -5%; border-radius: 17px; box-shadow: 0 34px 90px rgba(0,0,0,.24); }
+.hero-art img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 17px; box-shadow: 0 34px 90px rgba(0,0,0,.24); }
 .art-caption { display: flex; align-items: center; gap: 8px; position: absolute; right: 2%; bottom: -19px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 30px; background: #172131; color: #bdc7d7; font-size: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
 .caption-pulse { width: 6px; height: 6px; }
 
@@ -193,17 +193,8 @@ h1 span, h2 span {
 .feature-card { min-height: 237px; padding: 27px 28px 25px; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); }
 .feature-card-wide { grid-column: span 1; }
 .feature-card-soft { background: linear-gradient(145deg, rgba(86,126,207,.12), rgba(255,255,255,.016)); }
-.feature-icon { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; margin-bottom: 22px; border: 1px solid rgba(129,164,235,.16); border-radius: 11px; background: rgba(83,127,226,.1); color: #b9ccf8; }
-.icon-keyboard { gap: 3px; border: 0; background: transparent; }
-.icon-keyboard span { display: grid; width: 27px; height: 30px; place-items: center; border: 1px solid rgba(196,212,246,.2); border-radius: 6px; background: #202a3a; color: #d3def3; font-size: 13px; font-weight: 650; }
-.icon-keyboard span:last-child { width: 22px; border-color: rgba(91,140,255,.5); background: rgba(91,140,255,.2); color: #b9ceff; }
-.icon-peek { position: relative; }
-.peek-orbit { width: 25px; height: 25px; border: 1px solid rgba(157,186,244,.68); border-radius: 50%; box-shadow: 0 0 0 5px rgba(106,148,229,.13), 0 0 0 10px rgba(106,148,229,.07); }
-.peek-core { position: absolute; padding: 2px 4px; border-radius: 4px; background: #27344a; color: #e6edfb; font-size: 8px; font-weight: 700; }
-.icon-window { display: grid; grid-template-columns: repeat(2, 9px); grid-template-rows: repeat(2, 9px); gap: 3px; }
-.icon-window span { border: 1px solid rgba(157,186,244,.55); border-radius: 2px; background: rgba(91,140,255,.18); }
-.icon-window span:first-child { background: rgba(125,164,245,.75); }
-.icon-settings { color: var(--mint); font-size: 22px; font-weight: 600; }
+.feature-icon { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; margin-bottom: 22px; border: 1px solid rgba(129,164,235,.16); border-radius: 11px; background: rgba(83,127,226,.1); color: #b9ceff; }
+.feature-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 .feature-card h3, .install-card h3 { margin-bottom: 9px; font-size: 18px; font-weight: 630; letter-spacing: -.025em; }
 .feature-card p { max-width: 490px; margin-bottom: 14px; color: var(--muted); font-size: 13px; line-height: 1.72; }
 .feature-footnote { color: #8290a6; font-size: 10px; font-weight: 570; }
