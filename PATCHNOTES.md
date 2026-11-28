@@ -1,5 +1,10 @@
 # Patch notes
 
+## v3.0.1 — November 28, 2026
+
+### Fixed
+- Preferences now updates its background colors when macOS switches between light and dark appearance, keeping text and controls readable.
+
 ## v3.0.0 — November 28, 2026
 
 ### Improved
