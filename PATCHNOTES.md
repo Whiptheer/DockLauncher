@@ -2,11 +2,13 @@
 
 ## v3.0.0 — November 28, 2026
 
-### Changed
-- Preferences is now a compact, single-page settings window with sidebar navigation for Keyboard, Features and App order.
-- Sidebar items jump to their section, and the active item follows the section currently in view.
-- Removed the separate Ignore Finder preference; Finder can be excluded directly in App order.
-- Updated the Preferences interface and shortcut hints across all eight supported languages.
+### Improved
+- **A cleaner Preferences window**: Keyboard, Features, and App order now share one compact page, with a sidebar for quick navigation.
+- **Section-aware navigation**: the sidebar highlights the section currently in view.
+- **Eight supported languages**: the redesigned settings and shortcut hints are localized throughout.
+
+### Removed
+- The separate **Ignore Finder** option. Exclude Finder from App order, just like any other app.
 
 ## v2.1.0 — November 28, 2026
 
