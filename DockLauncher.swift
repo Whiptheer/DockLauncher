@@ -121,7 +121,33 @@ final class PeekAppView: NSView {
     }
 }
 
+private final class PreferencesDocumentView: NSView {
+    override var isFlipped: Bool { true }
+}
+
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewDataSource, NSTableViewDelegate {
+    private enum PreferencesSection: Int, CaseIterable {
+        case keyboard
+        case features
+        case appOrder
+
+        var titleKey: String {
+            switch self {
+            case .keyboard: return "Keyboard shortcut"
+            case .features: return "Features"
+            case .appOrder: return "App order"
+            }
+        }
+
+        var symbolName: String {
+            switch self {
+            case .keyboard: return "keyboard"
+            case .features: return "slider.horizontal.3"
+            case .appOrder: return "arrow.up.arrow.down"
+            }
+        }
+    }
+
     var hotKeyRefs: [EventHotKeyRef?] = []
     var eventHandlerRef: EventHandlerRef?
     var restoreFrames: [CFHashCode: CGRect] = [:]
@@ -154,10 +180,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     var settingsWindow: NSWindow?
     var shortcutPopup: NSPopUpButton?
     var languagePopup: NSPopUpButton?
-    var finderCheckbox: NSButton?
-    private var finderShortcutHintLabel: NSTextField?
     private var featureCheckboxes: [FeaturePreference: NSButton] = [:]
     private var featureShortcutHintLabels: [FeaturePreference: NSTextField] = [:]
+    private var preferencesSidebarButtons: [PreferencesSection: NSButton] = [:]
+    private var preferencesSidebarBackgrounds: [PreferencesSection: NSView] = [:]
+    private var preferencesSectionAnchors: [PreferencesSection: NSView] = [:]
+    private var preferencesScrollView: NSScrollView?
+    private var preferencesScrollObserver: NSObjectProtocol?
+    private var selectedPreferencesSection: PreferencesSection = .keyboard
     var orderTable: NSTableView?
     var prefApps: [URL] = []
 
@@ -493,8 +523,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             self.settingsWindow = nil
             self.shortcutPopup = nil
             self.languagePopup = nil
-            self.finderCheckbox = nil
             self.featureCheckboxes.removeAll()
+            self.featureShortcutHintLabels.removeAll()
+            self.preferencesSidebarButtons.removeAll()
+            self.preferencesSidebarBackgrounds.removeAll()
+            self.preferencesSectionAnchors.removeAll()
+            if let observer = self.preferencesScrollObserver {
+                NotificationCenter.default.removeObserver(observer)
+            }
+            self.preferencesScrollObserver = nil
+            self.preferencesScrollView = nil
             self.orderTable = nil
             if wasVisible {
                 self.showPreferences()
@@ -515,77 +553,175 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     func buildPreferencesWindow() {
-        let width: CGFloat = 620
-        let height: CGFloat = 760
-
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
-                              styleMask: [.titled, .closable],
+        let visibleFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1200, height: 900)
+        let windowSize = NSSize(width: min(860, visibleFrame.width - 60),
+                                height: min(480, visibleFrame.height - 60))
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: windowSize),
+                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
                               backing: .buffered,
                               defer: false)
         window.title = tr("DockLauncher – Preferences")
         window.isReleasedWhenClosed = false
+        window.minSize = NSSize(width: 800, height: 420)
         window.center()
 
-        let contentView = NSView(frame: NSRect(x: 0, y: 0, width: width, height: height))
+        let contentView = NSView()
+        contentView.wantsLayer = true
+        contentView.layer?.backgroundColor = NSColor.underPageBackgroundColor.cgColor
         window.contentView = contentView
 
-        let titleLabel = NSTextField(labelWithString: tr("DockLauncher Settings"))
-        titleLabel.font = NSFont.boldSystemFont(ofSize: 16)
-        titleLabel.frame = NSRect(x: 24, y: 716, width: 572, height: 24)
-        contentView.addSubview(titleLabel)
+        let rootStack = NSStackView()
+        rootStack.orientation = .horizontal
+        rootStack.alignment = .top
+        rootStack.distribution = .fill
+        rootStack.spacing = 0
+        rootStack.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(rootStack)
+        NSLayoutConstraint.activate([
+            rootStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            rootStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            rootStack.topAnchor.constraint(equalTo: contentView.topAnchor),
+            rootStack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
+        ])
 
-        let shortcutLabel = NSTextField(labelWithString: tr("Keyboard shortcut"))
-        shortcutLabel.frame = NSRect(x: 24, y: 674, width: 150, height: 20)
-        contentView.addSubview(shortcutLabel)
+        let sidebarContainer = NSView()
+        sidebarContainer.wantsLayer = true
+        sidebarContainer.layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        rootStack.addArrangedSubview(sidebarContainer)
+        sidebarContainer.widthAnchor.constraint(equalToConstant: 190).isActive = true
+        sidebarContainer.heightAnchor.constraint(equalTo: rootStack.heightAnchor).isActive = true
 
-        let popup = NSPopUpButton(frame: NSRect(x: 190, y: 670, width: 406, height: 26))
+        let sidebar = makePreferencesStack(spacing: 18)
+        sidebar.alignment = .leading
+        sidebar.translatesAutoresizingMaskIntoConstraints = false
+        sidebarContainer.addSubview(sidebar)
+        NSLayoutConstraint.activate([
+            sidebar.leadingAnchor.constraint(equalTo: sidebarContainer.leadingAnchor, constant: 14),
+            sidebar.trailingAnchor.constraint(equalTo: sidebarContainer.trailingAnchor, constant: -14),
+            sidebar.topAnchor.constraint(equalTo: sidebarContainer.topAnchor, constant: 18),
+            sidebar.bottomAnchor.constraint(equalTo: sidebarContainer.bottomAnchor, constant: -18)
+        ])
+
+        let identity = NSStackView()
+        identity.orientation = .horizontal
+        identity.alignment = .centerY
+        identity.spacing = 9
+        let appIcon = NSImageView()
+        appIcon.image = NSApp.applicationIconImage
+        appIcon.imageScaling = .scaleProportionallyUpOrDown
+        appIcon.widthAnchor.constraint(equalToConstant: 32).isActive = true
+        appIcon.heightAnchor.constraint(equalToConstant: 32).isActive = true
+        let appName = NSTextField(labelWithString: "DockLauncher")
+        appName.font = NSFont.systemFont(ofSize: 14, weight: .semibold)
+        identity.addArrangedSubview(appIcon)
+        identity.addArrangedSubview(appName)
+        sidebar.addArrangedSubview(identity)
+
+        let navigation = makePreferencesStack(spacing: 4)
+        navigation.alignment = .centerX
+        navigation.translatesAutoresizingMaskIntoConstraints = false
+        sidebarContainer.addSubview(navigation)
+        NSLayoutConstraint.activate([
+            navigation.leadingAnchor.constraint(equalTo: sidebarContainer.leadingAnchor, constant: 6),
+            navigation.trailingAnchor.constraint(equalTo: sidebarContainer.trailingAnchor, constant: -6),
+            navigation.topAnchor.constraint(equalTo: identity.bottomAnchor, constant: 18)
+        ])
+        for section in PreferencesSection.allCases {
+            let button = makePreferencesNavigationButton(for: section)
+            let row = NSView()
+            navigation.addArrangedSubview(row)
+            row.widthAnchor.constraint(equalTo: navigation.widthAnchor).isActive = true
+            row.heightAnchor.constraint(equalToConstant: 34).isActive = true
+
+            let background = NSView()
+            background.wantsLayer = true
+            background.layer?.cornerRadius = 7
+            background.layer?.masksToBounds = true
+            background.translatesAutoresizingMaskIntoConstraints = false
+            row.addSubview(background)
+            NSLayoutConstraint.activate([
+                background.centerXAnchor.constraint(equalTo: row.centerXAnchor),
+                background.widthAnchor.constraint(equalTo: row.widthAnchor),
+                background.topAnchor.constraint(equalTo: row.topAnchor),
+                background.bottomAnchor.constraint(equalTo: row.bottomAnchor)
+            ])
+
+            button.translatesAutoresizingMaskIntoConstraints = false
+            row.addSubview(button)
+            NSLayoutConstraint.activate([
+                button.centerXAnchor.constraint(equalTo: row.centerXAnchor),
+                button.widthAnchor.constraint(equalTo: sidebar.widthAnchor),
+                button.centerYAnchor.constraint(equalTo: row.centerYAnchor)
+            ])
+            preferencesSidebarButtons[section] = button
+            preferencesSidebarBackgrounds[section] = background
+        }
+        let sidebarSpacer = NSView()
+        sidebarSpacer.setContentHuggingPriority(.defaultLow, for: .vertical)
+        sidebar.addArrangedSubview(sidebarSpacer)
+
+        let sidebarDivider = NSBox()
+        sidebarDivider.boxType = .separator
+        rootStack.addArrangedSubview(sidebarDivider)
+        sidebarDivider.widthAnchor.constraint(equalToConstant: 1).isActive = true
+        sidebarDivider.heightAnchor.constraint(equalTo: rootStack.heightAnchor).isActive = true
+
+        let scrollView = NSScrollView()
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.drawsBackground = false
+        scrollView.hasVerticalScroller = true
+        scrollView.borderType = .noBorder
+        rootStack.addArrangedSubview(scrollView)
+        scrollView.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        scrollView.heightAnchor.constraint(equalTo: rootStack.heightAnchor).isActive = true
+
+        let documentView = PreferencesDocumentView()
+        documentView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.documentView = documentView
+        NSLayoutConstraint.activate([
+            documentView.leadingAnchor.constraint(equalTo: scrollView.contentView.leadingAnchor),
+            documentView.topAnchor.constraint(equalTo: scrollView.contentView.topAnchor),
+            documentView.widthAnchor.constraint(equalTo: scrollView.contentView.widthAnchor)
+        ])
+
+        let pageStack = makePreferencesStack(spacing: 18)
+        pageStack.translatesAutoresizingMaskIntoConstraints = false
+        documentView.addSubview(pageStack)
+        NSLayoutConstraint.activate([
+            pageStack.leadingAnchor.constraint(equalTo: documentView.leadingAnchor, constant: 24),
+            pageStack.trailingAnchor.constraint(equalTo: documentView.trailingAnchor, constant: -24),
+            pageStack.topAnchor.constraint(equalTo: documentView.topAnchor, constant: 24),
+            pageStack.bottomAnchor.constraint(equalTo: documentView.bottomAnchor, constant: -24)
+        ])
+
+        let settingsContent = makePreferencesStack(spacing: 11)
+
+        let popup = NSPopUpButton()
         popup.addItems(withTitles: modifierOptions.map { $0.title })
         popup.target = self
         popup.action = #selector(selectModifierFromPreferences(_:))
-        contentView.addSubview(popup)
         shortcutPopup = popup
+        let shortcutRow = makePreferencesRow(label: tr("Modifier"), control: popup)
+        settingsContent.addArrangedSubview(shortcutRow)
+        shortcutRow.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
 
-        let languageLabel = NSTextField(labelWithString: tr("Language"))
-        languageLabel.frame = NSRect(x: 24, y: 638, width: 150, height: 20)
-        contentView.addSubview(languageLabel)
-
-        let langPopup = NSPopUpButton(frame: NSRect(x: 190, y: 634, width: 406, height: 26))
+        let langPopup = NSPopUpButton()
         langPopup.addItems(withTitles: languageOptions.map { $0.code == nil ? tr("System default") : $0.name })
         langPopup.target = self
         langPopup.action = #selector(selectLanguageFromPreferences(_:))
-        contentView.addSubview(langPopup)
         languagePopup = langPopup
-
-        let checkbox = NSButton(checkboxWithTitle: tr("Ignore Finder in the app list"),
-                                target: self,
-                                action: #selector(toggleIgnoreFinderFromPreferences(_:)))
-        checkbox.frame = NSRect(x: 24, y: 598, width: 340, height: 20)
-        contentView.addSubview(checkbox)
-        finderCheckbox = checkbox
-
-        let finderHint = NSTextField(labelWithString: tr("Removes Finder from numbered shortcuts"))
-        finderHint.font = NSFont.systemFont(ofSize: 10)
-        finderHint.textColor = .secondaryLabelColor
-        finderHint.alignment = .right
-        finderHint.lineBreakMode = .byTruncatingTail
-        finderHint.frame = NSRect(x: 370, y: 598, width: 226, height: 20)
-        contentView.addSubview(finderHint)
-        finderShortcutHintLabel = finderHint
-
-        let featuresLabel = NSTextField(labelWithString: tr("Features"))
-        featuresLabel.font = NSFont.boldSystemFont(ofSize: 13)
-        featuresLabel.frame = NSRect(x: 24, y: 562, width: 572, height: 18)
-        contentView.addSubview(featuresLabel)
+        let languageRow = makePreferencesRow(label: tr("Language"), control: langPopup)
+        settingsContent.addArrangedSubview(languageRow)
+        languageRow.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
 
         featureCheckboxes.removeAll()
         featureShortcutHintLabels.removeAll()
-        for (index, feature) in FeaturePreference.allCases.enumerated() {
+        let featuresContent = makePreferencesStack(spacing: 8)
+        for feature in FeaturePreference.allCases {
             let checkbox = NSButton(checkboxWithTitle: tr(feature.titleKey),
                                     target: self,
                                     action: #selector(toggleFeatureFromPreferences(_:)))
             checkbox.tag = feature.rawValue
-            checkbox.frame = NSRect(x: 24, y: 536 - CGFloat(index) * 26, width: 340, height: 20)
-            contentView.addSubview(checkbox)
             featureCheckboxes[feature] = checkbox
 
             let hint = NSTextField(labelWithString: "")
@@ -593,14 +729,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             hint.textColor = .secondaryLabelColor
             hint.alignment = .right
             hint.lineBreakMode = .byTruncatingTail
-            hint.frame = NSRect(x: 370, y: 536 - CGFloat(index) * 26, width: 226, height: 20)
-            contentView.addSubview(hint)
+            hint.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            checkbox.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            let spacer = NSView()
+            let row = NSStackView(views: [checkbox, spacer, hint])
+            row.orientation = .horizontal
+            row.alignment = .centerY
+            row.spacing = 8
+            spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            featuresContent.addArrangedSubview(row)
+            row.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
             featureShortcutHintLabels[feature] = hint
         }
-
-        let peekDelayLabel = NSTextField(labelWithString: tr("Peek menu delay"))
-        peekDelayLabel.frame = NSRect(x: 24, y: 340, width: 150, height: 20)
-        contentView.addSubview(peekDelayLabel)
 
         let peekDelaySlider = NSSlider(value: peekDelay,
                                        minValue: 0.1,
@@ -608,44 +748,45 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
                                        target: self,
                                        action: #selector(selectPeekDelay(_:)))
         peekDelaySlider.isContinuous = false
-        peekDelaySlider.frame = NSRect(x: 190, y: 338, width: 300, height: 24)
-        contentView.addSubview(peekDelaySlider)
         self.peekDelaySlider = peekDelaySlider
 
         let peekDelayValue = NSTextField(labelWithString: peekDelayText)
+        peekDelayValue.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium)
         peekDelayValue.alignment = .right
-        peekDelayValue.frame = NSRect(x: 500, y: 340, width: 96, height: 20)
-        contentView.addSubview(peekDelayValue)
+        peekDelayValue.widthAnchor.constraint(equalToConstant: 56).isActive = true
         peekDelayValueLabel = peekDelayValue
 
-        let sectionLabel = NSTextField(labelWithString: tr("App order"))
-        sectionLabel.font = NSFont.boldSystemFont(ofSize: 13)
-        sectionLabel.frame = NSRect(x: 24, y: 302, width: 572, height: 18)
-        contentView.addSubview(sectionLabel)
+        let delayControl = NSStackView(views: [peekDelaySlider, peekDelayValue])
+        delayControl.orientation = .horizontal
+        delayControl.alignment = .centerY
+        delayControl.spacing = 12
+        peekDelaySlider.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        let delayRow = makePreferencesRow(label: tr("Peek menu delay"), control: delayControl)
+        featuresContent.addArrangedSubview(delayRow)
+        delayRow.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
+
+        let orderContent = makePreferencesStack(spacing: 10)
 
         let hintLabel = NSTextField(labelWithString: tr("Drag and drop rows to reorder. Your Dock is not modified."))
         hintLabel.font = NSFont.systemFont(ofSize: 11)
         hintLabel.textColor = .secondaryLabelColor
-        hintLabel.frame = NSRect(x: 24, y: 282, width: 452, height: 16)
-        contentView.addSubview(hintLabel)
 
-        // Tableau réordonnable
         let table = NSTableView()
         let excludedColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("excluded"))
         excludedColumn.title = tr("Use shortcut")
-        excludedColumn.width = 82
-        excludedColumn.minWidth = 82
+        excludedColumn.width = 144
+        excludedColumn.minWidth = 128
         let shortcutColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("shortcut"))
         shortcutColumn.title = tr("Shortcut")
-        shortcutColumn.width = 90
-        shortcutColumn.minWidth = 70
+        shortcutColumn.width = 108
+        shortcutColumn.minWidth = 80
         let appColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("app"))
         appColumn.title = tr("Application")
-        appColumn.width = 258
+        appColumn.width = 340
         table.addTableColumn(excludedColumn)
         table.addTableColumn(shortcutColumn)
         table.addTableColumn(appColumn)
-        table.rowHeight = 30
+        table.rowHeight = 32
         table.usesAlternatingRowBackgroundColors = true
         table.allowsMultipleSelection = false
         table.columnAutoresizingStyle = .lastColumnOnlyAutoresizingStyle
@@ -654,37 +795,183 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         table.registerForDraggedTypes([rowDragType])
         table.draggingDestinationFeedbackStyle = .gap
 
-        let scrollView = NSScrollView(frame: NSRect(x: 24, y: 64, width: 572, height: 200))
-        scrollView.documentView = table
-        scrollView.hasVerticalScroller = true
-        scrollView.borderType = .bezelBorder
-        contentView.addSubview(scrollView)
+        let tableScrollView = NSScrollView()
+        tableScrollView.drawsBackground = false
+        tableScrollView.hasVerticalScroller = true
+        tableScrollView.borderType = .noBorder
+        tableScrollView.documentView = table
+        tableScrollView.heightAnchor.constraint(equalToConstant: 190).isActive = true
+        orderContent.addArrangedSubview(hintLabel)
+        orderContent.addArrangedSubview(tableScrollView)
+        hintLabel.widthAnchor.constraint(equalTo: orderContent.widthAnchor).isActive = true
+        tableScrollView.widthAnchor.constraint(equalTo: orderContent.widthAnchor).isActive = true
         orderTable = table
 
         let resetButton = NSButton(title: tr("Reset to Dock order"), target: self, action: #selector(resetOrder))
         resetButton.bezelStyle = .rounded
-        resetButton.frame = NSRect(x: 24, y: 24, width: 216, height: 28)
-        contentView.addSubview(resetButton)
-
         let upButton = NSButton(title: tr("↑ Move up"), target: self, action: #selector(moveSelectedUp))
         upButton.bezelStyle = .rounded
-        upButton.frame = NSRect(x: 248, y: 24, width: 110, height: 28)
-        contentView.addSubview(upButton)
-
         let downButton = NSButton(title: tr("↓ Move down"), target: self, action: #selector(moveSelectedDown))
         downButton.bezelStyle = .rounded
-        downButton.frame = NSRect(x: 366, y: 24, width: 110, height: 28)
-        contentView.addSubview(downButton)
+        let orderActions = NSStackView(views: [resetButton, NSView(), upButton, downButton])
+        orderActions.orientation = .horizontal
+        orderActions.alignment = .centerY
+        orderActions.spacing = 8
+        orderActions.subviews[1].setContentHuggingPriority(.defaultLow, for: .horizontal)
+        orderContent.addArrangedSubview(orderActions)
+        orderActions.widthAnchor.constraint(equalTo: orderContent.widthAnchor).isActive = true
 
+        let sections: [(PreferencesSection, NSView)] = [
+            (.keyboard, settingsContent),
+            (.features, featuresContent),
+            (.appOrder, orderContent)
+        ]
+        preferencesSectionAnchors.removeAll()
+        for (section, content) in sections {
+            let page = makePreferencesPage(section: section, content: content)
+            pageStack.addArrangedSubview(page)
+            page.widthAnchor.constraint(equalTo: pageStack.widthAnchor).isActive = true
+        }
+
+        preferencesScrollView = scrollView
+        scrollView.contentView.postsBoundsChangedNotifications = true
+        preferencesScrollObserver = NotificationCenter.default.addObserver(
+            forName: NSView.boundsDidChangeNotification,
+            object: scrollView.contentView,
+            queue: .main
+        ) { [weak self] _ in
+            self?.updatePreferencesSidebarForScroll()
+        }
         settingsWindow = window
+        selectedPreferencesSection = .keyboard
+        updatePreferencesSidebarSelection()
+    }
+
+    private func makePreferencesStack(spacing: CGFloat) -> NSStackView {
+        let stack = NSStackView()
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.distribution = .fill
+        stack.spacing = spacing
+        return stack
+    }
+
+    private func makePreferencesPage(section: PreferencesSection, content: NSView) -> NSStackView {
+        let page = makePreferencesStack(spacing: 18)
+        let heading = NSTextField(labelWithString: tr(section.titleKey))
+        heading.font = NSFont.systemFont(ofSize: 20, weight: .semibold)
+        page.addArrangedSubview(heading)
+        heading.widthAnchor.constraint(equalTo: page.widthAnchor).isActive = true
+        preferencesSectionAnchors[section] = heading
+
+        let card = makePreferencesCard(content: content)
+        page.addArrangedSubview(card)
+        card.widthAnchor.constraint(equalTo: page.widthAnchor).isActive = true
+        return page
+    }
+
+    private func makePreferencesNavigationButton(for section: PreferencesSection) -> NSButton {
+        let button = NSButton(title: tr(section.titleKey),
+                              target: self,
+                              action: #selector(selectPreferencesSection(_:)))
+        button.tag = section.rawValue
+        button.setButtonType(.toggle)
+        button.bezelStyle = .rounded
+        button.isBordered = false
+        button.alignment = .left
+        button.font = NSFont.systemFont(ofSize: 13, weight: .medium)
+        button.image = NSImage(systemSymbolName: section.symbolName,
+                               accessibilityDescription: tr(section.titleKey))
+        button.imagePosition = .imageLeading
+        button.imageHugsTitle = true
+        button.imageScaling = .scaleProportionallyDown
+        button.contentTintColor = .secondaryLabelColor
+        button.wantsLayer = true
+        button.layer?.backgroundColor = NSColor.clear.cgColor
+        button.heightAnchor.constraint(equalToConstant: 34).isActive = true
+        return button
+    }
+
+    @objc private func selectPreferencesSection(_ sender: NSButton) {
+        guard let section = PreferencesSection(rawValue: sender.tag) else { return }
+        guard let scrollView = preferencesScrollView,
+              let documentView = scrollView.documentView,
+              let anchor = preferencesSectionAnchors[section] else { return }
+
+        selectedPreferencesSection = section
+        updatePreferencesSidebarSelection()
+        let targetY = anchor.convert(.zero, to: documentView).y
+        scrollView.contentView.scroll(to: NSPoint(x: 0, y: max(0, targetY - 18)))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+        updatePreferencesSidebarForScroll()
+    }
+
+    private func updatePreferencesSidebarForScroll() {
+        guard let scrollView = preferencesScrollView,
+              let documentView = scrollView.documentView else { return }
+
+        let sectionThreshold = scrollView.contentView.bounds.minY + 40
+        var visibleSection: PreferencesSection = .keyboard
+        for section in PreferencesSection.allCases {
+            guard let anchor = preferencesSectionAnchors[section] else { continue }
+            if anchor.convert(.zero, to: documentView).y > sectionThreshold {
+                break
+            }
+            visibleSection = section
+        }
+
+        guard selectedPreferencesSection != visibleSection else { return }
+        selectedPreferencesSection = visibleSection
+        updatePreferencesSidebarSelection()
+    }
+
+    private func updatePreferencesSidebarSelection() {
+        for (section, button) in preferencesSidebarButtons {
+            let isSelected = section == selectedPreferencesSection
+            let color: NSColor = isSelected ? .controlAccentColor : .secondaryLabelColor
+            button.state = isSelected ? .on : .off
+            button.contentTintColor = isSelected ? .controlAccentColor : .secondaryLabelColor
+            preferencesSidebarBackgrounds[section]?.layer?.backgroundColor = isSelected
+                ? NSColor.controlAccentColor.withAlphaComponent(0.14).cgColor
+                : NSColor.clear.cgColor
+            button.attributedTitle = NSAttributedString(
+                string: tr(section.titleKey),
+                attributes: [
+                    .font: NSFont.systemFont(ofSize: 13, weight: .medium),
+                    .foregroundColor: color
+                ]
+            )
+        }
+    }
+
+    private func makePreferencesCard(content: NSView) -> NSBox {
+        let card = NSBox()
+        card.boxType = .custom
+        card.borderWidth = 1
+        card.borderColor = .separatorColor
+        card.fillColor = .controlBackgroundColor
+        card.cornerRadius = 10
+        card.contentViewMargins = NSSize(width: 16, height: 13)
+        card.contentView = content
+        return card
+    }
+
+    private func makePreferencesRow(label: String, control: NSView) -> NSStackView {
+        let title = NSTextField(labelWithString: label)
+        title.widthAnchor.constraint(equalToConstant: 156).isActive = true
+
+        let row = NSStackView(views: [title, control])
+        row.orientation = .horizontal
+        row.alignment = .centerY
+        row.distribution = .fill
+        row.spacing = 14
+        control.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        return row
     }
 
     func refreshPreferences() {
         shortcutPopup?.selectItem(at: selectedModifierIndex)
         languagePopup?.selectItem(at: selectedLanguageIndex)
-        finderCheckbox?.state = ignoreFinder ? .on : .off
-        finderShortcutHintLabel?.stringValue = tr("Removes Finder from numbered shortcuts")
-        finderShortcutHintLabel?.toolTip = finderShortcutHintLabel?.stringValue
         for (feature, checkbox) in featureCheckboxes {
             checkbox.state = isFeatureEnabled(feature) ? .on : .off
         }
@@ -762,12 +1049,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         refreshFeatureShortcutHints()
     }
 
-    @objc func toggleIgnoreFinderFromPreferences(_ sender: NSButton) {
-        ignoreFinder = (sender.state == .on)
-        syncFinderExclusion(ignoreFinder)
-        refreshPreferences()
-    }
-
     @objc func toggleAppExclusion(_ sender: NSButton) {
         guard sender.tag >= 0 && sender.tag < prefApps.count else { return }
         let url = prefApps[sender.tag]
@@ -780,7 +1061,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         excludedAppPaths = excluded
         if isFinder(url) {
             ignoreFinder = excluded.contains(url.path)
-            finderCheckbox?.state = ignoreFinder ? .on : .off
         }
         registerHotKeys()
         refreshPreferences()

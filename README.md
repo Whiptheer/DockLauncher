@@ -20,7 +20,7 @@ DockLauncher brings your Dock apps to your keyboard. Press `⌘⌥1` for the fir
 - **Window snapping**: use the configured modifier combination plus an arrow to snap left/right, maximize up, or restore/minimize down. Add **Shift** to move the active window to an adjacent display; if the configured modifiers already include Shift, add **Control** instead (note: **Control + Left/Right Arrow** may conflict with default macOS Mission Control shortcuts for switching Spaces).
 - **Window control**: macOS requests Accessibility access before DockLauncher resizes, minimizes or moves windows in other apps.
 - **Feature switches**: independently enable or disable app shortcuts, windowless-app reopening, window snapping, display movement, the hold-to-peek menu, Option-click to quit, and Finder-specific behavior in Preferences.
-- **Preferences**: choose the shortcut combination, exclude apps, ignore Finder, reorder apps, or reset to Dock order.
+- **Preferences**: use the compact, single-page settings window to configure shortcuts and features, choose a language, reorder apps, exclude apps, or reset to Dock order. The sidebar jumps to each section.
 - **Settings backup**: preferences are backed up in your user Library's Application Support folder and restored when the app's normal preferences are missing.
 - **8 languages**: English, French, Spanish, German, Japanese, Simplified Chinese, Portuguese and Russian.
 - **Universal build**: arm64 and x86_64 in one app bundle.
@@ -47,7 +47,7 @@ Because DockLauncher is ad-hoc signed, macOS may block it the first time you ope
 
 ### From a release
 
-1. Download `DockLauncher-v2.1.0.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
+1. Download `DockLauncher-v3.0.0.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
 2. Unzip it and move `DockLauncher.app` to `/Applications`, replacing the previous copy when updating.
 3. Launch DockLauncher from `/Applications` rather than from the ZIP, Downloads folder or a temporary extracted folder. macOS permissions are associated with the app's location and signature, so launching a different copy may require granting permissions again.
 4. On the first launch, macOS may open Privacy & Security instead of launching the app because the release uses an ad-hoc signature.
@@ -74,8 +74,7 @@ The script creates a universal `DockLauncher.app`, signs it ad-hoc and installs 
 - Hold the configured modifier combination to open the floating app menu. The default delay is 0.45 seconds and can be adjusted from 0.1 to 1.5 seconds in Preferences. By default, hold **⌘⌥**; the menu closes when the modifiers are released.
 - With **⌘ + Option** held, click an app icon in the floating menu to perform the same action as typing that app's number shortcut.
 - Use the menu bar icon to open Preferences, change the language or quit.
-- In Preferences, drag rows to reorder apps or reset the app order to the Dock order.
-- Enable **Ignore Finder** to remove Finder from the shortcut list.
+- In **Preferences > App order**, drag rows to reorder apps, uncheck **Use shortcut** to exclude an app (including Finder), or reset the order to match the Dock.
 
 DockLauncher does not request Apps Management permission. macOS may request Accessibility permission for window control, restoring minimized windows and reopening windowless apps, and Automation consent for the standard app-reopen event.
 
