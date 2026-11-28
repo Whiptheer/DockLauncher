@@ -25,6 +25,15 @@ Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on
 
 ## Installation
 
+### With Homebrew
+
+```bash
+brew tap Whiptheer/tap
+brew install --cask docklauncher
+```
+
+Because DockLauncher is ad-hoc signed, macOS may block it the first time you open it. In Finder, Control-click `DockLauncher.app` in `/Applications`, choose **Open**, then confirm. macOS may also ask for Accessibility access for window control or Automation consent to reopen apps.
+
 ### From a release
 
 1. Download `DockLauncher-v2.1.0.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
