@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFCFF"/>
+      <stop offset="1" stop-color="#F0EFF8"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="0" cy="0" r="1" gradientTransform="matrix(0 300 -300 0 882 315)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7466DF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#7466DF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="icon-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3D414B"/>
+      <stop offset="1" stop-color="#16181E"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-30%" y="-35%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="17" flood-color="#302B61" flood-opacity=".13"/>
+    </filter>
+    <filter id="icon-shadow" x="-35%" y="-35%" width="170%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="17" flood-color="#171923" flood-opacity=".28"/>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#6357B8" stroke-opacity=".065"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#ambient)"/>
+  <path d="M630 0H1200V630H630z" fill="url(#grid)" mask="url(#fade-grid)"/>
+  <defs>
+    <radialGradient id="fade-grid" cx="0" cy="0" r="1" gradientTransform="matrix(0 330 -300 0 920 315)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <rect x="72" y="58" width="42" height="42" rx="12" fill="url(#icon-tile)"/>
+    <rect x="80" y="74" width="26" height="12" rx="6" fill="#454952" stroke="#747781" stroke-width="1"/>
+    <rect x="83" y="77" width="6" height="6" rx="2" fill="#5E8BFF"/>
+    <rect x="91" y="77" width="6" height="6" rx="2" fill="#E5E5E7"/>
+    <rect x="99" y="77" width="6" height="6" rx="2" fill="#E5E5E7"/>
+    <text x="127" y="86" fill="#272B43" font-size="21" font-weight="680" letter-spacing="-.6">DockLauncher</text>
+
+    <circle cx="79" cy="157" r="4" fill="#3AB38A"/>
+    <text x="92" y="161" fill="#7466DF" font-size="11" font-weight="700" letter-spacing="1.25">A FOCUSED LAUNCHER FOR macOS</text>
+    <text x="72" y="244" fill="#20243A" font-size="60" font-weight="700" letter-spacing="-3.6">Your Dock,</text>
+    <text x="72" y="310" fill="#7466DF" font-size="60" font-weight="620" letter-spacing="-3.6">one shortcut away.</text>
+    <text x="76" y="362" fill="#59647A" font-size="18" font-weight="450">Open apps, switch between them, and arrange windows</text>
+    <text x="76" y="390" fill="#59647A" font-size="18" font-weight="450">without leaving the keyboard.</text>
+
+    <g transform="translate(75 466)">
+      <rect width="146" height="44" rx="12" fill="#7466DF"/>
+      <text x="18" y="28" fill="#FFF" font-size="14" font-weight="650">10 shortcuts</text>
+    </g>
+    <g transform="translate(232 466)">
+      <rect width="190" height="44" rx="12" fill="#FFF" fill-opacity=".72" stroke="#292F4C" stroke-opacity=".1"/>
+      <circle cx="19" cy="22" r="4" fill="#3AB38A"/>
+      <text x="32" y="27" fill="#5D667D" font-size="12" font-weight="600">No network requests</text>
+    </g>
+    <text x="76" y="565" fill="#7B8498" font-size="12" font-weight="550">Your Mac’s Dock, one shortcut away.</text>
+
+    <circle cx="900" cy="315" r="223" fill="#7466DF" fill-opacity=".035" stroke="#7065C2" stroke-opacity=".12"/>
+    <circle cx="900" cy="315" r="183" stroke="#7065C2" stroke-opacity=".1"/>
+    <circle cx="900" cy="315" r="139" fill="#7466DF" fill-opacity=".045"/>
+    <g filter="url(#icon-shadow)">
+      <rect x="805" y="220" width="190" height="190" rx="43" fill="url(#icon-tile)"/>
+      <rect x="828" y="282" width="144" height="66" rx="33" fill="#3C3F48" stroke="#777A83" stroke-opacity=".75" stroke-width="2"/>
+      <rect x="840" y="294" width="46" height="42" rx="15" fill="#5E8BFF"/>
+      <rect x="893" y="294" width="34" height="42" rx="14" fill="#E5E5E7"/>
+      <rect x="934" y="294" width="26" height="42" rx="13" fill="#E5E5E7"/>
+    </g>
+
+    <g filter="url(#card-shadow)" transform="rotate(-3 1018 181)">
+      <rect x="924" y="126" width="226" height="112" rx="16" fill="#FFF" fill-opacity=".96" stroke="#FFF"/>
+      <text x="944" y="151" fill="#838AA0" font-size="9" font-weight="700" letter-spacing="1.1">OPEN AN APP</text>
+      <rect x="944" y="166" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#292F4C" stroke-opacity=".1"/>
+      <rect x="978" y="166" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#292F4C" stroke-opacity=".1"/>
+      <rect x="1012" y="166" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#7466DF" stroke-opacity=".3"/>
+      <text x="957.5" y="185" text-anchor="middle" fill="#343951" font-size="15" font-weight="600">⌘</text>
+      <text x="991.5" y="185" text-anchor="middle" fill="#343951" font-size="15" font-weight="600">⌥</text>
+      <text x="1025.5" y="185" text-anchor="middle" fill="#5246B3" font-size="14" font-weight="700">1</text>
+      <text x="1052" y="184" fill="#343951" font-size="12" font-weight="600">Finder</text>
+      <text x="944" y="216" fill="#8A91A3" font-size="9" font-weight="550">YOUR DOCK ORDER, ONE KEY AWAY</text>
+    </g>
+
+    <g filter="url(#card-shadow)" transform="rotate(2 796 454)">
+      <rect x="680" y="411" width="244" height="112" rx="16" fill="#FFF" fill-opacity=".96" stroke="#FFF"/>
+      <text x="700" y="437" fill="#838AA0" font-size="9" font-weight="700" letter-spacing="1">ARRANGE A WINDOW</text>
+      <rect x="700" y="452" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#292F4C" stroke-opacity=".1"/>
+      <rect x="734" y="452" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#292F4C" stroke-opacity=".1"/>
+      <rect x="768" y="452" width="27" height="27" rx="7" fill="#F0EFF8" stroke="#7466DF" stroke-opacity=".3"/>
+      <text x="713.5" y="471" text-anchor="middle" fill="#343951" font-size="15" font-weight="600">⌘</text>
+      <text x="747.5" y="471" text-anchor="middle" fill="#343951" font-size="15" font-weight="600">⌥</text>
+      <text x="781.5" y="471" text-anchor="middle" fill="#5246B3" font-size="16" font-weight="700">←</text>
+      <text x="809" y="470" fill="#343951" font-size="12" font-weight="600">Snap left</text>
+      <text x="700" y="502" fill="#8A91A3" font-size="9" font-weight="550">WINDOW CONTROLS, NO EXTRA APP</text>
+    </g>
+
+    <rect x="24" y="24" width="1152" height="582" rx="24" stroke="#292F4C" stroke-opacity=".06"/>
+  </g>
+</svg>
