@@ -47,7 +47,7 @@ Because DockLauncher is ad-hoc signed, macOS may block it the first time you ope
 
 ### From a release
 
-1. Download `DockLauncher-v3.0.0.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
+1. Download `DockLauncher-v3.0.1.zip` from the [Releases](https://github.com/Whiptheer/DockLauncher/releases) page.
 2. Unzip it and move `DockLauncher.app` to `/Applications`, replacing the previous copy when updating.
 3. Launch DockLauncher from `/Applications` rather than from the ZIP, Downloads folder or a temporary extracted folder. macOS permissions are associated with the app's location and signature, so launching a different copy may require granting permissions again.
 4. On the first launch, macOS may open Privacy & Security instead of launching the app because the release uses an ad-hoc signature.
