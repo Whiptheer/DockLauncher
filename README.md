@@ -1,8 +1,14 @@
 # DockLauncher
 
-Launch, switch, hide, and snap your macOS Dock apps with a single keyboard shortcut.
+<div align="center">
+  <a href="https://whiptheer.github.io/DockLauncher/">
+    <img src="docs/assets/docklauncher-hero.svg" alt="DockLauncher: launch, switch, and arrange your Mac apps with keyboard shortcuts." width="920">
+  </a>
+  <p><strong>Your Dock, one shortcut away.</strong><br>Launch, switch, and arrange your Mac apps from anywhere.</p>
+  <p><a href="https://whiptheer.github.io/DockLauncher/">Website</a> · <a href="https://github.com/Whiptheer/DockLauncher/releases/latest">Download</a> · <a href="#installation">Installation</a></p>
+</div>
 
-Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on through `0` (10 slots total) — from anywhere on your Mac. Hold your modifier keys to preview all shortcuts in a floating HUD, or combine them with arrow keys to snap windows and move them across displays. Works on macOS 11 or later.
+DockLauncher brings your Dock apps to your keyboard. Press `⌘⌥1` for the first app, `⌘⌥2` for the second, and so on through `0`—10 shortcuts in total. Hold the modifiers to preview your apps in a floating HUD, or use the arrow keys to arrange windows. Requires macOS 11 or later.
 
 ## Features
 
@@ -55,7 +61,7 @@ Because DockLauncher is ad-hoc signed, macOS may block it the first time you ope
 Requirements: macOS 11 or later and Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone [https://github.com/Whiptheer/DockLauncher.git](https://github.com/Whiptheer/DockLauncher.git)
+git clone https://github.com/Whiptheer/DockLauncher.git
 cd DockLauncher
 chmod +x build.sh
 ./build.sh

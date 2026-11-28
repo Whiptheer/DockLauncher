@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">DockLauncher — Your Dock, one shortcut away</title>
+  <desc id="description">A dark desktop illustration showing DockLauncher app shortcuts and a floating app switcher.</desc>
+  <defs>
+    <linearGradient id="background" x1="120" y1="50" x2="1090" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202A42"/>
+      <stop offset=".52" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="card" x1="380" y1="165" x2="985" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29344B"/>
+      <stop offset="1" stop-color="#171F30"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="190" y1="215" x2="510" y2="635" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8EB4FF"/>
+      <stop offset="1" stop-color="#4F7FF5"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="575" y1="207" x2="928" y2="613" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171F30"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="85" y="95" width="1040" height="640" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="background"/>
+      <feColorMatrix in="SourceAlpha" result="alpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="alpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.04 0 0 0 0 0.1 0 0 0 .45 0"/>
+      <feBlend in2="background" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+    <clipPath id="window">
+      <rect x="520" y="146" width="570" height="480" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="760" rx="36" fill="url(#background)"/>
+  <circle cx="1020" cy="106" r="220" fill="#628EFF" fill-opacity=".09"/>
+  <circle cx="145" cy="700" r="265" fill="#638DFF" fill-opacity=".07"/>
+  <path d="M0 597C241 523 423 620 654 576c232-44 354-121 546-76v260H0V597Z" fill="#0B1020" fill-opacity=".42"/>
+
+  <g filter="url(#shadow)">
+    <rect x="137" y="118" width="926" height="526" rx="28" fill="url(#card)" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+    <g clip-path="url(#window)">
+      <rect x="137" y="118" width="926" height="58" fill="#FFFFFF" fill-opacity=".035"/>
+      <circle cx="174" cy="147" r="6" fill="#FA6B69"/>
+      <circle cx="196" cy="147" r="6" fill="#F6C65B"/>
+      <circle cx="218" cy="147" r="6" fill="#55C878"/>
+      <text x="600" y="153" fill="#D9E1F2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600" text-anchor="middle" letter-spacing="2">DOCKLAUNCHER</text>
+
+      <text x="188" y="226" fill="#AFC2E5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">YOUR APPS, AT YOUR FINGERTIPS</text>
+      <text x="188" y="285" fill="#F8FAFF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="39" font-weight="700" letter-spacing="-1.7">A faster way</text>
+      <text x="188" y="331" fill="#F8FAFF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="39" font-weight="700" letter-spacing="-1.7">to get around.</text>
+      <text x="188" y="370" fill="#B5C0D4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16">Open the app you need. Keep your hands on</text>
+      <text x="188" y="394" fill="#B5C0D4" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16">the keyboard and stay in your flow.</text>
+
+      <rect x="188" y="435" width="283" height="76" rx="14" fill="#101726" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <rect x="203" y="452" width="47" height="42" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
+      <text x="226.5" y="481" fill="#E8EDFA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" text-anchor="middle">⌘⌥</text>
+      <text x="267" y="462" fill="#8EA0BC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">OPEN AN APP</text>
+      <text x="267" y="487" fill="#F8FAFF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600">Press a number</text>
+      <rect x="424" y="458" width="30" height="30" rx="8" fill="#4F7FF5" fill-opacity=".2" stroke="#7FA5FF" stroke-opacity=".55"/>
+      <text x="439" y="479" fill="#C5D6FF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="middle">1</text>
+
+      <rect x="188" y="535" width="283" height="60" rx="13" fill="#4F7FF5"/>
+      <text x="329.5" y="572" fill="white" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="650" text-anchor="middle">Your Dock. One shortcut away.</text>
+
+      <rect x="548" y="188" width="523" height="415" rx="22" fill="url(#screen)" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <text x="583" y="228" fill="#90A0B8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">QUICK APP SWITCHER</text>
+      <text x="1018" y="229" fill="#8291A8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" text-anchor="end">⌘⌥</text>
+      <line x1="575" y1="250" x2="1044" y2="250" stroke="#FFFFFF" stroke-opacity=".1"/>
+
+      <g>
+        <rect x="573" y="268" width="473" height="68" rx="13" fill="#4F7FF5" fill-opacity=".18" stroke="#83A7FF" stroke-opacity=".62"/>
+        <rect x="591" y="281" width="42" height="42" rx="12" fill="#537FE3"/>
+        <path d="M602 303h20M612 293v20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="649" y="295" fill="#F6F8FF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">Finder</text>
+        <text x="649" y="316" fill="#AAB8CF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">File manager</text>
+        <rect x="1001" y="285" width="29" height="29" rx="8" fill="#FFFFFF" fill-opacity=".11"/>
+        <text x="1015.5" y="305" fill="#E4EBF8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle">1</text>
+      </g>
+
+      <g>
+        <rect x="591" y="352" width="42" height="42" rx="12" fill="#E8EEF8"/>
+        <circle cx="612" cy="373" r="12" fill="#6BA7EF"/>
+        <path d="M612 361a12 12 0 0 1 11.4 8.3l-11.4 3.7v-12Z" fill="#4D7BCE"/>
+        <text x="649" y="366" fill="#E7ECF5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">Safari</text>
+        <text x="649" y="387" fill="#8998AF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Web browser</text>
+        <rect x="1001" y="357" width="29" height="29" rx="8" fill="#FFFFFF" fill-opacity=".07"/>
+        <text x="1015.5" y="377" fill="#BCC7D8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle">2</text>
+      </g>
+
+      <g>
+        <rect x="591" y="423" width="42" height="42" rx="12" fill="#E9E8FF"/>
+        <path d="m612 431 10 5.8v11.6l-10 5.8-10-5.8v-11.6l10-5.8Z" fill="#7166D9"/>
+        <path d="m612 431 10 5.8-10 5.8-10-5.8 10-5.8Z" fill="#AEA7FF"/>
+        <text x="649" y="437" fill="#E7ECF5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">Code Editor</text>
+        <text x="649" y="458" fill="#8998AF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Development</text>
+        <rect x="1001" y="428" width="29" height="29" rx="8" fill="#FFFFFF" fill-opacity=".07"/>
+        <text x="1015.5" y="448" fill="#BCC7D8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle">3</text>
+      </g>
+
+      <g>
+        <rect x="591" y="494" width="42" height="42" rx="12" fill="#2C3039"/>
+        <circle cx="612" cy="515" r="11" fill="#F18F4A"/>
+        <path d="M608 509c8-4 14 3 12 11-2 7-11 7-14 3 8 2 12-4 8-8-3-3-5-3-6-6Z" fill="#F4C34E"/>
+        <text x="649" y="508" fill="#E7ECF5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">Browser</text>
+        <text x="649" y="529" fill="#8998AF" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Work and research</text>
+        <rect x="1001" y="499" width="29" height="29" rx="8" fill="#FFFFFF" fill-opacity=".07"/>
+        <text x="1015.5" y="519" fill="#BCC7D8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="middle">4</text>
+      </g>
+
+      <line x1="575" y1="553" x2="1044" y2="553" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <circle cx="591" cy="576" r="4" fill="#72D49A"/>
+      <text x="604" y="580" fill="#94A2B8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11">Running apps are easy to spot</text>
+      <text x="1028" y="580" fill="#71809A" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" text-anchor="end">10 SLOTS</text>
+    </g>
+  </g>
+
+  <rect x="92" y="676" width="1016" height="1" fill="#FFFFFF" fill-opacity=".12"/>
+  <text x="600" y="713" fill="#A8B5CB" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" text-anchor="middle">A lightweight keyboard launcher for macOS</text>
+</svg>
