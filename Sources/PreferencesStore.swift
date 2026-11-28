@@ -1,5 +1,19 @@
 import Cocoa
 
+enum HUDGlassStyle: String, CaseIterable {
+    case regular
+    case clear
+    case opaque
+
+    var titleKey: String {
+        switch self {
+        case .regular: return "Regular"
+        case .clear: return "Clear"
+        case .opaque: return "Opaque"
+        }
+    }
+}
+
 extension AppDelegate {
     // MARK: - Préférences persistées
 
@@ -34,7 +48,7 @@ extension AppDelegate {
     }
 
     func isFeatureEnabled(_ feature: FeaturePreference) -> Bool {
-        UserDefaults.standard.object(forKey: feature.defaultsKey) as? Bool ?? true
+        UserDefaults.standard.object(forKey: feature.defaultsKey) as? Bool ?? feature.defaultEnabled
     }
 
     func setFeature(_ feature: FeaturePreference, enabled: Bool) {
@@ -49,6 +63,53 @@ extension AppDelegate {
     var excludedAppPaths: Set<String> {
         get { Set(UserDefaults.standard.stringArray(forKey: "excludedAppPaths") ?? []) }
         set { UserDefaults.standard.set(Array(newValue).sorted(), forKey: "excludedAppPaths") }
+    }
+
+    var hudGlassStyle: HUDGlassStyle {
+        get {
+            guard let rawValue = UserDefaults.standard.string(forKey: "hudGlassStyle") else {
+                UserDefaults.standard.set(HUDGlassStyle.regular.rawValue, forKey: "hudGlassStyle")
+                return .regular
+            }
+
+            let style: HUDGlassStyle
+            if rawValue == "tinted" {
+                style = .opaque
+            } else if let storedStyle = HUDGlassStyle(rawValue: rawValue) {
+                style = storedStyle
+            } else {
+                UserDefaults.standard.set(HUDGlassStyle.regular.rawValue, forKey: "hudGlassStyle")
+                return .regular
+            }
+            if rawValue != style.rawValue {
+                UserDefaults.standard.set(style.rawValue, forKey: "hudGlassStyle")
+            }
+            return style
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: "hudGlassStyle")
+        }
+    }
+
+    var pinnedAppSlots: [String: Int] {
+        get {
+            guard let stored = UserDefaults.standard.dictionary(forKey: "pinnedAppSlots") else {
+                return [:]
+            }
+            var result: [String: Int] = [:]
+            for path in stored.keys.sorted() {
+                guard let slot = stored[path] as? Int,
+                      (1...10).contains(slot),
+                      !result.values.contains(slot) else {
+                    continue
+                }
+                result[path] = slot
+            }
+            return result
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "pinnedAppSlots")
+        }
     }
 
     var selectedLanguageIndex: Int {
@@ -96,6 +157,7 @@ extension AppDelegate {
             return
         }
 
+        _ = hudGlassStyle
         var snapshot: [String: Any] = [:]
         for key in persistedPreferenceKeys {
             if let value = UserDefaults.standard.object(forKey: key) {

@@ -1,13 +1,12 @@
 import Cocoa
 import Carbon
-import Carbon
 
 extension AppDelegate {
-    // MARK: - Raccourcis clavier globaux
+    // MARK: - Global keyboard shortcuts
 
     func installEventHandler() {
         var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
-                                       eventKind: OSType(kEventHotKeyPressed))
+                                      eventKind: OSType(kEventHotKeyPressed))
         let selfPtr = Unmanaged.passUnretained(self).toOpaque()
 
         let status = InstallEventHandler(GetApplicationEventTarget(), { (_, event, userData) -> OSStatus in
@@ -16,12 +15,12 @@ extension AppDelegate {
 
             var hotKeyID = EventHotKeyID()
             GetEventParameter(event,
-                               EventParamName(kEventParamDirectObject),
-                               EventParamType(typeEventHotKeyID),
-                               nil,
-                               MemoryLayout<EventHotKeyID>.size,
-                               nil,
-                               &hotKeyID)
+                              EventParamName(kEventParamDirectObject),
+                              EventParamType(typeEventHotKeyID),
+                              nil,
+                              MemoryLayout<EventHotKeyID>.size,
+                              nil,
+                              &hotKeyID)
 
             DispatchQueue.main.async {
                 if let action = WindowShortcutAction(rawValue: hotKeyID.id) {
@@ -29,11 +28,10 @@ extension AppDelegate {
                     return
                 }
 
-                let index = Int(hotKeyID.id)
-                let apps = mySelf.getActiveShortcutApps()
-                if index > 0 && index <= apps.count {
+                let slotNumber = Int(hotKeyID.id)
+                if let app = mySelf.getActiveShortcutApps().first(where: { $0.number == slotNumber }) {
                     mySelf.cancelPeek()
-                    mySelf.activateApplication(apps[index - 1])
+                    mySelf.activateApplication(app.url)
                 }
             }
             return noErr
@@ -57,8 +55,12 @@ extension AppDelegate {
         func register(_ keyCode: UInt32, modifiers: UInt32, id: UInt32) {
             var hotKeyRef: EventHotKeyRef?
             let hotKeyID = EventHotKeyID(signature: OSType(0x646f636b), id: id) // 'dock'
-            let status = RegisterEventHotKey(keyCode, modifiers, hotKeyID,
-                                              GetApplicationEventTarget(), 0, &hotKeyRef)
+            let status = RegisterEventHotKey(keyCode,
+                                             modifiers,
+                                             hotKeyID,
+                                             GetApplicationEventTarget(),
+                                             0,
+                                             &hotKeyRef)
             if status != noErr {
                 print("Erreur enregistrement raccourci \(id): code \(status)")
             }
@@ -97,4 +99,11 @@ extension AppDelegate {
                 register(keyCode, modifiers: moveModifierFlags, id: action.rawValue)
             }
         }
-    }}
+        if isFeatureEnabled(.windowCentering) {
+            register(UInt32(kVK_ANSI_C),
+                     modifiers: modifiers,
+                     id: WindowShortcutAction.center.rawValue)
+        }
+
+    }
+}

@@ -6,29 +6,36 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     var hotKeyRefs: [EventHotKeyRef?] = []
     var eventHandlerRef: EventHandlerRef?
     var restoreFrames: [CFHashCode: CGRect] = [:]
+    var snappedFrames: [CFHashCode: CGRect] = [:]
     var statusItem: NSStatusItem!
     let settingsMenu = NSMenu()
     var globalFlagsMonitor: Any?
     var localFlagsMonitor: Any?
     var peekTimer: DispatchWorkItem?
     var peekPanel: NSPanel?
+    var dockMonitor: DockMonitor?
     var settingsBackupWorkItem: DispatchWorkItem?
     var peekDelaySlider: NSSlider?
     var peekDelayValueLabel: NSTextField?
+    var hudGlassStylePopup: NSPopUpButton?
     let persistedPreferenceKeys = [
         "modifierIndex",
         "peekDelay",
+        "hudGlassStyle",
         "enableAppShortcuts",
         "enableWindowlessReopening",
         "enableWindowSnapping",
         "enableDisplayMovement",
         "enablePeekMenu",
+        "showHUDShortcutHints",
+        "enableWindowCentering",
         "enableOptionClickQuit",
         "enableFinderHandling",
         "ignoreFinder",
         "language",
         "excludedAppPaths",
-        "customOrder"
+        "customOrder",
+        "pinnedAppSlots"
     ]
 
     // Fenêtre de préférences
@@ -65,6 +72,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         installEventHandler()
         registerHotKeys()
         installModifierMonitors()
+        dockMonitor = DockMonitor { [weak self] in
+            self?.dockStateDidChange()
+        }
+        dockMonitor?.start()
         backupUserSettings()
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
@@ -85,7 +96,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
     func applicationWillTerminate(_ notification: Notification) {
         settingsBackupWorkItem?.cancel()
+        dockMonitor?.stop()
         backupUserSettings()
+    }
+
+    func dockStateDidChange() {
+        if settingsWindow?.isVisible == true {
+            refreshPreferences()
+        }
+        if peekPanel?.isVisible == true {
+            showPeekHUD()
+        }
     }
 
     @objc func workspaceDidWake(_ notification: Notification) {
@@ -100,6 +121,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
                                                   name: UserDefaults.didChangeNotification,
                                                   object: UserDefaults.standard)
         unregisterHotKeys()
+        dockMonitor?.stop()
         cancelPeek()
         if let eventHandlerRef = eventHandlerRef {
             RemoveEventHandler(eventHandlerRef)
@@ -167,11 +189,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
         let running = NSWorkspace.shared.runningApplications
         let runningBundles = Set(running.compactMap { $0.bundleIdentifier })
-        for (slot, url) in getDockApps().prefix(10).enumerated() {
+        let dockPaths = Set(getDockApps().map(\.path))
+        for app in getActiveShortcutApps() where dockPaths.contains(app.url.path) {
+            let url = app.url
             let displayName = FileManager.default.displayName(atPath: url.path)
             guard let bundleID = Bundle(url: url)?.bundleIdentifier else { continue }
             let isRunning = runningBundles.contains(bundleID)
-            let shortcutLabel = slot == 9 ? "0" : "\(slot + 1)"
+            let shortcutLabel = app.number == 10 ? "0" : "\(app.number)"
             let title = (isRunning ? "● " : "") + "\(shortcutLabel). " + displayName
             let item = NSMenuItem(title: title, action: #selector(menuAppItemClicked(_:)), keyEquivalent: "")
             item.target = self
@@ -263,6 +287,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             self.settingsWindow = nil
             self.shortcutPopup = nil
             self.languagePopup = nil
+            self.hudGlassStylePopup = nil
             self.featureCheckboxes.removeAll()
             self.featureShortcutHintLabels.removeAll()
             self.preferencesSidebarButtons.removeAll()

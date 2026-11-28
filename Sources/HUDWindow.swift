@@ -1,5 +1,6 @@
 import Cocoa
 import Carbon
+import ApplicationServices
 
 final class PeekAppView: NSView {
     let appURL: URL
@@ -31,8 +32,45 @@ final class PeekAppView: NSView {
         }
         onActivate?(appURL)
     }
+
 }
 
+private final class HUDOpaqueOverlayView: NSView {
+    override var wantsUpdateLayer: Bool { true }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
+    }
+
+    override func updateLayer() {
+        let neutralFrost = NSColor(name: nil) { appearance in
+            let bestMatch = appearance.bestMatch(from: [.darkAqua, .aqua])
+            return bestMatch == .darkAqua
+                ? NSColor(calibratedWhite: 0.12, alpha: 0.62)
+                : NSColor(calibratedWhite: 0.93, alpha: 0.72)
+        }
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = neutralFrost.cgColor
+        }
+    }
+}
+
+private struct HUDApp {
+    let slot: AppShortcutSlot
+    let hasOpenWindows: Bool
+    let isRunning: Bool
+
+    var indicatorColor: NSColor {
+        if hasOpenWindows { return .systemGreen }
+        return isRunning ? .systemYellow : .tertiaryLabelColor
+    }
+
+    var indicatorDescription: String {
+        if hasOpenWindows { return tr("App has open windows") }
+        return isRunning ? tr("App is running without windows") : tr("App is not running")
+    }
+}
 
 extension AppDelegate {
     // MARK: - Hold-to-peek HUD
@@ -66,8 +104,16 @@ extension AppDelegate {
         let relevant: NSEvent.ModifierFlags = [.command, .option, .control, .shift]
         let current = flags.intersection(relevant)
         let configured = configuredModifierFlags()
-        if current != configured {
+        let configuredPressed = current.intersection(configured)
+
+        if configuredPressed.isEmpty {
             cancelPeek()
+            return
+        }
+
+        guard configuredPressed == configured, current == configured else {
+            peekTimer?.cancel()
+            peekTimer = nil
             return
         }
 
@@ -85,16 +131,48 @@ extension AppDelegate {
         peekPanel?.orderOut(nil)
     }
 
+    private func hudApps() -> [HUDApp] {
+        let runningApps = NSWorkspace.shared.runningApplications
+        let runningByBundleID = Dictionary(
+            runningApps.compactMap { app in
+                app.bundleIdentifier.map { ($0, app) }
+            },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let openWindowPIDs = Set(
+            (CGWindowListCopyWindowInfo([.optionAll, .excludeDesktopElements],
+                                        kCGNullWindowID) as? [[String: Any]] ?? [])
+                .compactMap { window -> pid_t? in
+                    guard let layer = window[kCGWindowLayer as String] as? Int,
+                          layer == 0 else { return nil }
+                    return window[kCGWindowOwnerPID as String] as? pid_t
+                }
+        )
+
+        return getActiveShortcutApps().map { slot in
+            let bundleID = Bundle(url: slot.url)?.bundleIdentifier
+            let runningApp = bundleID.flatMap { runningByBundleID[$0] }
+            return HUDApp(slot: slot,
+                          hasOpenWindows: runningApp.map { openWindowPIDs.contains($0.processIdentifier) } ?? false,
+                          isRunning: runningApp != nil)
+        }
+    }
+
     func showPeekHUD() {
         guard isFeatureEnabled(.peekMenu) else { return }
 
-        let apps: [(url: URL, badge: String)] = getActiveShortcutApps().enumerated().map { index, url in
-            (url, index == 9 ? "0" : "\(index + 1)")
-        }
-
+        let apps = hudApps()
         guard !apps.isEmpty else { return }
+
         let itemSize: CGFloat = 80
-        let size = NSSize(width: itemSize * CGFloat(apps.count), height: 92)
+        let contentHeight: CGFloat = 100
+        let showShortcutHints = isFeatureEnabled(.hudShortcutHints)
+            && (isFeatureEnabled(.windowSnapping)
+                || isFeatureEnabled(.windowCentering)
+                || isFeatureEnabled(.displayMovement))
+        let footerHeight: CGFloat = showShortcutHints ? 26 : 0
+        let size = NSSize(width: itemSize * CGFloat(apps.count),
+                          height: contentHeight + footerHeight)
         let mouseLocation = NSEvent.mouseLocation
         let activeScreen = NSScreen.screens.first(where: { $0.frame.contains(mouseLocation) })
             ?? NSScreen.main
@@ -115,6 +193,9 @@ extension AppDelegate {
             panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
             peekPanel = panel
         }
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
 
         let visual: NSView
         if let glassType = NSClassFromString("NSGlassEffectView") as? NSView.Type {
@@ -122,62 +203,106 @@ extension AppDelegate {
             if glass.responds(to: NSSelectorFromString("setCornerRadius:")) {
                 glass.setValue(22, forKey: "cornerRadius")
             }
-            if glass.responds(to: NSSelectorFromString("setTintColor:")) {
-                glass.setValue(NSColor.white.withAlphaComponent(0.12), forKey: "tintColor")
+            if glass.responds(to: NSSelectorFromString("setStyle:")) {
+                glass.setValue(NSNumber(value: hudGlassStyle == .regular ? 1 : 0),
+                               forKey: "style")
             }
-            glass.wantsLayer = true
-            glass.layer?.cornerRadius = 22
-            glass.layer?.masksToBounds = true
-            glass.layer?.borderWidth = 0.6
-            glass.layer?.borderColor = NSColor.white.withAlphaComponent(0.38).cgColor
+            if glass.responds(to: NSSelectorFromString("setTintColor:")) {
+                glass.setValue(nil, forKey: "tintColor")
+            }
             visual = glass
         } else {
             let effect = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
-            effect.material = .hudWindow
+            switch hudGlassStyle {
+            case .regular: effect.material = .underWindowBackground
+            case .clear: effect.material = .hudWindow
+            case .opaque: effect.material = .hudWindow
+            }
+            effect.alphaValue = 1.0
             effect.blendingMode = .behindWindow
             effect.state = .followsWindowActiveState
-            effect.wantsLayer = true
-            effect.layer?.cornerRadius = 22
-            effect.layer?.masksToBounds = true
-            effect.layer?.borderWidth = 0.6
-            effect.layer?.borderColor = NSColor.white.withAlphaComponent(0.38).cgColor
             visual = effect
+        }
+
+        visual.wantsLayer = true
+        visual.layer?.cornerRadius = 22
+        visual.layer?.masksToBounds = true
+        visual.layer?.borderWidth = 0.5
+        visual.layer?.borderColor = NSColor.white.withAlphaComponent(0.12).cgColor
+
+        if hudGlassStyle == .opaque {
+            let overlay = HUDOpaqueOverlayView(frame: visual.bounds)
+            overlay.autoresizingMask = [.width, .height]
+            overlay.wantsLayer = true
+            visual.addSubview(overlay, positioned: .below, relativeTo: nil)
         }
 
         var x: CGFloat = 0
         for app in apps {
-            let container = PeekAppView(frame: NSRect(x: x, y: 0, width: itemSize, height: 92),
-                                        appURL: app.url)
+            let frame = NSRect(x: x, y: footerHeight, width: itemSize, height: contentHeight)
+            let container = PeekAppView(frame: frame, appURL: app.slot.url)
             container.onActivate = { [weak self] url in
                 self?.cancelPeek()
                 self?.activateApplication(url)
             }
             container.wantsLayer = true
-            container.addGestureRecognizer(NSClickGestureRecognizer(target: container,
-                                                                    action: #selector(PeekAppView.activateWithGesture)))
-            let icon = NSImageView(frame: NSRect(x: 16, y: 28, width: 48, height: 48))
-            icon.image = NSWorkspace.shared.icon(forFile: app.url.path)
+            container.addGestureRecognizer(NSClickGestureRecognizer(
+                target: container,
+                action: #selector(PeekAppView.activateWithGesture)
+            ))
+            container.setAccessibilityLabel(
+                "\(FileManager.default.displayName(atPath: app.slot.url.path)), \(app.indicatorDescription)"
+            )
+
+            let icon = NSImageView(frame: NSRect(x: 16, y: 42, width: 48, height: 48))
+            icon.image = NSWorkspace.shared.icon(forFile: app.slot.url.path)
             icon.imageScaling = .scaleAxesIndependently
             icon.imageAlignment = .alignCenter
+            container.addSubview(icon)
 
             let badge = CATextLayer()
-            badge.string = app.badge
+            badge.string = app.slot.number == 10 ? "0" : "\(app.slot.number)"
             badge.font = NSFont.systemFont(ofSize: 12, weight: .semibold)
             badge.fontSize = 12
             badge.foregroundColor = NSColor.labelColor.cgColor
             badge.alignmentMode = .center
             badge.contentsScale = activeScreen?.backingScaleFactor ?? 2
-            badge.frame = NSRect(x: 8, y: 4, width: itemSize - 16, height: 18)
+            badge.frame = NSRect(x: 8, y: 8, width: itemSize - 16, height: 16)
             badge.truncationMode = .none
             badge.shadowColor = NSColor.black.withAlphaComponent(0.35).cgColor
             badge.shadowOpacity = 0.7
             badge.shadowRadius = 1
             badge.shadowOffset = CGSize(width: 0, height: -1)
-
-            container.addSubview(icon)
             container.layer?.addSublayer(badge)
+
+            let statusDot = CALayer()
+            statusDot.backgroundColor = app.indicatorColor.cgColor
+            statusDot.cornerRadius = 3
+            statusDot.contentsScale = activeScreen?.backingScaleFactor ?? 2
+            statusDot.frame = NSRect(x: 37, y: 30, width: 6, height: 6)
+            container.layer?.addSublayer(statusDot)
+
             visual.addSubview(container)
             x += itemSize
+        }
+
+        if footerHeight > 0 {
+            var hints: [String] = []
+            if isFeatureEnabled(.windowSnapping) {
+                hints.append(tr("Snap: ← → ↑ ↓"))
+            }
+            if isFeatureEnabled(.windowCentering) {
+                hints.append(tr("Center: C"))
+            }
+            if isFeatureEnabled(.displayMovement) {
+                hints.append(tr("Move display: ⇧ + arrows"))
+            }
+            let footer = NSTextField(labelWithString: hints.joined(separator: " · "))
+            footer.frame = NSRect(x: 8, y: 4, width: size.width - 16, height: 18)
+            footer.font = .systemFont(ofSize: 10, weight: .medium)
+            footer.textColor = .secondaryLabelColor
+            footer.alignment = .center
+            visual.addSubview(footer)
         }
 
         panel.contentView = visual
@@ -189,6 +314,6 @@ extension AppDelegate {
             panel.setFrameOrigin(origin)
         }
         panel.orderFrontRegardless()
+        registerHotKeys()
     }
-
 }

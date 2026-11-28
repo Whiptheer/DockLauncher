@@ -17,6 +17,7 @@ enum WindowShortcutAction: UInt32 {
     case moveRight
     case moveUp
     case moveDown
+    case center = 120
 }
 
 enum FeaturePreference: Int, CaseIterable {
@@ -27,6 +28,8 @@ enum FeaturePreference: Int, CaseIterable {
     case peekMenu
     case optionClickQuit
     case finderHandling
+    case windowCentering
+    case hudShortcutHints
 
     var defaultsKey: String {
         switch self {
@@ -37,6 +40,15 @@ enum FeaturePreference: Int, CaseIterable {
         case .peekMenu: return "enablePeekMenu"
         case .optionClickQuit: return "enableOptionClickQuit"
         case .finderHandling: return "enableFinderHandling"
+        case .windowCentering: return "enableWindowCentering"
+        case .hudShortcutHints: return "showHUDShortcutHints"
+        }
+    }
+
+    var defaultEnabled: Bool {
+        switch self {
+        case .windowCentering, .hudShortcutHints: return false
+        default: return true
         }
     }
 
@@ -49,6 +61,8 @@ enum FeaturePreference: Int, CaseIterable {
         case .peekMenu: return "Enable hold-to-peek app menu"
         case .optionClickQuit: return "Enable Option-click to quit"
         case .finderHandling: return "Enable special Finder behavior"
+        case .windowCentering: return "Enable window centering"
+        case .hudShortcutHints: return "Show HUD shortcut hints"
         }
     }
 }

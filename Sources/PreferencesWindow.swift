@@ -1,5 +1,6 @@
 import Cocoa
 import Carbon
+import UniformTypeIdentifiers
 
 enum PreferencesSection: Int, CaseIterable {
         case keyboard
@@ -222,6 +223,43 @@ extension AppDelegate {
         settingsContent.addArrangedSubview(languageRow)
         languageRow.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
 
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
+        let versionLabel = NSTextField(labelWithString: String(format: tr("Current version: %@"), version))
+        versionLabel.textColor = .secondaryLabelColor
+        let updateButton = NSButton(title: tr("Check for Updates…"),
+                                    target: self,
+                                    action: #selector(checkForUpdates))
+        updateButton.bezelStyle = .rounded
+        let versionControl = NSStackView(views: [versionLabel, NSView(), updateButton])
+        versionControl.orientation = .horizontal
+        versionControl.alignment = .centerY
+        versionControl.spacing = 8
+        versionControl.subviews[1].setContentHuggingPriority(.defaultLow, for: .horizontal)
+        let versionRow = makePreferencesRow(label: tr("Updates"), control: versionControl)
+        settingsContent.addArrangedSubview(versionRow)
+        versionRow.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
+        let updateHint = NSTextField(labelWithString: tr("Homebrew update command: brew upgrade --cask docklauncher"))
+        updateHint.font = .systemFont(ofSize: 10)
+        updateHint.textColor = .secondaryLabelColor
+        settingsContent.addArrangedSubview(updateHint)
+        updateHint.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
+
+        let exportButton = NSButton(title: tr("Export…"),
+                                    target: self,
+                                    action: #selector(exportUserPreferences))
+        exportButton.bezelStyle = .rounded
+        let importButton = NSButton(title: tr("Import…"),
+                                    target: self,
+                                    action: #selector(importUserPreferences))
+        importButton.bezelStyle = .rounded
+        let configurationControl = NSStackView(views: [exportButton, importButton])
+        configurationControl.orientation = .horizontal
+        configurationControl.alignment = .centerY
+        configurationControl.spacing = 8
+        let configurationRow = makePreferencesRow(label: tr("Configuration"), control: configurationControl)
+        settingsContent.addArrangedSubview(configurationRow)
+        configurationRow.widthAnchor.constraint(equalTo: settingsContent.widthAnchor).isActive = true
+
         featureCheckboxes.removeAll()
         featureShortcutHintLabels.removeAll()
         let featuresContent = makePreferencesStack(spacing: 8)
@@ -246,6 +284,12 @@ extension AppDelegate {
         delayControl.spacing = 12
         peekDelaySlider.setContentHuggingPriority(.defaultLow, for: .horizontal)
         let delayRow = makePreferencesRow(label: tr("Peek menu delay"), control: delayControl)
+        let hudStylePopup = NSPopUpButton()
+        hudStylePopup.addItems(withTitles: HUDGlassStyle.allCases.map { tr($0.titleKey) })
+        hudStylePopup.target = self
+        hudStylePopup.action = #selector(selectHUDGlassStyle(_:))
+        self.hudGlassStylePopup = hudStylePopup
+        let hudStyleRow = makePreferencesRow(label: tr("Liquid Glass style"), control: hudStylePopup)
 
         for feature in FeaturePreference.allCases {
             let checkbox = NSButton(checkboxWithTitle: tr(feature.titleKey),
@@ -272,10 +316,12 @@ extension AppDelegate {
                 let peekMenuGroup = makePreferencesStack(spacing: 4)
                 peekMenuGroup.addArrangedSubview(row)
                 peekMenuGroup.addArrangedSubview(delayRow)
+                peekMenuGroup.addArrangedSubview(hudStyleRow)
                 featuresContent.addArrangedSubview(peekMenuGroup)
                 peekMenuGroup.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
                 row.widthAnchor.constraint(equalTo: peekMenuGroup.widthAnchor).isActive = true
                 delayRow.widthAnchor.constraint(equalTo: peekMenuGroup.widthAnchor).isActive = true
+                hudStyleRow.widthAnchor.constraint(equalTo: peekMenuGroup.widthAnchor).isActive = true
             } else {
                 featuresContent.addArrangedSubview(row)
                 row.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
@@ -298,11 +344,16 @@ extension AppDelegate {
         shortcutColumn.title = tr("Shortcut")
         shortcutColumn.width = 108
         shortcutColumn.minWidth = 80
+        let pinSlotColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("pinSlot"))
+        pinSlotColumn.title = tr("Pin slot")
+        pinSlotColumn.width = 96
+        pinSlotColumn.minWidth = 84
         let appColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("app"))
         appColumn.title = tr("Application")
-        appColumn.width = 340
+        appColumn.width = 280
         table.addTableColumn(excludedColumn)
         table.addTableColumn(shortcutColumn)
+        table.addTableColumn(pinSlotColumn)
         table.addTableColumn(appColumn)
         table.rowHeight = 32
         table.usesAlternatingRowBackgroundColors = true
@@ -491,6 +542,7 @@ extension AppDelegate {
     func refreshPreferences() {
         shortcutPopup?.selectItem(at: selectedModifierIndex)
         languagePopup?.selectItem(at: selectedLanguageIndex)
+        hudGlassStylePopup?.selectItem(at: HUDGlassStyle.allCases.firstIndex(of: hudGlassStyle) ?? 0)
         for (feature, checkbox) in featureCheckboxes {
             checkbox.state = isFeatureEnabled(feature) ? .on : .off
         }
@@ -527,13 +579,16 @@ extension AppDelegate {
                 hint = tr("Quit: ⌥-click a running app")
             case .finderHandling:
                 if isFeatureEnabled(.appShortcuts),
-                   let finderIndex = getActiveShortcutApps().firstIndex(where: { isFinder($0) }),
-                   finderIndex < 10 {
-                    let number = finderIndex == 9 ? "0" : "\(finderIndex + 1)"
+                   let finderSlot = getActiveShortcutApps().first(where: { isFinder($0.url) }) {
+                    let number = finderSlot.number == 10 ? "0" : "\(finderSlot.number)"
                     hint = String(format: tr("Finder: %@ + %@"), modifier, number)
                 } else {
                     hint = tr("Finder: no number shortcut")
                 }
+            case .windowCentering:
+                hint = String(format: tr("Center: %@ + C"), modifier)
+            case .hudShortcutHints:
+                hint = tr("HUD hints: window controls")
             }
             label.stringValue = hint
             label.toolTip = hint
@@ -566,6 +621,104 @@ extension AppDelegate {
         sender.doubleValue = peekDelay
         peekDelayValueLabel?.stringValue = peekDelayText
         refreshFeatureShortcutHints()
+    }
+
+    @objc func selectHUDGlassStyle(_ sender: NSPopUpButton) {
+        guard HUDGlassStyle.allCases.indices.contains(sender.indexOfSelectedItem) else { return }
+        let style = HUDGlassStyle.allCases[sender.indexOfSelectedItem]
+        guard style != hudGlassStyle else { return }
+        hudGlassStyle = style
+        if peekPanel?.isVisible == true {
+            showPeekHUD()
+        }
+    }
+
+    @objc func setPinnedSlotFromPreferences(_ sender: NSPopUpButton) {
+        guard prefApps.indices.contains(sender.tag) else { return }
+        let selectedIndex = sender.indexOfSelectedItem
+        let slot: Int? = selectedIndex == 0 ? nil : (selectedIndex == 10 ? 10 : selectedIndex)
+        setPinnedSlot(slot, for: prefApps[sender.tag])
+        refreshPreferences()
+    }
+
+    @objc func checkForUpdates() {
+        guard let url = URL(string: "https://github.com/Whiptheer/DockLauncher/releases") else {
+            NSLog("DockLauncher: the release URL is invalid")
+            return
+        }
+        NSWorkspace.shared.open(url)
+    }
+
+    @objc func exportUserPreferences() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.propertyList]
+        panel.nameFieldStringValue = "UserPreferences.plist"
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let destination = panel.url else { return }
+
+        do {
+            let snapshot = Dictionary(uniqueKeysWithValues: persistedPreferenceKeys.compactMap { key in
+                UserDefaults.standard.object(forKey: key).map { (key, $0) }
+            })
+            let data = try PropertyListSerialization.data(fromPropertyList: snapshot,
+                                                          format: .xml,
+                                                          options: 0)
+            try data.write(to: destination, options: .atomic)
+        } catch {
+            showPreferencesError(error)
+        }
+    }
+
+    @objc func importUserPreferences() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.propertyList]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        guard panel.runModal() == .OK, let source = panel.url else { return }
+
+        do {
+            let data = try Data(contentsOf: source)
+            let propertyList = try PropertyListSerialization.propertyList(from: data,
+                                                                          options: [],
+                                                                          format: nil)
+            guard let imported = propertyList as? [String: Any] else {
+                throw NSError(domain: "DockLauncher.Preferences",
+                              code: 1,
+                              userInfo: [NSLocalizedDescriptionKey: tr("The selected file is not a DockLauncher preferences file.")])
+            }
+            let recognizedValues = persistedPreferenceKeys.compactMap { key in
+                imported[key].map { (key, $0) }
+            }
+            guard !recognizedValues.isEmpty else {
+                throw NSError(domain: "DockLauncher.Preferences",
+                              code: 2,
+                              userInfo: [NSLocalizedDescriptionKey: tr("The selected file contains no DockLauncher preferences.")])
+            }
+
+            for key in persistedPreferenceKeys {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
+            for (key, value) in recognizedValues {
+                UserDefaults.standard.set(value, forKey: key)
+            }
+            backupUserSettings()
+            if !isFeatureEnabled(.peekMenu) { cancelPeek() }
+            registerHotKeys()
+            refreshPreferences()
+            if isFeatureEnabled(.peekMenu), peekPanel?.isVisible == true {
+                showPeekHUD()
+            }
+        } catch {
+            showPreferencesError(error)
+        }
+    }
+
+    private func showPreferencesError(_ error: Error) {
+        let alert = NSAlert()
+        alert.messageText = tr("Could not update preferences")
+        alert.informativeText = error.localizedDescription
+        alert.alertStyle = .warning
+        alert.runModal()
     }
 
     @objc func toggleAppExclusion(_ sender: NSButton) {
@@ -629,12 +782,12 @@ extension AppDelegate {
                 checkbox.centerYAnchor.constraint(equalTo: cell.centerYAnchor)
             ])
         } else if identifier == "shortcut" {
-            var slot = 0
-            for app in prefApps.prefix(row + 1) {
-                if !isExcluded(app) { slot += 1 }
-            }
-            let hasShortcut = !excluded && slot >= 1 && slot <= 10
-            let text = hasShortcut ? "\(modifierOptions[selectedModifierIndex].symbols)\(slot == 10 ? "0" : "\(slot)")" : "—"
+            let slot = getActiveShortcutApps().first(where: { $0.url == url })?.number
+            let hasShortcut = !excluded && slot != nil
+            let shortcutNumber = slot.map { $0 == 10 ? "0" : "\($0)" } ?? ""
+            let text = hasShortcut
+                ? "\(modifierOptions[selectedModifierIndex].symbols)\(shortcutNumber)"
+                : "—"
             let label = NSTextField(labelWithString: text)
             label.font = NSFont.monospacedSystemFont(ofSize: 13, weight: .medium)
             label.textColor = hasShortcut ? .labelColor : .tertiaryLabelColor
@@ -643,6 +796,23 @@ extension AppDelegate {
             NSLayoutConstraint.activate([
                 label.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 6),
                 label.centerYAnchor.constraint(equalTo: cell.centerYAnchor)
+            ])
+        } else if identifier == "pinSlot" {
+            let popup = NSPopUpButton()
+            popup.addItems(withTitles: [tr("Automatic"), "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])
+            popup.tag = row
+            popup.target = self
+            popup.action = #selector(setPinnedSlotFromPreferences(_:))
+            let pinnedSlot = pinnedAppSlots[url.path]
+            let selectedIndex = pinnedSlot.map { $0 == 10 ? 10 : $0 } ?? 0
+            popup.selectItem(at: selectedIndex)
+            popup.toolTip = tr("Pin this app to a fixed number shortcut slot.")
+            popup.translatesAutoresizingMaskIntoConstraints = false
+            cell.addSubview(popup)
+            NSLayoutConstraint.activate([
+                popup.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 4),
+                popup.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
+                popup.widthAnchor.constraint(lessThanOrEqualTo: cell.widthAnchor, constant: -8)
             ])
         } else {
             let iconView = NSImageView()
