@@ -28,8 +28,7 @@ fi
 cp MenuBarIcon.png "$APP_DIR/Contents/Resources/"
 cp MenuBarIcon@2x.png "$APP_DIR/Contents/Resources/"
 
-# Traductions : Localizable_<langue>.strings -> <langue>.lproj/Localizable.strings
-# (cherchées à côté du script ou dans un sous-dossier, ex. Localizations/)
+# Traductions : Localizations/Localizable_<langue>.strings -> <langue>.lproj/Localizable.strings
 LANG_COUNT=0
 while IFS= read -r f; do
     name="$(basename "$f")"
@@ -38,7 +37,7 @@ while IFS= read -r f; do
     mkdir -p "$APP_DIR/Contents/Resources/$lang.lproj"
     cp "$f" "$APP_DIR/Contents/Resources/$lang.lproj/Localizable.strings"
     LANG_COUNT=$((LANG_COUNT + 1))
-done < <(find . -maxdepth 2 -name 'Localizable_*.strings')
+done < <(find Localizations -maxdepth 1 -type f -name 'Localizable_*.strings')
 
 echo "Traductions installées : $LANG_COUNT langue(s)"
 if [ "$LANG_COUNT" = "0" ]; then
@@ -47,8 +46,13 @@ if [ "$LANG_COUNT" = "0" ]; then
 fi
 
 echo "Compilation..."
-swiftc DockLauncher.swift -target arm64-apple-macos11.0 -o "$APP_DIR/Contents/MacOS/$APP_NAME.arm64"
-swiftc DockLauncher.swift -target x86_64-apple-macos11.0 -o "$APP_DIR/Contents/MacOS/$APP_NAME.x86_64"
+if [ ! -f "Sources/main.swift" ]; then
+    echo "ERREUR : Sources/main.swift est introuvable."
+    exit 1
+fi
+
+swiftc Sources/*.swift -target arm64-apple-macos11.0 -o "$APP_DIR/Contents/MacOS/$APP_NAME.arm64"
+swiftc Sources/*.swift -target x86_64-apple-macos11.0 -o "$APP_DIR/Contents/MacOS/$APP_NAME.x86_64"
 lipo -create \
     "$APP_DIR/Contents/MacOS/$APP_NAME.arm64" \
     "$APP_DIR/Contents/MacOS/$APP_NAME.x86_64" \

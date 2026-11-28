@@ -88,7 +88,15 @@ DockLauncher uses `NSRunningApplication`, `NSWorkspace`, window information from
 
 | File | Purpose |
 |---|---|
-| `DockLauncher.swift` | Single-file Swift/AppKit application source |
+| `Sources/main.swift` | Application entry point |
+| `Sources/AppDelegate.swift` | Application lifecycle and menu bar interface |
+| `Sources/DockMonitor.swift` | Dock app discovery, ordering and exclusions |
+| `Sources/ShortcutManager.swift` | Global keyboard shortcut registration |
+| `Sources/WindowManager.swift` | App activation, reopening and window management |
+| `Sources/HUDWindow.swift` | Hold-to-peek floating app HUD |
+| `Sources/PreferencesWindow.swift` | Preferences window and app-order table |
+| `Sources/PreferencesStore.swift` | Persisted settings and settings backup |
+| `Sources/Localization.swift` | Shared feature, shortcut and localization types |
 | `Info.plist` | App metadata, version and declared languages |
 | `build.sh` | Universal build and ad-hoc signing script |
 | `AppIcon.icns` | App icon |
