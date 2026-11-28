@@ -24,11 +24,7 @@
   <circle cx="906" cy="310" r="178" stroke="#7065C2" stroke-opacity=".08"/>
 
   <g>
-    <rect x="88" y="91" width="62" height="62" rx="18" fill="#20222A"/>
-    <rect x="99" y="114" width="40" height="18" rx="9" fill="#454952" stroke="#747781" stroke-width="1.5"/>
-    <rect x="104" y="119" width="10" height="10" rx="3.5" fill="#5E8BFF"/>
-    <rect x="117" y="119" width="9" height="10" rx="3.5" fill="#E5E5E7"/>
-    <rect x="129" y="119" width="6" height="10" rx="3" fill="#E5E5E7"/>
+    <image href="brand-app-icon.png" x="88" y="91" width="62" height="62"/>
     <text x="174" y="139" fill="#272B43" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.8">DockLauncher</text>
 
     <rect x="90" y="190" width="520" height="2" rx="1" fill="#7466DF" fill-opacity=".18"/>
