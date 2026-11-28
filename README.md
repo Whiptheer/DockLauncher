@@ -13,7 +13,7 @@ Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on
 - **Floating shortcut menu / hold-to-peek HUD**: hold the configured modifier combination for 0.45 seconds by default to open the floating app menu; adjust the delay from 0.1 to 1.5 seconds in Preferences. By default, hold **⌘⌥**. Release the modifiers to close it.
 - **Clickable floating app icons**: click an icon while holding **⌘ + Option** to activate the app exactly as if you had typed its number shortcut.
 - **Finder-aware behavior**: pressing the Finder shortcut hides an active Finder window, and pressing it again restores that window without opening an unnecessary duplicate.
-- **Window snapping**: use the configured modifier combination plus an arrow to snap left/right, maximize up, or restore/minimize down. Add **Shift** to move the active window to an adjacent display; if the configured modifiers already include Shift, add **Control** instead.
+- **Window snapping**: use the configured modifier combination plus an arrow to snap left/right, maximize up, or restore/minimize down. Add **Shift** to move the active window to an adjacent display; if the configured modifiers already include Shift, add **Control** instead (note: **Control + Left/Right Arrow** may conflict with default macOS Mission Control shortcuts for switching Spaces).
 - **Window control**: macOS requests Accessibility access before DockLauncher resizes, minimizes or moves windows in other apps.
 - **Feature switches**: independently enable or disable app shortcuts, windowless-app reopening, window snapping, display movement, the hold-to-peek menu, Option-click to quit, and Finder-specific behavior in Preferences.
 - **Preferences**: choose the shortcut combination, exclude apps, ignore Finder, reorder apps, or reset to Dock order.
@@ -39,7 +39,7 @@ Press `⌘⌥1` to open your first Dock app, `⌘⌥2` for the second, and so on
 Requirements: macOS 11 or later and Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/Whiptheer/DockLauncher.git
+git clone [https://github.com/Whiptheer/DockLauncher.git](https://github.com/Whiptheer/DockLauncher.git)
 cd DockLauncher
 chmod +x build.sh
 ./build.sh
@@ -50,7 +50,7 @@ The script creates a universal `DockLauncher.app`, signs it ad-hoc and installs 
 ## Usage
 
 - Press the configured modifier combination plus a number to activate the app in that slot.
-- Press the configured modifier combination plus **Left/Right Arrow** to snap the active window to that half of the screen; **Up** restores minimized windows first, otherwise it maximizes the active window, and **Down** restores it or minimizes it. Add **Shift** to move it to an adjacent display.
+- Press the configured modifier combination plus **Left/Right Arrow** to snap the active window to that half of the screen; **Up** restores minimized windows first, otherwise it maximizes the active window, and **Down** restores it or minimizes it. Add **Shift** (or **Control** when your configured modifiers already include Shift) to move it to an adjacent display—note that **Control + Left/Right Arrow** can conflict with macOS's default Mission Control shortcuts for switching Spaces unless disabled in **System Settings > Keyboard > Keyboard Shortcuts > Mission Control**.
 - Hold the configured modifier combination to open the floating app menu. The default delay is 0.45 seconds and can be adjusted from 0.1 to 1.5 seconds in Preferences. By default, hold **⌘⌥**; the menu closes when the modifiers are released.
 - With **⌘ + Option** held, click an app icon in the floating menu to perform the same action as typing that app's number shortcut.
 - Use the menu bar icon to open Preferences, change the language or quit.
