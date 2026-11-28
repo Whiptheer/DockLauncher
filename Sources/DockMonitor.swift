@@ -1,4 +1,95 @@
 import Cocoa
+import Darwin
+
+struct AppShortcutSlot {
+    let number: Int
+    let url: URL
+}
+
+final class DockMonitor {
+    private let onChange: () -> Void
+    private var workspaceObservers: [NSObjectProtocol] = []
+    private var dockPreferencesWatcher: DispatchSourceFileSystemObject?
+    private var isStarted = false
+
+    init(onChange: @escaping () -> Void) {
+        self.onChange = onChange
+    }
+
+    func start() {
+        guard !isStarted else { return }
+        isStarted = true
+        let notificationCenter = NSWorkspace.shared.notificationCenter
+        let applicationEvents: [Notification.Name] = [
+            NSWorkspace.didLaunchApplicationNotification,
+            NSWorkspace.didTerminateApplicationNotification,
+            NSWorkspace.didHideApplicationNotification,
+            NSWorkspace.didUnhideApplicationNotification,
+            NSWorkspace.didActivateApplicationNotification,
+            NSWorkspace.didDeactivateApplicationNotification
+        ]
+        workspaceObservers = applicationEvents.map { name in
+            notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.onChange()
+            }
+        }
+        startWatchingDockPreferences()
+    }
+
+    func stop() {
+        isStarted = false
+        for observer in workspaceObservers {
+            NSWorkspace.shared.notificationCenter.removeObserver(observer)
+        }
+        workspaceObservers.removeAll()
+        stopWatchingDockPreferences()
+    }
+
+    private func startWatchingDockPreferences() {
+        guard isStarted, dockPreferencesWatcher == nil else { return }
+        let path = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Preferences/com.apple.dock.plist")
+            .path
+        let descriptor = open(path, O_EVTONLY)
+        guard descriptor >= 0 else {
+            NSLog("DockLauncher: could not watch the Dock preferences file at %@",
+                  path)
+            return
+        }
+
+        let watcher = DispatchSource.makeFileSystemObjectSource(
+            fileDescriptor: descriptor,
+            eventMask: [.write, .delete, .rename],
+            queue: .main
+        )
+        watcher.setEventHandler { [weak self, weak watcher] in
+            guard let self, let watcher else { return }
+            let events = watcher.data
+            self.onChange()
+            if events.contains(.delete) || events.contains(.rename) {
+                self.dockPreferencesWatcher = nil
+                watcher.cancel()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                    self?.startWatchingDockPreferences()
+                }
+            }
+        }
+        watcher.setCancelHandler {
+            close(descriptor)
+        }
+        dockPreferencesWatcher = watcher
+        watcher.resume()
+    }
+
+    private func stopWatchingDockPreferences() {
+        dockPreferencesWatcher?.cancel()
+        dockPreferencesWatcher = nil
+    }
+
+    deinit {
+        stop()
+    }
+}
 
 extension AppDelegate {
     // MARK: - Ordre des applications (indépendant du Dock)
@@ -72,9 +163,26 @@ extension AppDelegate {
         return apps.filter { !isExcluded($0) }
     }
 
-    func getActiveShortcutApps() -> [URL] {
-        var apps = getDockApps()
-        let dockBundleIDs = Set(apps.compactMap { Bundle(url: $0)?.bundleIdentifier })
+    func getActiveShortcutApps() -> [AppShortcutSlot] {
+        var slots = Array<URL?>(repeating: nil, count: 10)
+        let dockApps = getDockApps()
+        let pinned = pinnedAppSlots
+        var pinnedPaths = Set<String>()
+        for app in dockApps {
+            guard let slot = pinned[app.path],
+                  slots[slot - 1] == nil else {
+                continue
+            }
+            slots[slot - 1] = app
+            pinnedPaths.insert(app.path)
+        }
+
+        for app in dockApps where !pinnedPaths.contains(app.path) && pinned[app.path] == nil {
+            guard let slot = slots.firstIndex(where: { $0 == nil }) else { break }
+            slots[slot] = app
+        }
+
+        let dockBundleIDs = Set(dockAppsAll().compactMap { Bundle(url: $0)?.bundleIdentifier })
         let runningUndocked = NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy == .regular && $0.bundleIdentifier != Bundle.main.bundleIdentifier }
             .compactMap(\.bundleURL)
@@ -84,13 +192,36 @@ extension AppDelegate {
             }
 
         var seenBundleIDs = dockBundleIDs
-        for url in runningUndocked where apps.count < 10 {
+        for url in runningUndocked {
             guard let bundleID = Bundle(url: url)?.bundleIdentifier,
                   !seenBundleIDs.contains(bundleID) else { continue }
+            guard let slot = slots.firstIndex(where: { $0 == nil }) else { break }
             seenBundleIDs.insert(bundleID)
-            apps.append(url)
+            slots[slot] = url
         }
-        return apps
+
+        return slots.enumerated().compactMap { index, url in
+            url.map { AppShortcutSlot(number: index + 1, url: $0) }
+        }
+    }
+
+    func setPinnedSlot(_ slot: Int?, for app: URL) {
+        var pins = pinnedAppSlots
+        let currentSlot = pins[app.path]
+            ?? getActiveShortcutApps().first(where: { $0.url == app })?.number
+        if let slot {
+            if let otherPath = pins.first(where: { $0.value == slot && $0.key != app.path })?.key {
+                if let currentSlot, currentSlot != slot {
+                    pins[otherPath] = currentSlot
+                } else {
+                    pins.removeValue(forKey: otherPath)
+                }
+            }
+            pins[app.path] = slot
+        } else {
+            pins.removeValue(forKey: app.path)
+        }
+        pinnedAppSlots = pins
     }
 
     func saveOrder() {

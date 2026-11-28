@@ -1,5 +1,19 @@
 # Patch notes
 
+## v3.1.0 — November 29, 2026
+
+### New
+- Choose Clear (transparent), Regular (standard), or Opaque (neutral high-contrast) for the hold-to-peek HUD, with an optional shortcut-hints footer and per-app open-window indicators.
+- Choose HUD apps with the number shortcuts or modifier-click an icon; arrow keys remain dedicated to window controls.
+- Optionally center the active window with the configured modifiers plus C.
+- Pin Dock apps to fixed number shortcuts; other eligible apps fill unpinned slots.
+- Import and export preferences, and open the release page from Preferences without automatic network requests.
+
+### Improved
+- Dock state is monitored through workspace notifications and a file-system watcher rather than polling.
+- HUD placement and adaptive appearance support multi-display setups.
+- Changing the HUD glass style updates an already-visible HUD; Clear is more transparent than Regular, while Opaque uses an adaptive neutral frosted overlay. Existing Tinted settings are migrated to Opaque.
+
 ## v3.0.3 — November 28, 2026
 
 ### Improved

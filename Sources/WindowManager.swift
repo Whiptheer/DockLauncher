@@ -299,9 +299,42 @@ extension AppDelegate {
 
         let windowKey = CFHash(window)
         let currentFrame = appKitFrame(fromAccessibilityFrame: currentAXFrame)
+        let isTrackedSnap = snappedFrames[windowKey].map {
+            framesMatch(currentAXFrame, $0)
+        } ?? false
+        if action == .snapUp {
+            if !isTrackedSnap {
+                restoreFrames[windowKey] = currentAXFrame
+            }
+            guard let screen = screen(for: currentFrame) else { return }
+            let target = accessibilityFrame(fromAppKitFrame: screen.visibleFrame)
+            if setWindowFrame(target, for: window, in: application) {
+                snappedFrames[windowKey] = target
+            }
+            return
+        }
+
+        if action == .snapDown {
+            if isTrackedSnap {
+                guard let restoreFrame = restoreFrames[windowKey] else {
+                    NSLog("DockLauncher: the snapped window has no saved restore frame")
+                    return
+                }
+                if setWindowFrame(restoreFrame, for: window, in: application) {
+                    restoreFrames.removeValue(forKey: windowKey)
+                    snappedFrames.removeValue(forKey: windowKey)
+                }
+            } else {
+                restoreFrames.removeValue(forKey: windowKey)
+                snappedFrames.removeValue(forKey: windowKey)
+                minimizeWindow(window)
+            }
+            return
+        }
+
         switch action {
-        case .snapLeft, .snapRight, .snapUp:
-            if restoreFrames[windowKey] == nil {
+        case .snapLeft, .snapRight:
+            if !isTrackedSnap {
                 restoreFrames[windowKey] = currentAXFrame
             }
             guard let screen = screen(for: currentFrame) else { return }
@@ -314,30 +347,51 @@ extension AppDelegate {
             case .snapRight:
                 target = CGRect(x: visible.midX, y: visible.minY,
                                 width: visible.width / 2, height: visible.height)
-            default:
-                target = visible
+            default: return
             }
-            setWindowFrame(accessibilityFrame(fromAppKitFrame: target), for: window)
-        case .snapDown:
-            if let restoreFrame = restoreFrames.removeValue(forKey: windowKey) {
-                setWindowFrame(restoreFrame, for: window)
-            } else {
-                var minimizeButtonRef: CFTypeRef?
-                let buttonResult = AXUIElementCopyAttributeValue(window,
-                                                                 kAXMinimizeButtonAttribute as CFString,
-                                                                 &minimizeButtonRef)
-                if buttonResult == .success,
-                   let minimizeButton = accessibilityElement(from: minimizeButtonRef) {
-                    let result = AXUIElementPerformAction(minimizeButton, kAXPressAction as CFString)
-                    if result != .success {
-                        NSLog("DockLauncher: could not minimize the focused window (AX error %d)", result.rawValue)
-                    }
-                } else {
-                    NSLog("DockLauncher: the focused window has no accessible minimize button")
-                }
+            let targetAXFrame = accessibilityFrame(fromAppKitFrame: target)
+            if setWindowFrame(targetAXFrame, for: window, in: application) {
+                snappedFrames[windowKey] = targetAXFrame
             }
+        case .center:
+            guard let screen = screen(for: currentFrame) else { return }
+            let visible = screen.visibleFrame
+            let width = min(currentFrame.width, visible.width * 0.70)
+            let height = min(currentFrame.height, visible.height * 0.75)
+            let target = CGRect(x: visible.midX - width / 2,
+                                y: visible.midY - height / 2,
+                                width: width,
+                                height: height)
+            if setWindowFrame(accessibilityFrame(fromAppKitFrame: target),
+                              for: window,
+                              in: application) {
+                restoreFrames.removeValue(forKey: windowKey)
+                snappedFrames.removeValue(forKey: windowKey)
+            }
+        case .snapUp, .snapDown:
+            return
         case .moveLeft, .moveRight, .moveUp, .moveDown:
-            moveWindow(currentFrame, action: action, window: window, windowKey: windowKey)
+            moveWindow(currentFrame,
+                       action: action,
+                       window: window,
+                       application: application,
+                       windowKey: windowKey)
+        }
+    }
+
+    private func minimizeWindow(_ window: AXUIElement) {
+        var minimizeButtonRef: CFTypeRef?
+        let buttonResult = AXUIElementCopyAttributeValue(window,
+                                                         kAXMinimizeButtonAttribute as CFString,
+                                                         &minimizeButtonRef)
+        if buttonResult == .success,
+           let minimizeButton = accessibilityElement(from: minimizeButtonRef) {
+            let result = AXUIElementPerformAction(minimizeButton, kAXPressAction as CFString)
+            if result != .success {
+                NSLog("DockLauncher: could not minimize the focused window (AX error %d)", result.rawValue)
+            }
+        } else {
+            NSLog("DockLauncher: the focused window has no accessible minimize button")
         }
     }
 
@@ -369,24 +423,79 @@ extension AppDelegate {
         return (value as! AXUIElement)
     }
 
-    private func setWindowFrame(_ frame: CGRect, for window: AXUIElement) {
+    private func setWindowFrame(_ frame: CGRect,
+                                for window: AXUIElement,
+                                in application: AXUIElement) -> Bool {
         var size = frame.size
         var position = frame.origin
         guard let sizeValue = AXValueCreate(.cgSize, &size),
               let positionValue = AXValueCreate(.cgPoint, &position) else {
             NSLog("DockLauncher: could not create an Accessibility window frame")
-            return
+            return false
+        }
+
+        let enhancedInterfaceAttribute = "AXEnhancedUserInterface" as CFString
+        var enhancedInterfaceValue: CFTypeRef?
+        let wasEnhanced = AXUIElementCopyAttributeValue(application,
+                                                        enhancedInterfaceAttribute,
+                                                        &enhancedInterfaceValue) == .success
+            && (enhancedInterfaceValue as? Bool == true)
+        var disabledEnhancedInterface = false
+        if wasEnhanced {
+            let result = AXUIElementSetAttributeValue(application,
+                                                      enhancedInterfaceAttribute,
+                                                      kCFBooleanFalse)
+            if result == .success {
+                disabledEnhancedInterface = true
+            } else {
+                NSLog("DockLauncher: could not disable enhanced Accessibility UI during frame update (AX error %d)",
+                      result.rawValue)
+            }
+        }
+        defer {
+            if disabledEnhancedInterface {
+                let result = AXUIElementSetAttributeValue(application,
+                                                          enhancedInterfaceAttribute,
+                                                          kCFBooleanTrue)
+                if result != .success {
+                    NSLog("DockLauncher: could not restore enhanced Accessibility UI after frame update (AX error %d)",
+                          result.rawValue)
+                }
+            }
+        }
+
+        let firstPositionResult = AXUIElementSetAttributeValue(window,
+                                                               kAXPositionAttribute as CFString,
+                                                               positionValue)
+        guard firstPositionResult == .success else {
+            NSLog("DockLauncher: could not set the window's initial position (AX error %d)",
+                  firstPositionResult.rawValue)
+            return false
         }
 
         let sizeResult = AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, sizeValue)
         guard sizeResult == .success else {
             NSLog("DockLauncher: could not resize the focused window (AX error %d)", sizeResult.rawValue)
-            return
+            return false
         }
-        let positionResult = AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, positionValue)
-        if positionResult != .success {
-            NSLog("DockLauncher: could not move the focused window (AX error %d)", positionResult.rawValue)
+
+        let finalPositionResult = AXUIElementSetAttributeValue(window,
+                                                               kAXPositionAttribute as CFString,
+                                                               positionValue)
+        guard finalPositionResult == .success else {
+            NSLog("DockLauncher: could not set the window's final position (AX error %d)",
+                  finalPositionResult.rawValue)
+            return false
         }
+        return true
+    }
+
+    private func framesMatch(_ first: CGRect, _ second: CGRect) -> Bool {
+        let tolerance: CGFloat = 5
+        return abs(first.origin.x - second.origin.x) <= tolerance
+            && abs(first.origin.y - second.origin.y) <= tolerance
+            && abs(first.width - second.width) <= tolerance
+            && abs(first.height - second.height) <= tolerance
     }
 
     private var accessibilityDesktopTop: CGFloat {
@@ -414,6 +523,7 @@ extension AppDelegate {
     private func moveWindow(_ frame: CGRect,
                             action: WindowShortcutAction,
                             window: AXUIElement,
+                            application: AXUIElement,
                             windowKey: CFHashCode) {
         guard let currentScreen = screen(for: frame) else { return }
         let destination: NSScreen? = NSScreen.screens
@@ -452,7 +562,11 @@ extension AppDelegate {
                 .offsetBy(dx: deltaX, dy: deltaY)
             restoreFrames[windowKey] = accessibilityFrame(fromAppKitFrame: restoreAppKitFrame)
         }
-        setWindowFrame(accessibilityFrame(fromAppKitFrame: target), for: window)
+        let targetAXFrame = accessibilityFrame(fromAppKitFrame: target)
+        if setWindowFrame(targetAXFrame, for: window, in: application),
+           restoreFrames[windowKey] != nil {
+            snappedFrames[windowKey] = targetAXFrame
+        }
     }
 
     func openFinderWindow(running: NSRunningApplication? = nil) {
