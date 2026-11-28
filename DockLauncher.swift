@@ -736,30 +736,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         featureCheckboxes.removeAll()
         featureShortcutHintLabels.removeAll()
         let featuresContent = makePreferencesStack(spacing: 8)
-        for feature in FeaturePreference.allCases {
-            let checkbox = NSButton(checkboxWithTitle: tr(feature.titleKey),
-                                    target: self,
-                                    action: #selector(toggleFeatureFromPreferences(_:)))
-            checkbox.tag = feature.rawValue
-            featureCheckboxes[feature] = checkbox
-
-            let hint = NSTextField(labelWithString: "")
-            hint.font = NSFont.systemFont(ofSize: 10)
-            hint.textColor = .secondaryLabelColor
-            hint.alignment = .right
-            hint.lineBreakMode = .byTruncatingTail
-            hint.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-            checkbox.setContentHuggingPriority(.defaultLow, for: .horizontal)
-            let spacer = NSView()
-            let row = NSStackView(views: [checkbox, spacer, hint])
-            row.orientation = .horizontal
-            row.alignment = .centerY
-            row.spacing = 8
-            spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
-            featuresContent.addArrangedSubview(row)
-            row.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
-            featureShortcutHintLabels[feature] = hint
-        }
 
         let peekDelaySlider = NSSlider(value: peekDelay,
                                        minValue: 0.1,
@@ -781,8 +757,42 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         delayControl.spacing = 12
         peekDelaySlider.setContentHuggingPriority(.defaultLow, for: .horizontal)
         let delayRow = makePreferencesRow(label: tr("Peek menu delay"), control: delayControl)
-        featuresContent.addArrangedSubview(delayRow)
-        delayRow.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
+
+        for feature in FeaturePreference.allCases {
+            let checkbox = NSButton(checkboxWithTitle: tr(feature.titleKey),
+                                    target: self,
+                                    action: #selector(toggleFeatureFromPreferences(_:)))
+            checkbox.tag = feature.rawValue
+            featureCheckboxes[feature] = checkbox
+
+            let hint = NSTextField(labelWithString: "")
+            hint.font = NSFont.systemFont(ofSize: 10)
+            hint.textColor = .secondaryLabelColor
+            hint.alignment = .right
+            hint.lineBreakMode = .byTruncatingTail
+            hint.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            checkbox.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            let spacer = NSView()
+            let row = NSStackView(views: [checkbox, spacer, hint])
+            row.orientation = .horizontal
+            row.alignment = .centerY
+            row.spacing = 8
+            spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
+            if feature == .peekMenu {
+                let peekMenuGroup = makePreferencesStack(spacing: 4)
+                peekMenuGroup.addArrangedSubview(row)
+                peekMenuGroup.addArrangedSubview(delayRow)
+                featuresContent.addArrangedSubview(peekMenuGroup)
+                peekMenuGroup.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
+                row.widthAnchor.constraint(equalTo: peekMenuGroup.widthAnchor).isActive = true
+                delayRow.widthAnchor.constraint(equalTo: peekMenuGroup.widthAnchor).isActive = true
+            } else {
+                featuresContent.addArrangedSubview(row)
+                row.widthAnchor.constraint(equalTo: featuresContent.widthAnchor).isActive = true
+            }
+            featureShortcutHintLabels[feature] = hint
+        }
 
         let orderContent = makePreferencesStack(spacing: 10)
 
@@ -926,14 +936,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     private func updatePreferencesSidebarForScroll() {
-        guard let scrollView = preferencesScrollView,
-              let documentView = scrollView.documentView else { return }
+        guard let documentView = preferencesScrollView?.documentView else { return }
 
-        let sectionThreshold = scrollView.contentView.bounds.minY + 40
+        let visibleRect = documentView.visibleRect
+        let sectionThreshold = visibleRect.minY + visibleRect.height * 0.35
         var visibleSection: PreferencesSection = .keyboard
         for section in PreferencesSection.allCases {
             guard let anchor = preferencesSectionAnchors[section] else { continue }
-            if anchor.convert(.zero, to: documentView).y > sectionThreshold {
+            let headingFrame = anchor.convert(anchor.bounds, to: documentView)
+            if headingFrame.minY > sectionThreshold {
                 break
             }
             visibleSection = section
