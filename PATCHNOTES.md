@@ -1,5 +1,10 @@
 # Patch notes
 
+## v3.0.3 — November 28, 2026
+
+### Improved
+- The hold-to-peek HUD is centered on the display where the pointer is located, making it easier to find on multi-monitor setups.
+
 ## v3.0.2 — November 28, 2026
 
 ### Fixed
