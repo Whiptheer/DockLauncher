@@ -280,6 +280,11 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   .shortcut-layout .section-heading { max-width: 620px; }
 }
 
+@media (max-width: 700px) {
+  .nav-links { gap: 14px; }
+  .nav-links a[href="#shortcuts"], .nav-github { display: none; }
+}
+
 @media (max-width: 600px) {
   .shell { width: min(100% - 36px, 500px); }
   .nav { min-height: 66px; }
