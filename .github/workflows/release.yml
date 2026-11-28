@@ -1,0 +1,86 @@
+name: Publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - name: Check out DockLauncher
+        uses: actions/checkout@v4
+
+      - name: Build universal app
+        run: chmod +x build.sh && ./build.sh
+
+      - name: Package app and calculate checksum
+        id: package
+        env:
+          ZIP_NAME: DockLauncher-${{ github.ref_name }}.zip
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent DockLauncher.app "$ZIP_NAME"
+          SHA256="$(shasum -a 256 "$ZIP_NAME" | awk '{print $1}')"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_NAME: DockLauncher-${{ github.ref_name }}.zip
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          gh release create "$TAG_NAME" "$ZIP_NAME" \
+            --title "DockLauncher $VERSION" \
+            --generate-notes
+
+      - name: Check out Homebrew tap
+        uses: actions/checkout@v4
+        with:
+          repository: Whiptheer/homebrew-tap
+          ref: main
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: homebrew-tap
+
+      - name: Update Homebrew cask
+        working-directory: homebrew-tap
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+          SHA256: ${{ steps.package.outputs.sha256 }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          export VERSION SHA256
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          cask = Path("Casks/docklauncher.rb")
+          content = cask.read_text()
+          content, version_count = re.subn(
+              r'(?m)^  version "[^"]+"$',
+              f'  version "{os.environ["VERSION"]}"',
+              content,
+          )
+          content, sha_count = re.subn(
+              r'(?m)^  sha256 "[^"]+"$',
+              f'  sha256 "{os.environ["SHA256"]}"',
+              content,
+          )
+          if version_count != 1 or sha_count != 1:
+              raise SystemExit(
+                  f"Expected one version and checksum entry, found "
+                  f"{version_count} and {sha_count}"
+              )
+          cask.write_text(content)
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/docklauncher.rb
+          git commit -m "chore: update DockLauncher cask to $VERSION"
+          git push origin main
