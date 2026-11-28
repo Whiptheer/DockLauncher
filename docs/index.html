@@ -5,15 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101522">
     <meta name="description" content="DockLauncher brings your Mac's Dock to your keyboard. Launch apps, preview shortcuts, and arrange windows with simple global shortcuts." data-i18n-content="meta.description">
+    <link rel="canonical" href="https://whiptheer.github.io/DockLauncher/?lang=en">
+    <link rel="alternate" hreflang="en" href="https://whiptheer.github.io/DockLauncher/?lang=en">
+    <link rel="alternate" hreflang="fr" href="https://whiptheer.github.io/DockLauncher/?lang=fr">
+    <link rel="alternate" hreflang="es" href="https://whiptheer.github.io/DockLauncher/?lang=es">
+    <link rel="alternate" hreflang="de" href="https://whiptheer.github.io/DockLauncher/?lang=de">
+    <link rel="alternate" hreflang="ja" href="https://whiptheer.github.io/DockLauncher/?lang=ja">
+    <link rel="alternate" hreflang="zh-Hans" href="https://whiptheer.github.io/DockLauncher/?lang=zh-Hans">
+    <link rel="alternate" hreflang="pt" href="https://whiptheer.github.io/DockLauncher/?lang=pt">
+    <link rel="alternate" hreflang="ru" href="https://whiptheer.github.io/DockLauncher/?lang=ru">
+    <link rel="alternate" hreflang="x-default" href="https://whiptheer.github.io/DockLauncher/">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://whiptheer.github.io/DockLauncher/?lang=en">
     <meta property="og:title" content="DockLauncher — Your Dock, one shortcut away" data-i18n-content="meta.title">
     <meta property="og:description" content="Launch, switch, and arrange your Mac apps from anywhere." data-i18n-content="meta.ogDescription">
-    <meta property="og:image" content="https://whiptheer.github.io/DockLauncher/assets/docklauncher-icon.png">
+    <meta property="og:image" content="https://whiptheer.github.io/DockLauncher/assets/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DockLauncher: your Mac Dock, one shortcut away">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DockLauncher — Your Dock, one shortcut away" data-i18n-content="meta.title">
+    <meta name="twitter:description" content="Launch, switch, and arrange your Mac apps from anywhere." data-i18n-content="meta.ogDescription">
+    <meta name="twitter:image" content="https://whiptheer.github.io/DockLauncher/assets/social-preview.png">
     <title data-i18n-title="meta.title">DockLauncher — Your Dock, one shortcut away</title>
     <link rel="icon" href="assets/docklauncher-icon.png" type="image/png">
-    <link rel="stylesheet" href="styles.css?v=23">
+    <script src="theme.js?v=2"></script>
+    <link rel="stylesheet" href="styles.css?v=32">
   </head>
   <body id="top">
+    <div class="page-progress" aria-hidden="true"><span class="page-progress-bar"></span></div>
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation" data-i18n-aria-label="nav.aria">
         <a class="brand" href="#top" aria-label="DockLauncher home" data-i18n-aria-label="nav.home">
@@ -25,19 +46,32 @@
           <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
           <a href="#install" data-i18n="nav.install">Install</a>
           <a class="nav-github" href="https://github.com/Whiptheer/DockLauncher">GitHub <span aria-hidden="true">↗</span></a>
-          <label class="language-picker">
-            <span class="sr-only" data-i18n="language.label">Website language</span>
-            <select id="language-select" class="language-select" aria-label="Website language" data-i18n-aria-label="language.label">
-              <option value="en">English</option>
-              <option value="fr">Français</option>
-              <option value="es">Español</option>
-              <option value="de">Deutsch</option>
-              <option value="ja">日本語</option>
-              <option value="zh-Hans">简体中文</option>
-              <option value="pt">Português</option>
-              <option value="ru">Русский</option>
-            </select>
-          </label>
+          <div class="preferences-picker">
+            <button class="preferences-toggle" id="preferences-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="preferences-menu">
+              <span data-i18n="preferences.label">Preferences</span>
+              <svg class="preferences-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="preferences-menu" id="preferences-menu" role="menu" aria-label="Preferences" data-i18n-aria-label="preferences.label" hidden>
+              <div class="preferences-section" role="group" aria-labelledby="language-section-label">
+                <div class="preferences-section-label" id="language-section-label" data-i18n="language.label">Website language</div>
+                <button class="language-option" type="button" role="menuitemradio" data-language="en" aria-checked="false">English</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="fr" aria-checked="false">Français</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="es" aria-checked="false">Español</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="de" aria-checked="false">Deutsch</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="ja" aria-checked="false">日本語</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="zh-Hans" aria-checked="false">简体中文</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="pt" aria-checked="false">Português</button>
+                <button class="language-option" type="button" role="menuitemradio" data-language="ru" aria-checked="false">Русский</button>
+              </div>
+              <div class="preferences-divider" role="separator"></div>
+              <div class="preferences-section" role="group" aria-labelledby="theme-section-label">
+                <div class="preferences-section-label" id="theme-section-label" data-i18n="theme.label">Appearance</div>
+                <button class="theme-option" type="button" role="menuitemradio" data-theme-preference="system" aria-checked="true" data-i18n="theme.system">System</button>
+                <button class="theme-option" type="button" role="menuitemradio" data-theme-preference="light" aria-checked="false" data-i18n="theme.light">Light</button>
+                <button class="theme-option" type="button" role="menuitemradio" data-theme-preference="dark" aria-checked="false" data-i18n="theme.dark">Dark</button>
+              </div>
+            </div>
+          </div>
         </div>
       </nav>
     </header>
@@ -52,8 +86,10 @@
             <a class="button button-primary" href="#install"><span data-i18n="hero.cta">Get DockLauncher</span> <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="https://github.com/Whiptheer/DockLauncher"><span data-i18n="hero.github">Explore on GitHub</span> <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-meta">
-            <span data-i18n="hero.meta.os">macOS 11 and later</span><i></i><span data-i18n="hero.meta.arch">Apple silicon + Intel</span><i></i><span data-i18n="hero.meta.languages">8 languages</span>
+          <div class="hero-stats" aria-label="At a glance" data-i18n-aria-label="trust.aria">
+            <span class="hero-stat"><strong>10</strong><span data-i18n="trust.apps">app shortcuts</span></span>
+            <span class="hero-stat"><strong>0</strong><span data-i18n="trust.privacy">network requests by the app</span></span>
+            <span class="hero-stat"><strong>⌘⌥</strong><span data-i18n="trust.modifier">customizable modifier</span></span>
           </div>
         </div>
         <div class="hero-art">
@@ -75,15 +111,6 @@
             </div>
             <p class="visual-note" data-i18n="hero.visualNote">Real shortcuts. Your Dock order.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="trust-strip" aria-label="At a glance" data-i18n-aria-label="trust.aria">
-        <div class="shell trust-items">
-          <span><strong>10</strong> <span data-i18n="trust.apps">app shortcuts</span></span>
-          <span><strong>8</strong> <span data-i18n="trust.languages">languages</span></span>
-          <span><strong>0</strong> <span data-i18n="trust.privacy">network requests</span></span>
-          <span><strong>1</strong> <span data-i18n="trust.modifier">simple modifier</span></span>
         </div>
       </section>
 
@@ -114,7 +141,6 @@
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
             <h3 data-i18n="features.custom.title">Make it yours</h3>
             <p data-i18n="features.custom.description">Choose your modifier, reorder apps, exclude apps, and enable only the features you use. Your preferences stay on your Mac.</p>
-            <span class="feature-footnote" data-i18n="features.custom.footnote">Preferences available in 8 languages</span>
           </article>
         </div>
       </section>
@@ -140,7 +166,7 @@
         <div class="section-heading">
           <p class="eyebrow" data-i18n="install.eyebrow">Ready when you are</p>
           <h2 data-i18n-html="install.title">Up and running<br><span>in a few seconds.</span></h2>
-          <p data-i18n="install.description">Install with Homebrew or grab the latest universal release. DockLauncher supports both Apple silicon and Intel Macs.</p>
+          <p data-i18n="install.description">Install from Homebrew or download the latest release.</p>
         </div>
         <div class="install-grid">
           <article class="install-card install-card-primary">
@@ -157,12 +183,12 @@ brew install --cask docklauncher</code></pre>
             <h3 data-i18n="install.download.title">Download the app</h3>
             <p data-i18n="install.download.description">Move DockLauncher to your Applications folder and launch it from there.</p>
             <a class="button button-secondary install-download" href="https://github.com/Whiptheer/DockLauncher/releases/latest"><span data-i18n="install.download.button">Download for macOS</span> <span aria-hidden="true">↗</span></a>
-            <p class="install-note" data-i18n="install.download.note">The universal app supports macOS 11 and later.</p>
           </article>
         </div>
+        <p class="compatibility-note" data-i18n="install.compatibility">Requires macOS 11 or later; the universal app runs on Apple silicon and Intel Macs.</p>
         <div class="permissions-note">
           <span class="permissions-mark" aria-hidden="true">i</span>
-          <p data-i18n-html="install.permissions"><strong>First launch:</strong> The app is ad-hoc signed, so macOS may ask you to confirm opening it. In Finder, Control-click DockLauncher in Applications, choose <strong>Open</strong>, then confirm. Grant Accessibility access only if you want to use window management; macOS may request Automation consent for app reopening.</p>
+          <p data-i18n-html="install.permissions"><strong>First launch:</strong> The app is ad-hoc signed, so macOS may ask you to confirm opening it. In Finder, Control-click DockLauncher in Applications, choose <strong>Open</strong>, then confirm.<br><br>Grant Accessibility access only if you want to use window management; macOS may request Automation consent for app reopening.</p>
         </div>
       </section>
 
@@ -184,7 +210,10 @@ brew install --cask docklauncher</code></pre>
         <span class="copyright">© 2026 DockLauncher</span>
       </div>
     </footer>
-    <script src="language.js?v=2"></script>
-    <script src="motion.js?v=1"></script>
+    <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="nav.backToTop" aria-hidden="true" tabindex="-1" hidden>
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m-4 4 4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <script src="language.js?v=10"></script>
+    <script src="motion.js?v=3"></script>
   </body>
 </html>

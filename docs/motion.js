@@ -61,3 +61,29 @@ if (!motionPreference.matches && parallaxPreference.matches) {
     });
   });
 }
+
+const pageProgressBar = document.querySelector(".page-progress-bar");
+const backToTop = document.querySelector("#back-to-top");
+let scrollUpdateFrame;
+
+function updateScrollControls() {
+  scrollUpdateFrame = null;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  pageProgressBar.style.transform = `scaleX(${progress})`;
+
+  const shouldShowBackToTop = window.scrollY > 420;
+  if (!shouldShowBackToTop && document.activeElement === backToTop) return;
+  backToTop.hidden = !shouldShowBackToTop;
+  backToTop.setAttribute("aria-hidden", String(!shouldShowBackToTop));
+  backToTop.tabIndex = shouldShowBackToTop ? 0 : -1;
+}
+
+function scheduleScrollUpdate() {
+  if (!scrollUpdateFrame) scrollUpdateFrame = requestAnimationFrame(updateScrollControls);
+}
+
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate);
+backToTop.addEventListener("blur", scheduleScrollUpdate);
+updateScrollControls();
