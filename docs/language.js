@@ -8,15 +8,18 @@ const translations = {
     "nav.features": "Fonctionnalités",
     "nav.shortcuts": "Raccourcis",
     "nav.install": "Installation",
+    "nav.backToTop": "Retour en haut",
     "language.label": "Langue du site",
+    "preferences.label": "Préférences",
+    "theme.label": "Apparence",
+    "theme.system": "Système",
+    "theme.light": "Clair",
+    "theme.dark": "Sombre",
     "hero.eyebrow": "Un lanceur pensé pour macOS",
     "hero.title": "Votre Dock,<br><span>à un raccourci près.</span>",
     "hero.description": "Ouvrez l’app qu’il vous faut sans chercher le Dock. Changez d’app, affichez vos raccourcis et placez vos fenêtres au bon endroit, sans quitter le clavier.",
     "hero.cta": "Télécharger DockLauncher",
     "hero.github": "Découvrir sur GitHub",
-    "hero.meta.os": "macOS 11 et ultérieur",
-    "hero.meta.arch": "Apple silicon et Intel",
-    "hero.meta.languages": "8 langues",
     "hero.iconAlt": "Icône de l’app DockLauncher",
     "hero.openLabel": "OUVRIR UNE APP",
     "hero.arrangeLabel": "ORGANISER UNE FENÊTRE",
@@ -24,9 +27,8 @@ const translations = {
     "hero.visualNote": "Les vrais raccourcis. L’ordre de votre Dock.",
     "trust.aria": "En bref",
     "trust.apps": "raccourcis d’apps",
-    "trust.languages": "langues",
-    "trust.privacy": "requête réseau",
-    "trust.modifier": "modificateur simple",
+    "trust.privacy": "requête réseau de l’app",
+    "trust.modifier": "modificateur configurable",
     "features.eyebrow": "Moins de clics. Plus d’action.",
     "features.title": "Vos apps du quotidien,<br><span>toujours à portée de main.</span>",
     "features.description": "DockLauncher suit l’ordre de votre Dock : vos raccourcis sont familiers dès la première utilisation.",
@@ -39,7 +41,6 @@ const translations = {
     "features.windows.description": "Ancrez une fenêtre à gauche ou à droite, agrandissez-la, restaurez-la ou déplacez-la vers un autre écran avec les flèches.",
     "features.custom.title": "À votre façon",
     "features.custom.description": "Choisissez votre modificateur, réorganisez ou excluez des apps et activez seulement les fonctions utiles. Vos réglages restent sur votre Mac.",
-    "features.custom.footnote": "Préférences disponibles en 8 langues",
     "shortcuts.eyebrow": "La simplicité avant tout",
     "shortcuts.title": "Un modificateur.<br><span>Tout sous contrôle.</span>",
     "shortcuts.description": "Utilisez ⌘⌥ par défaut ou choisissez une autre combinaison dans les préférences. Les indications s’adaptent automatiquement.",
@@ -52,7 +53,7 @@ const translations = {
     "shortcuts.note": "La gestion des fenêtres nécessite l’accès à l’accessibilité. macOS peut aussi demander l’autorisation Automatisation pour rouvrir une app sans fenêtre ouverte.",
     "install.eyebrow": "Prêt quand vous l’êtes",
     "install.title": "Opérationnel<br><span>en quelques secondes.</span>",
-    "install.description": "Installez avec Homebrew ou téléchargez la dernière version universelle. DockLauncher fonctionne sur les Mac Apple silicon et Intel.",
+    "install.description": "Installez avec Homebrew ou téléchargez la dernière version.",
     "install.brew.label": "RECOMMANDÉ",
     "install.brew.title": "Installer avec Homebrew",
     "install.brew.description": "Installez ou mettez à jour depuis le Terminal.",
@@ -61,8 +62,8 @@ const translations = {
     "install.download.title": "Télécharger l’app",
     "install.download.description": "Placez DockLauncher dans le dossier Applications, puis ouvrez-la depuis ce dossier.",
     "install.download.button": "Télécharger pour macOS",
-    "install.download.note": "L’app universelle fonctionne sous macOS 11 et ultérieur.",
-    "install.permissions": "<strong>Au premier lancement :</strong> l’app est signée de manière ad hoc ; macOS peut vous demander de confirmer son ouverture. Dans le Finder, cliquez sur DockLauncher dans Applications en maintenant Contrôle, choisissez <strong>Ouvrir</strong>, puis confirmez. N’accordez l’accès à l’accessibilité que pour utiliser la gestion des fenêtres ; macOS peut demander l’autorisation Automatisation pour rouvrir des apps.",
+    "install.compatibility": "Nécessite macOS 11 ou ultérieur ; l’app universelle fonctionne sur Mac Apple silicon et Intel.",
+    "install.permissions": "<strong>Au premier lancement :</strong> l’app est signée de manière ad hoc ; macOS peut vous demander de confirmer son ouverture. Dans le Finder, cliquez sur DockLauncher dans Applications en maintenant Contrôle, choisissez <strong>Ouvrir</strong>, puis confirmez.<br><br>N’accordez l’accès à l’accessibilité que pour utiliser la gestion des fenêtres ; macOS peut demander l’autorisation Automatisation pour rouvrir des apps.",
     "closing.eyebrow": "Un peu moins de friction",
     "closing.title": "Restez concentré.",
     "closing.description": "Retrouvez votre Dock au clavier avec DockLauncher.",
@@ -80,15 +81,18 @@ const translations = {
     "nav.features": "Funciones",
     "nav.shortcuts": "Atajos",
     "nav.install": "Instalar",
+    "nav.backToTop": "Volver arriba",
     "language.label": "Idioma del sitio",
+    "preferences.label": "Preferencias",
+    "theme.label": "Apariencia",
+    "theme.system": "Sistema",
+    "theme.light": "Claro",
+    "theme.dark": "Oscuro",
     "hero.eyebrow": "Un lanzador diseñado para macOS",
     "hero.title": "Tu Dock,<br><span>a un atajo de distancia.</span>",
     "hero.description": "Abre la app que necesitas sin buscar el Dock. Cambia de app, consulta tus atajos y coloca las ventanas donde quieras, todo desde el teclado.",
     "hero.cta": "Descargar DockLauncher",
     "hero.github": "Ver en GitHub",
-    "hero.meta.os": "macOS 11 y posterior",
-    "hero.meta.arch": "Apple silicon e Intel",
-    "hero.meta.languages": "8 idiomas",
     "hero.iconAlt": "Icono de la app DockLauncher",
     "hero.openLabel": "ABRIR UNA APP",
     "hero.arrangeLabel": "ORGANIZAR UNA VENTANA",
@@ -96,9 +100,8 @@ const translations = {
     "hero.visualNote": "Atajos reales. El orden de tu Dock.",
     "trust.aria": "En resumen",
     "trust.apps": "atajos de apps",
-    "trust.languages": "idiomas",
-    "trust.privacy": "solicitudes de red",
-    "trust.modifier": "modificador sencillo",
+    "trust.privacy": "solicitudes de red de la app",
+    "trust.modifier": "modificador configurable",
     "features.eyebrow": "Menos búsquedas. Más acción.",
     "features.title": "Tus apps de siempre,<br><span>siempre a mano.</span>",
     "features.description": "DockLauncher sigue el orden de tu Dock para que los atajos te resulten familiares desde el primer momento.",
@@ -111,7 +114,6 @@ const translations = {
     "features.windows.description": "Ajusta una ventana a cualquiera de los lados, maximízala, restáurala o muévela a otra pantalla con las flechas.",
     "features.custom.title": "A tu manera",
     "features.custom.description": "Elige el modificador, cambia el orden o excluye apps y activa solo las funciones que uses. Tus preferencias se quedan en tu Mac.",
-    "features.custom.footnote": "Preferencias disponibles en 8 idiomas",
     "shortcuts.eyebrow": "Diseñado para ser sencillo",
     "shortcuts.title": "Un modificador.<br><span>Todo bajo control.</span>",
     "shortcuts.description": "Usa ⌘⌥ de forma predeterminada o elige otra combinación en Preferencias. Las indicaciones se actualizan automáticamente.",
@@ -124,7 +126,7 @@ const translations = {
     "shortcuts.note": "La gestión de ventanas requiere acceso a Accesibilidad. macOS también puede pedir permiso de Automatización para volver a abrir una app sin ventanas abiertas.",
     "install.eyebrow": "Cuando quieras",
     "install.title": "En marcha<br><span>en unos segundos.</span>",
-    "install.description": "Instálala con Homebrew o descarga la última versión universal. DockLauncher es compatible con Mac Apple silicon e Intel.",
+    "install.description": "Instálala con Homebrew o descarga la última versión.",
     "install.brew.label": "RECOMENDADO",
     "install.brew.title": "Instalar con Homebrew",
     "install.brew.description": "Instala o actualiza desde el Terminal.",
@@ -133,8 +135,8 @@ const translations = {
     "install.download.title": "Descargar la app",
     "install.download.description": "Mueve DockLauncher a la carpeta Aplicaciones y ábrela desde allí.",
     "install.download.button": "Descargar para macOS",
-    "install.download.note": "La app universal es compatible con macOS 11 y posterior.",
-    "install.permissions": "<strong>Primer inicio:</strong> la app tiene firma ad hoc, por lo que macOS puede pedirte que confirmes que quieres abrirla. En Finder, haz clic en DockLauncher dentro de Aplicaciones mientras mantienes Control, elige <strong>Abrir</strong> y confirma. Concede acceso a Accesibilidad solo si quieres usar la gestión de ventanas; macOS puede solicitar permiso de Automatización para reabrir apps.",
+    "install.compatibility": "Requiere macOS 11 o posterior; la app universal funciona en Mac con Apple silicon e Intel.",
+    "install.permissions": "<strong>Primer inicio:</strong> la app tiene firma ad hoc, por lo que macOS puede pedirte que confirmes que quieres abrirla. En Finder, haz clic en DockLauncher dentro de Aplicaciones mientras mantienes Control, elige <strong>Abrir</strong> y confirma.<br><br>Concede acceso a Accesibilidad solo si quieres usar la gestión de ventanas; macOS puede solicitar permiso de Automatización para reabrir apps.",
     "closing.eyebrow": "Un poco menos de fricción",
     "closing.title": "Sigue a tu ritmo.",
     "closing.description": "Lleva tu Dock al teclado con DockLauncher.",
@@ -152,15 +154,18 @@ const translations = {
     "nav.features": "Funktionen",
     "nav.shortcuts": "Kurzbefehle",
     "nav.install": "Installation",
+    "nav.backToTop": "Nach oben",
     "language.label": "Website-Sprache",
+    "preferences.label": "Einstellungen",
+    "theme.label": "Darstellung",
+    "theme.system": "System",
+    "theme.light": "Hell",
+    "theme.dark": "Dunkel",
     "hero.eyebrow": "Ein fokussierter Launcher für macOS",
     "hero.title": "Dein Dock,<br><span>nur einen Kurzbefehl entfernt.</span>",
     "hero.description": "Öffne die gewünschte App, ohne das Dock zu suchen. Wechsle zwischen Apps, sieh Kurzbefehle nach und platziere Fenster genau dort, wo du sie brauchst – alles per Tastatur.",
     "hero.cta": "DockLauncher laden",
     "hero.github": "Auf GitHub ansehen",
-    "hero.meta.os": "macOS 11 und neuer",
-    "hero.meta.arch": "Apple Silicon und Intel",
-    "hero.meta.languages": "8 Sprachen",
     "hero.iconAlt": "DockLauncher-App-Symbol",
     "hero.openLabel": "APP ÖFFNEN",
     "hero.arrangeLabel": "FENSTER ANORDNEN",
@@ -168,9 +173,8 @@ const translations = {
     "hero.visualNote": "Echte Kurzbefehle. Die Reihenfolge deines Docks.",
     "trust.aria": "Auf einen Blick",
     "trust.apps": "App-Kurzbefehle",
-    "trust.languages": "Sprachen",
-    "trust.privacy": "Netzwerkanfragen",
-    "trust.modifier": "einfacher Modifikator",
+    "trust.privacy": "Netzwerkanfragen der App",
+    "trust.modifier": "anpassbarer Modifikator",
     "features.eyebrow": "Weniger suchen. Mehr erledigen.",
     "features.title": "Deine täglichen Apps,<br><span>immer griffbereit.</span>",
     "features.description": "DockLauncher übernimmt die Reihenfolge deines Docks – so sind dir die Kurzbefehle sofort vertraut.",
@@ -183,7 +187,6 @@ const translations = {
     "features.windows.description": "Richte ein Fenster links oder rechts aus, maximiere oder stelle es wieder her oder verschiebe es per Pfeiltasten auf einen anderen Bildschirm.",
     "features.custom.title": "Ganz nach deinem Geschmack",
     "features.custom.description": "Wähle deinen Modifikator, ordne Apps neu, schließe Apps aus und aktiviere nur die Funktionen, die du brauchst. Deine Einstellungen bleiben auf deinem Mac.",
-    "features.custom.footnote": "Einstellungen in 8 Sprachen verfügbar",
     "shortcuts.eyebrow": "Einfach durchdacht",
     "shortcuts.title": "Ein Modifikator.<br><span>Volle Kontrolle.</span>",
     "shortcuts.description": "Nutze ⌘⌥ als Standard oder wähle in den Einstellungen eine andere Kombination. Die Kurzhinweise passen sich automatisch an.",
@@ -196,7 +199,7 @@ const translations = {
     "shortcuts.note": "Für die Fensterverwaltung ist Bedienungshilfen-Zugriff erforderlich. macOS kann außerdem beim erneuten Öffnen einer App ohne offene Fenster nach Automatisierungszugriff fragen.",
     "install.eyebrow": "Bereit, wenn du es bist",
     "install.title": "In wenigen Sekunden<br><span>startklar.</span>",
-    "install.description": "Installiere DockLauncher mit Homebrew oder lade die aktuelle Universalversion herunter. Unterstützt Apple-Silicon- und Intel-Macs.",
+    "install.description": "Installiere DockLauncher mit Homebrew oder lade die aktuelle Version herunter.",
     "install.brew.label": "EMPFOHLEN",
     "install.brew.title": "Mit Homebrew installieren",
     "install.brew.description": "Installiere oder aktualisiere die App im Terminal.",
@@ -205,8 +208,8 @@ const translations = {
     "install.download.title": "App herunterladen",
     "install.download.description": "Verschiebe DockLauncher in den Ordner „Programme“ und starte die App von dort.",
     "install.download.button": "Für macOS laden",
-    "install.download.note": "Die Universal-App unterstützt macOS 11 und neuer.",
-    "install.permissions": "<strong>Beim ersten Start:</strong> Die App ist ad-hoc-signiert, daher bittet macOS dich möglicherweise, das Öffnen zu bestätigen. Klicke im Finder bei gedrückter Ctrl-Taste auf DockLauncher im Ordner „Programme“, wähle <strong>Öffnen</strong> und bestätige. Erlaube Bedienungshilfen nur, wenn du die Fensterverwaltung nutzen möchtest; für das erneute Öffnen von Apps kann macOS nach Automatisierungszugriff fragen.",
+    "install.compatibility": "Erfordert macOS 11 oder neuer; die Universal-App läuft auf Apple-Silicon- und Intel-Macs.",
+    "install.permissions": "<strong>Beim ersten Start:</strong> Die App ist ad-hoc-signiert, daher bittet macOS dich möglicherweise, das Öffnen zu bestätigen. Klicke im Finder bei gedrückter Ctrl-Taste auf DockLauncher im Ordner „Programme“, wähle <strong>Öffnen</strong> und bestätige.<br><br>Erlaube Bedienungshilfen nur, wenn du die Fensterverwaltung nutzen möchtest; für das erneute Öffnen von Apps kann macOS nach Automatisierungszugriff fragen.",
     "closing.eyebrow": "Ein bisschen weniger Reibung",
     "closing.title": "Bleib im Flow.",
     "closing.description": "Hol dein Dock mit DockLauncher auf die Tastatur.",
@@ -224,15 +227,18 @@ const translations = {
     "nav.features": "機能",
     "nav.shortcuts": "ショートカット",
     "nav.install": "インストール",
+    "nav.backToTop": "ページの先頭へ",
     "language.label": "サイトの言語",
+    "preferences.label": "設定",
+    "theme.label": "テーマ",
+    "theme.system": "システム",
+    "theme.light": "ライト",
+    "theme.dark": "ダーク",
     "hero.eyebrow": "macOSのためのシンプルなランチャー",
     "hero.title": "Dockを、<br><span>ショートカットひとつで。</span>",
     "hero.description": "Dockに手を伸ばさず、必要なアプリを開けます。アプリの切り替えやショートカットの確認、ウィンドウの配置も、すべてキーボードから。",
     "hero.cta": "DockLauncherを入手",
     "hero.github": "GitHubで見る",
-    "hero.meta.os": "macOS 11以降",
-    "hero.meta.arch": "Apple silicon・Intel対応",
-    "hero.meta.languages": "8言語対応",
     "hero.iconAlt": "DockLauncherアプリのアイコン",
     "hero.openLabel": "アプリを開く",
     "hero.arrangeLabel": "ウィンドウを配置",
@@ -240,9 +246,8 @@ const translations = {
     "hero.visualNote": "実際のショートカット。Dockと同じ順番。",
     "trust.aria": "概要",
     "trust.apps": "個のアプリショートカット",
-    "trust.languages": "言語",
-    "trust.privacy": "回のネットワーク通信",
-    "trust.modifier": "つの修飾キー",
+    "trust.privacy": "アプリからのネットワーク通信",
+    "trust.modifier": "カスタマイズ可能な修飾キー",
     "features.eyebrow": "手間を減らして、作業に集中。",
     "features.title": "いつものアプリを<br><span>すぐ手の届くところに。</span>",
     "features.description": "DockLauncherはDockの並び順に合わせるので、最初から使い慣れたショートカットで操作できます。",
@@ -255,7 +260,6 @@ const translations = {
     "features.windows.description": "ウィンドウを左右に配置したり、最大化・元に戻したり、矢印キーで別のディスプレイに移動できます。",
     "features.custom.title": "自分好みに設定",
     "features.custom.description": "修飾キーの選択、アプリの並べ替えや除外、使う機能の選択ができます。設定はMacに保存されます。",
-    "features.custom.footnote": "設定画面は8言語に対応",
     "shortcuts.eyebrow": "シンプルな設計",
     "shortcuts.title": "ひとつの修飾キーで<br><span>思いどおりに操作。</span>",
     "shortcuts.description": "デフォルトの⌘⌥を使うか、設定で別の組み合わせを選択できます。ショートカット表示も自動で更新されます。",
@@ -268,7 +272,7 @@ const translations = {
     "shortcuts.note": "ウィンドウ管理にはアクセシビリティの許可が必要です。ウィンドウのないアプリを再度開く際、macOSがオートメーションの許可を求める場合があります。",
     "install.eyebrow": "いつでも始められます",
     "install.title": "数秒で<br><span>準備完了。</span>",
-    "install.description": "Homebrewでインストールするか、最新のユニバーサル版をダウンロード。Apple siliconとIntelのMacに対応しています。",
+    "install.description": "Homebrewでインストールするか、最新バージョンをダウンロードできます。",
     "install.brew.label": "おすすめ",
     "install.brew.title": "Homebrewでインストール",
     "install.brew.description": "ターミナルからインストールまたはアップデートできます。",
@@ -277,8 +281,8 @@ const translations = {
     "install.download.title": "アプリをダウンロード",
     "install.download.description": "DockLauncherを「アプリケーション」フォルダに移動して、そこから起動してください。",
     "install.download.button": "macOS版をダウンロード",
-    "install.download.note": "ユニバーサル版はmacOS 11以降に対応しています。",
-    "install.permissions": "<strong>初回起動時：</strong>アプリはアドホック署名のため、macOSが起動の確認を求めることがあります。Finderで「アプリケーション」内のDockLauncherをControlキーを押しながらクリックし、<strong>開く</strong>を選んで確認してください。アクセシビリティの許可はウィンドウ管理を使う場合のみ必要です。アプリの再起動時にmacOSがオートメーションの許可を求める場合もあります。",
+    "install.compatibility": "macOS 11以降が必要です。ユニバーサル版はApple siliconとIntelのMacに対応しています。",
+    "install.permissions": "<strong>初回起動時：</strong>アプリはアドホック署名のため、macOSが起動の確認を求めることがあります。Finderで「アプリケーション」内のDockLauncherをControlキーを押しながらクリックし、<strong>開く</strong>を選んで確認してください。<br><br>アクセシビリティの許可はウィンドウ管理を使う場合のみ必要です。アプリの再起動時にmacOSがオートメーションの許可を求める場合もあります。",
     "closing.eyebrow": "小さな手間をなくそう",
     "closing.title": "作業に集中しよう。",
     "closing.description": "DockLauncherでDockをキーボードから使いましょう。",
@@ -296,15 +300,18 @@ const translations = {
     "nav.features": "功能",
     "nav.shortcuts": "快捷键",
     "nav.install": "安装",
+    "nav.backToTop": "返回顶部",
     "language.label": "网站语言",
+    "preferences.label": "偏好设置",
+    "theme.label": "外观",
+    "theme.system": "跟随系统",
+    "theme.light": "浅色",
+    "theme.dark": "深色",
     "hero.eyebrow": "专为 macOS 打造的快捷启动器",
     "hero.title": "你的 Dock，<br><span>只需一个快捷键。</span>",
     "hero.description": "无需寻找 Dock，即可打开所需应用。切换应用、查看快捷键、调整窗口位置，一切都能通过键盘完成。",
     "hero.cta": "获取 DockLauncher",
     "hero.github": "在 GitHub 上查看",
-    "hero.meta.os": "支持 macOS 11 及更高版本",
-    "hero.meta.arch": "支持 Apple 芯片和 Intel",
-    "hero.meta.languages": "支持 8 种语言",
     "hero.iconAlt": "DockLauncher 应用图标",
     "hero.openLabel": "打开应用",
     "hero.arrangeLabel": "整理窗口",
@@ -312,9 +319,8 @@ const translations = {
     "hero.visualNote": "真实快捷键，顺序与你的 Dock 一致。",
     "trust.aria": "产品概览",
     "trust.apps": "个应用快捷键",
-    "trust.languages": "种语言",
-    "trust.privacy": "次网络请求",
-    "trust.modifier": "个简单修饰键",
+    "trust.privacy": "应用发出的网络请求",
+    "trust.modifier": "可自定义修饰键",
     "features.eyebrow": "少些操作，多些专注。",
     "features.title": "常用应用，<br><span>触手可及。</span>",
     "features.description": "DockLauncher 与 Dock 中的应用顺序保持一致，让快捷键从一开始就熟悉顺手。",
@@ -327,7 +333,6 @@ const translations = {
     "features.windows.description": "将窗口靠左或靠右排列、最大化、还原，或使用方向键移至另一台显示器。",
     "features.custom.title": "按你的习惯设置",
     "features.custom.description": "自选修饰键、调整或排除应用，并启用所需功能。所有偏好设置都保存在 Mac 上。",
-    "features.custom.footnote": "偏好设置支持 8 种语言",
     "shortcuts.eyebrow": "简洁易用",
     "shortcuts.title": "一个修饰键，<br><span>掌控一切。</span>",
     "shortcuts.description": "使用默认的 ⌘⌥ 组合，或在偏好设置中自定义。快捷键提示会自动同步更新。",
@@ -340,7 +345,7 @@ const translations = {
     "shortcuts.note": "窗口管理需要辅助功能权限。重新打开没有窗口的应用时，macOS 也可能请求自动化权限。",
     "install.eyebrow": "随时开始",
     "install.title": "几秒钟即可<br><span>完成安装。</span>",
-    "install.description": "使用 Homebrew 安装，或下载最新通用版本。支持 Apple 芯片和 Intel Mac。",
+    "install.description": "使用 Homebrew 安装，或下载最新版本。",
     "install.brew.label": "推荐",
     "install.brew.title": "使用 Homebrew 安装",
     "install.brew.description": "在终端中安装或升级。",
@@ -349,8 +354,8 @@ const translations = {
     "install.download.title": "下载应用",
     "install.download.description": "将 DockLauncher 移至“应用程序”文件夹，然后从该文件夹启动。",
     "install.download.button": "下载 macOS 版",
-    "install.download.note": "通用版本支持 macOS 11 及更高版本。",
-    "install.permissions": "<strong>首次启动：</strong>应用使用临时签名，macOS 可能会要求确认是否打开。在 Finder 中按住 Control 键并点按“应用程序”中的 DockLauncher，选择<strong>打开</strong>并确认。只有使用窗口管理功能时才需要授予辅助功能权限；重新打开应用时，macOS 也可能请求自动化权限。",
+    "install.compatibility": "需要 macOS 11 或更高版本；通用版支持 Apple 芯片和 Intel Mac。",
+    "install.permissions": "<strong>首次启动：</strong>应用使用 ad hoc 签名，macOS 可能会要求确认是否打开。在 Finder 中按住 Control 键并点按“应用程序”中的 DockLauncher，选择<strong>打开</strong>并确认。<br><br>只有使用窗口管理功能时才需要授予辅助功能权限；重新打开应用时，macOS 也可能请求自动化权限。",
     "closing.eyebrow": "少一点打扰",
     "closing.title": "保持专注。",
     "closing.description": "用 DockLauncher 将 Dock 带到键盘上。",
@@ -368,15 +373,18 @@ const translations = {
     "nav.features": "Recursos",
     "nav.shortcuts": "Atalhos",
     "nav.install": "Instalar",
+    "nav.backToTop": "Voltar ao topo",
     "language.label": "Idioma do site",
+    "preferences.label": "Preferências",
+    "theme.label": "Aparência",
+    "theme.system": "Sistema",
+    "theme.light": "Claro",
+    "theme.dark": "Escuro",
     "hero.eyebrow": "Um inicializador focado no macOS",
     "hero.title": "Seu Dock,<br><span>a um atalho de distância.</span>",
     "hero.description": "Abra o app que você precisa sem procurar o Dock. Alterne entre apps, consulte seus atalhos e posicione as janelas onde quiser — tudo pelo teclado.",
     "hero.cta": "Baixar DockLauncher",
     "hero.github": "Ver no GitHub",
-    "hero.meta.os": "macOS 11 ou posterior",
-    "hero.meta.arch": "Apple silicon e Intel",
-    "hero.meta.languages": "8 idiomas",
     "hero.iconAlt": "Ícone do app DockLauncher",
     "hero.openLabel": "ABRIR UM APP",
     "hero.arrangeLabel": "ORGANIZAR UMA JANELA",
@@ -384,9 +392,8 @@ const translations = {
     "hero.visualNote": "Atalhos reais. A ordem do seu Dock.",
     "trust.aria": "Resumo",
     "trust.apps": "atalhos de apps",
-    "trust.languages": "idiomas",
-    "trust.privacy": "solicitações de rede",
-    "trust.modifier": "modificador simples",
+    "trust.privacy": "solicitações de rede do app",
+    "trust.modifier": "modificador personalizável",
     "features.eyebrow": "Menos esforço. Mais ação.",
     "features.title": "Seus apps de sempre,<br><span>sempre à mão.</span>",
     "features.description": "O DockLauncher acompanha a ordem do seu Dock, para que os atalhos sejam familiares desde o primeiro uso.",
@@ -399,7 +406,6 @@ const translations = {
     "features.windows.description": "Ajuste uma janela para qualquer lado, maximize, restaure ou mova para outra tela usando as setas.",
     "features.custom.title": "Do seu jeito",
     "features.custom.description": "Escolha o modificador, reorganize ou exclua apps e ative apenas os recursos que usa. Suas preferências ficam no Mac.",
-    "features.custom.footnote": "Preferências disponíveis em 8 idiomas",
     "shortcuts.eyebrow": "Simples por natureza",
     "shortcuts.title": "Um modificador.<br><span>Mais controle.</span>",
     "shortcuts.description": "Use ⌘⌥ como padrão ou escolha outra combinação nas Preferências. As dicas de atalhos são atualizadas automaticamente.",
@@ -412,7 +418,7 @@ const translations = {
     "shortcuts.note": "O gerenciamento de janelas requer acesso à Acessibilidade. O macOS também pode pedir autorização de Automação ao reabrir um app sem janelas abertas.",
     "install.eyebrow": "Pronto quando você estiver",
     "install.title": "Tudo pronto<br><span>em poucos segundos.</span>",
-    "install.description": "Instale pelo Homebrew ou baixe a versão universal mais recente. Compatível com Macs Apple silicon e Intel.",
+    "install.description": "Instale pelo Homebrew ou baixe a versão mais recente.",
     "install.brew.label": "RECOMENDADO",
     "install.brew.title": "Instalar com Homebrew",
     "install.brew.description": "Instale ou atualize pelo Terminal.",
@@ -421,8 +427,8 @@ const translations = {
     "install.download.title": "Baixar o app",
     "install.download.description": "Mova o DockLauncher para a pasta Aplicativos e abra-o de lá.",
     "install.download.button": "Baixar para macOS",
-    "install.download.note": "O app universal é compatível com macOS 11 ou posterior.",
-    "install.permissions": "<strong>Primeira abertura:</strong> o app tem assinatura ad hoc, então o macOS pode pedir que você confirme a abertura. No Finder, clique com Control no DockLauncher dentro de Aplicativos, escolha <strong>Abrir</strong> e confirme. Conceda acesso à Acessibilidade apenas se quiser usar o gerenciamento de janelas; o macOS pode solicitar autorização de Automação para reabrir apps.",
+    "install.compatibility": "Requer macOS 11 ou posterior; o app universal funciona em Macs Apple silicon e Intel.",
+    "install.permissions": "<strong>Primeira abertura:</strong> o app tem assinatura ad hoc, então o macOS pode pedir que você confirme a abertura. No Finder, clique com Control no DockLauncher dentro de Aplicativos, escolha <strong>Abrir</strong> e confirme.<br><br>Conceda acesso à Acessibilidade apenas se quiser usar o gerenciamento de janelas; o macOS pode solicitar autorização de Automação para reabrir apps.",
     "closing.eyebrow": "Um pouco menos de atrito",
     "closing.title": "Continue no seu ritmo.",
     "closing.description": "Tenha seu Dock no teclado com o DockLauncher.",
@@ -440,15 +446,18 @@ const translations = {
     "nav.features": "Возможности",
     "nav.shortcuts": "Сочетания клавиш",
     "nav.install": "Установка",
+    "nav.backToTop": "Наверх",
     "language.label": "Язык сайта",
+    "preferences.label": "Настройки",
+    "theme.label": "Оформление",
+    "theme.system": "Система",
+    "theme.light": "Светлая",
+    "theme.dark": "Тёмная",
     "hero.eyebrow": "Удобный лаунчер для macOS",
     "hero.title": "Ваш Dock,<br><span>в одном сочетании клавиш.</span>",
     "hero.description": "Открывайте нужные приложения, не обращаясь к Dock. Переключайтесь между приложениями, просматривайте сочетания клавиш и размещайте окна — всё с клавиатуры.",
     "hero.cta": "Скачать DockLauncher",
     "hero.github": "Открыть на GitHub",
-    "hero.meta.os": "macOS 11 и новее",
-    "hero.meta.arch": "Apple silicon и Intel",
-    "hero.meta.languages": "8 языков",
     "hero.iconAlt": "Значок приложения DockLauncher",
     "hero.openLabel": "ОТКРЫТЬ ПРИЛОЖЕНИЕ",
     "hero.arrangeLabel": "РАЗМЕСТИТЬ ОКНО",
@@ -456,9 +465,8 @@ const translations = {
     "hero.visualNote": "Настоящие сочетания клавиш. Порядок Dock.",
     "trust.aria": "Кратко",
     "trust.apps": "сочетаний для приложений",
-    "trust.languages": "языков",
-    "trust.privacy": "сетевых запросов",
-    "trust.modifier": "модификатор",
+    "trust.privacy": "сетевых запросов от приложения",
+    "trust.modifier": "настраиваемый модификатор",
     "features.eyebrow": "Меньше действий. Больше пользы.",
     "features.title": "Ваши повседневные приложения —<br><span>всегда под рукой.</span>",
     "features.description": "DockLauncher повторяет порядок приложений в Dock, поэтому сочетания клавиш сразу становятся привычными.",
@@ -471,7 +479,6 @@ const translations = {
     "features.windows.description": "Прикрепляйте окна к левой или правой стороне, разворачивайте и восстанавливайте их или перемещайте на другой дисплей клавишами со стрелками.",
     "features.custom.title": "Настройте под себя",
     "features.custom.description": "Выберите модификатор, измените порядок приложений, исключите ненужные и включите только нужные функции. Настройки остаются на Mac.",
-    "features.custom.footnote": "Настройки доступны на 8 языках",
     "shortcuts.eyebrow": "Просто и понятно",
     "shortcuts.title": "Один модификатор.<br><span>Полный контроль.</span>",
     "shortcuts.description": "Используйте ⌘⌥ или выберите другое сочетание в настройках. Подсказки автоматически обновятся.",
@@ -484,7 +491,7 @@ const translations = {
     "shortcuts.note": "Для управления окнами необходим доступ к Универсальному доступу. При повторном открытии приложения без окон macOS может запросить разрешение на автоматизацию.",
     "install.eyebrow": "Готовы? Начинаем",
     "install.title": "Установка займёт<br><span>всего пару секунд.</span>",
-    "install.description": "Установите через Homebrew или скачайте последнюю универсальную версию. Поддерживаются Mac с Apple silicon и Intel.",
+    "install.description": "Установите через Homebrew или скачайте последнюю версию.",
     "install.brew.label": "РЕКОМЕНДУЕМ",
     "install.brew.title": "Установка через Homebrew",
     "install.brew.description": "Установите или обновите приложение в Терминале.",
@@ -493,8 +500,8 @@ const translations = {
     "install.download.title": "Скачать приложение",
     "install.download.description": "Переместите DockLauncher в папку «Программы» и запустите оттуда.",
     "install.download.button": "Скачать для macOS",
-    "install.download.note": "Универсальная версия поддерживает macOS 11 и новее.",
-    "install.permissions": "<strong>При первом запуске:</strong> приложение подписано специальной подписью, поэтому macOS может попросить подтвердить запуск. В Finder нажмите Control и щёлкните DockLauncher в папке «Программы», выберите <strong>Открыть</strong> и подтвердите действие. Разрешение на Универсальный доступ нужно только для управления окнами; для повторного открытия приложений macOS может запросить разрешение на автоматизацию.",
+    "install.compatibility": "Требуется macOS 11 или новее; универсальная версия работает на Mac с Apple silicon и Intel.",
+    "install.permissions": "<strong>При первом запуске:</strong> приложение подписано ad hoc, поэтому macOS может попросить подтвердить запуск. В Finder нажмите Control и щёлкните DockLauncher в папке «Программы», выберите <strong>Открыть</strong> и подтвердите действие.<br><br>Разрешение на Универсальный доступ нужно только для управления окнами; для повторного открытия приложений macOS может запросить разрешение на автоматизацию.",
     "closing.eyebrow": "Меньше лишних действий",
     "closing.title": "Не теряйте рабочий ритм.",
     "closing.description": "Перенесите Dock на клавиатуру с DockLauncher.",
@@ -529,45 +536,132 @@ function detectLanguage() {
   return "en";
 }
 
+const preferencesPicker = document.querySelector(".preferences-picker");
+const preferencesToggle = document.querySelector("#preferences-toggle");
+const preferencesMenu = document.querySelector("#preferences-menu");
+const languageOptions = [...preferencesMenu.querySelectorAll(".language-option")];
+const menuOptions = [...preferencesMenu.querySelectorAll(".language-option, .theme-option")];
+const canonicalLink = document.querySelector('link[rel="canonical"]');
+const openGraphUrl = document.querySelector('meta[property="og:url"]');
+
+function captureDefaultValues(selector, getValue) {
+  return new Map([...document.querySelectorAll(selector)].map((element) => [element, getValue(element)]));
+}
+
+const defaultLanguageValues = {
+  text: captureDefaultValues("[data-i18n]", (element) => element.textContent),
+  html: captureDefaultValues("[data-i18n-html]", (element) => element.innerHTML),
+  content: captureDefaultValues("[data-i18n-content]", (element) => element.getAttribute("content")),
+  title: captureDefaultValues("[data-i18n-title]", (element) => element.textContent),
+  ariaLabel: captureDefaultValues("[data-i18n-aria-label]", (element) => element.getAttribute("aria-label")),
+  alt: captureDefaultValues("[data-i18n-alt]", (element) => element.getAttribute("alt")),
+};
+
+function updateLanguagePicker(language) {
+  const selectedOption = languageOptions.find((option) => option.dataset.language === language);
+  languageOptions.forEach((option) => {
+    const selected = option === selectedOption;
+    option.setAttribute("aria-checked", String(selected));
+    option.classList.toggle("is-selected", selected);
+  });
+}
+
+function setLanguageMenuOpen(open, focusSelected = false) {
+  preferencesMenu.hidden = !open;
+  preferencesToggle.setAttribute("aria-expanded", String(open));
+  preferencesPicker.classList.toggle("is-open", open);
+  if (open && focusSelected) {
+    menuOptions.find((option) => option.getAttribute("aria-checked") === "true").focus();
+  }
+}
+
 function applyLanguage(language) {
   const messages = translations[language];
   document.documentElement.lang = language;
+  const localizedUrl = new URL(location.href);
+  localizedUrl.search = "";
+  localizedUrl.hash = "";
+  localizedUrl.searchParams.set("lang", language);
+  canonicalLink.href = localizedUrl.href;
+  openGraphUrl.content = localizedUrl.href;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const message = messages?.[element.dataset.i18n];
-    if (message) element.textContent = message;
+    const message = messages?.[element.dataset.i18n] ?? defaultLanguageValues.text.get(element);
+    if (message !== undefined && message !== null) element.textContent = message;
   });
   document.querySelectorAll("[data-i18n-html]").forEach((element) => {
-    const message = messages?.[element.dataset.i18nHtml];
-    if (message) element.innerHTML = message;
+    const message = messages?.[element.dataset.i18nHtml] ?? defaultLanguageValues.html.get(element);
+    if (message !== undefined && message !== null) element.innerHTML = message;
   });
   document.querySelectorAll("[data-i18n-content]").forEach((element) => {
-    const message = messages?.[element.dataset.i18nContent];
-    if (message) element.setAttribute("content", message);
+    const message = messages?.[element.dataset.i18nContent] ?? defaultLanguageValues.content.get(element);
+    if (message !== undefined && message !== null) element.setAttribute("content", message);
   });
   document.querySelectorAll("[data-i18n-title]").forEach((element) => {
-    const message = messages?.[element.dataset.i18nTitle];
-    if (message) element.textContent = message;
+    const message = messages?.[element.dataset.i18nTitle] ?? defaultLanguageValues.title.get(element);
+    if (message !== undefined && message !== null) element.textContent = message;
   });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
-    const message = messages?.[element.dataset.i18nAriaLabel];
-    if (message) element.setAttribute("aria-label", message);
+    const message = messages?.[element.dataset.i18nAriaLabel] ?? defaultLanguageValues.ariaLabel.get(element);
+    if (message !== undefined && message !== null) element.setAttribute("aria-label", message);
   });
   document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
-    const message = messages?.[element.dataset.i18nAlt];
-    if (message) element.setAttribute("alt", message);
+    const message = messages?.[element.dataset.i18nAlt] ?? defaultLanguageValues.alt.get(element);
+    if (message !== undefined && message !== null) element.setAttribute("alt", message);
   });
 
-  document.querySelector("#language-select").value = language;
+  updateLanguagePicker(language);
 }
 
 const initialLanguage = detectLanguage();
 applyLanguage(initialLanguage);
 
-document.querySelector("#language-select").addEventListener("change", (event) => {
-  const language = event.currentTarget.value;
-  const url = new URL(location.href);
-  url.searchParams.set("lang", language);
-  history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  applyLanguage(language);
+preferencesToggle.addEventListener("click", () => {
+ setLanguageMenuOpen(preferencesMenu.hidden);
+});
+
+preferencesToggle.addEventListener("keydown", (event) => {
+ if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+   event.preventDefault();
+   setLanguageMenuOpen(true, true);
+ }
+});
+
+languageOptions.forEach((option) => {
+ option.addEventListener("click", () => {
+   const language = option.dataset.language;
+   const url = new URL(location.href);
+   url.searchParams.set("lang", language);
+   history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+   applyLanguage(language);
+   setLanguageMenuOpen(false);
+   preferencesToggle.focus();
+ });
+});
+
+preferencesMenu.addEventListener("keydown", (event) => {
+ const currentIndex = menuOptions.indexOf(document.activeElement);
+ let nextIndex;
+ if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % menuOptions.length;
+ if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + menuOptions.length) % menuOptions.length;
+ if (event.key === "Home") nextIndex = 0;
+ if (event.key === "End") nextIndex = menuOptions.length - 1;
+ if (nextIndex !== undefined) {
+   event.preventDefault();
+   menuOptions[nextIndex].focus();
+ } else if (event.key === "Escape") {
+   event.preventDefault();
+   setLanguageMenuOpen(false);
+   preferencesToggle.focus();
+ }
+});
+
+document.addEventListener("pointerdown", (event) => {
+ if (!preferencesPicker.contains(event.target)) setLanguageMenuOpen(false);
+});
+
+preferencesPicker.addEventListener("focusout", () => {
+ requestAnimationFrame(() => {
+   if (!preferencesPicker.contains(document.activeElement)) setLanguageMenuOpen(false);
+ });
 });
