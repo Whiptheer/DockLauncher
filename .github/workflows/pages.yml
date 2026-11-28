@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -32,6 +33,30 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      - name: Wait for Pages artifact registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_API_URL: ${{ github.api_url }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in $(seq 1 10); do
+            artifact_count=$(curl --fail --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GH_API_URL/repos/$GH_REPOSITORY/actions/runs/$GH_RUN_ID/artifacts" |
+              jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$artifact_count" -eq 1 ]; then
+              exit 0
+            fi
+            if [ "$artifact_count" -gt 1 ]; then
+              echo "::error::Found $artifact_count Pages artifacts for this run."
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "::error::Pages artifact was not available after 20 seconds."
+          exit 1
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
