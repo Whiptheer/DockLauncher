@@ -228,6 +228,12 @@ h1 span, h2 span {
 .shortcut-label { color: #bec8d8; font-size: 12px; }
 .key-combo { display: inline-flex; align-items: center; gap: 5px; }
 kbd { display: inline-flex; min-width: 26px; height: 26px; align-items: center; justify-content: center; padding-inline: 5px; border: 1px solid rgba(201,214,238,.18); border-bottom-width: 2px; border-radius: 5px; background: #202a3a; color: #e3eaf6; font-family: inherit; font-size: 11px; font-weight: 650; white-space: nowrap; }
+.arrow-pad { display: grid; grid-template-columns: repeat(3, 20px); grid-template-rows: repeat(2, 20px); gap: 2px; }
+.arrow-pad kbd { width: 20px; min-width: 20px; height: 20px; padding: 0; border-radius: 4px; font-size: 10px; }
+.arrow-pad-up { grid-column: 2; grid-row: 1; }
+.arrow-pad-left { grid-column: 1; grid-row: 2; }
+.arrow-pad-down { grid-column: 2; grid-row: 2; }
+.arrow-pad-right { grid-column: 3; grid-row: 2; }
 .key-combo b { color: #78869d; font-size: 10px; font-weight: 500; }
 .key-hold { margin-right: 2px; color: #8492a8; font-size: 10px; }
 .shortcut-note { margin: 14px 0 0; color: #8996aa; font-size: 10px; line-height: 1.65; }
