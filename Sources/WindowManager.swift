@@ -323,19 +323,19 @@ extension AppDelegate {
             framesMatch(currentAXFrame, $0)
         } ?? false
         let visibleFrame = screen(for: currentFrame)?.visibleFrame
-        let snapRegion = visibleFrame.flatMap {
+        let currentSnapRegion = visibleFrame.flatMap {
             snapRegion(for: currentFrame, within: $0)
         }
 
-        if action == .snapUp, snapRegion == nil, restoreMinimizedWindows(running) {
+        if action == .snapUp, currentSnapRegion == nil, restoreMinimizedWindows(running) {
             running.unhide()
             running.activate(options: [.activateIgnoringOtherApps, .activateAllWindows])
             return
         }
 
-        if action == .snapUp, let snapRegion, let visibleFrame {
+        if action == .snapUp, let currentSnapRegion, let visibleFrame {
             let vertical: WindowSnapVertical?
-            switch snapRegion.vertical {
+            switch currentSnapRegion.vertical {
             case .upper: vertical = nil
             case .lower, nil: vertical = .upper
             }
@@ -343,7 +343,7 @@ extension AppDelegate {
                 restoreFrames[windowKey] = currentAXFrame
             }
             let target = accessibilityFrame(fromAppKitFrame: snapFrame(
-                side: snapRegion.side,
+                side: currentSnapRegion.side,
                 vertical: vertical,
                 within: visibleFrame
             ))
@@ -357,9 +357,9 @@ extension AppDelegate {
             return
         }
 
-        if action == .snapDown, let snapRegion, let visibleFrame {
+        if action == .snapDown, let currentSnapRegion, let visibleFrame {
             let vertical: WindowSnapVertical?
-            switch snapRegion.vertical {
+            switch currentSnapRegion.vertical {
             case .upper, nil: vertical = .lower
             case .lower: vertical = nil
             }
@@ -367,7 +367,7 @@ extension AppDelegate {
                 restoreFrames[windowKey] = currentAXFrame
             }
             let target = accessibilityFrame(fromAppKitFrame: snapFrame(
-                side: snapRegion.side,
+                side: currentSnapRegion.side,
                 vertical: vertical,
                 within: visibleFrame
             ))
@@ -422,8 +422,8 @@ extension AppDelegate {
             guard let visibleFrame else { return }
             let targetSide: WindowSnapSide = action == .snapLeft ? .left : .right
             let targetVertical: WindowSnapVertical?
-            if let snapRegion, let currentVertical = snapRegion.vertical {
-                targetVertical = snapRegion.side == targetSide ? nil : currentVertical
+            if let currentSnapRegion, let currentVertical = currentSnapRegion.vertical {
+                targetVertical = currentSnapRegion.side == targetSide ? nil : currentVertical
             } else {
                 targetVertical = nil
             }
