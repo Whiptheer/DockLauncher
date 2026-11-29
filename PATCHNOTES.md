@@ -1,5 +1,11 @@
 # Patch notes
 
+## v3.5.0 — November 29, 2026
+
+### New
+- Snap windows into upper and lower quarters, move them between sides, and cycle between quarter and half-screen layouts with the existing arrow shortcuts.
+- Drag the divider between adjacent snapped windows to resize them together.
+
 ## v3.1.0 — November 29, 2026
 
 ### New

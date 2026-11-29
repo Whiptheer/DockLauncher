@@ -7,6 +7,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     var eventHandlerRef: EventHandlerRef?
     var restoreFrames: [CFHashCode: CGRect] = [:]
     var snappedFrames: [CFHashCode: CGRect] = [:]
+    var snappedWindowGroups: [CGWindowID: SnappedWindowGroup] = [:]
+    var snapDividerController: SnapDividerController?
+    var snapDividerRefreshTimer: Timer?
+    var lastSnapDividerResizeTime: TimeInterval = 0
     var statusItem: NSStatusItem!
     let settingsMenu = NSMenu()
     var globalFlagsMonitor: Any?
@@ -71,6 +75,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         setupStatusItem()
         installEventHandler()
         registerHotKeys()
+        startSnapDividerTracking()
         installModifierMonitors()
         dockMonitor = DockMonitor { [weak self] in
             self?.dockStateDidChange()
@@ -86,6 +91,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     @objc private func userDefaultsDidChange(_ notification: Notification) {
+        DispatchQueue.main.async { [weak self] in
+            self?.refreshSnapDividerState()
+        }
         settingsBackupWorkItem?.cancel()
         let work = DispatchWorkItem { [weak self] in
             self?.backupUserSettings()
@@ -96,6 +104,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
 
     func applicationWillTerminate(_ notification: Notification) {
         settingsBackupWorkItem?.cancel()
+        stopSnapDividerTracking()
         dockMonitor?.stop()
         backupUserSettings()
     }
@@ -121,6 +130,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
                                                   name: UserDefaults.didChangeNotification,
                                                   object: UserDefaults.standard)
         unregisterHotKeys()
+        stopSnapDividerTracking()
         dockMonitor?.stop()
         cancelPeek()
         if let eventHandlerRef = eventHandlerRef {
