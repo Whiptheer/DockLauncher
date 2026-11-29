@@ -36,11 +36,11 @@ const translations = {
     "features.instant.description": "Appuyez sur votre modificateur et un chiffre pour ouvrir une app ou passer à celle-ci. L’ordre du Dock reste synchronisé et les apps ouvertes occupent les emplacements libres.",
     "features.instant.footnote": "⌘⌥1 à ⌘⌥0 par défaut",
     "features.preview.title": "Visualisez avant de changer",
-    "features.preview.description": "Maintenez votre modificateur pour afficher un menu flottant. Réglez le délai d’aperçu selon vos préférences.",
+    "features.preview.description": "Maintenez vos modificateurs pour afficher le HUD sur l’écran actif. Choisissez parmi trois styles Liquid Glass (Transparent, Standard et Opaque), repérez l’état des fenêtres de chaque app, cliquez sur une icône tout en maintenant les modificateurs et activez le rappel de raccourcis facultatif.",
     "features.windows.title": "Placez vos fenêtres",
-    "features.windows.description": "Ancrez une fenêtre à gauche ou à droite, agrandissez-la, restaurez-la ou déplacez-la vers un autre écran avec les flèches.",
+    "features.windows.description": "Ancrez une fenêtre à gauche ou à droite, maximisez-la ou restaurez-la, centrez-la avec votre modificateur + C, ou déplacez-la vers un autre écran.",
     "features.custom.title": "À votre façon",
-    "features.custom.description": "Choisissez votre modificateur, réorganisez ou excluez des apps et activez seulement les fonctions utiles. Vos réglages restent sur votre Mac.",
+    "features.custom.description": "Épinglez des apps aux chiffres 1–0, importez ou exportez vos réglages .plist entre Mac et utilisez « Rechercher les mises à jour… » pour ouvrir la page des versions. L’app n’effectue aucune requête réseau.",
     "shortcuts.eyebrow": "La simplicité avant tout",
     "shortcuts.title": "Un modificateur.<br><span>Tout sous contrôle.</span>",
     "shortcuts.description": "Utilisez ⌘⌥ par défaut ou choisissez une autre combinaison dans les préférences. Les indications s’adaptent automatiquement.",
@@ -48,6 +48,7 @@ const translations = {
     "shortcuts.preview": "Afficher vos apps",
     "shortcuts.hold": "maintenir",
     "shortcuts.snap": "Ancrer une fenêtre",
+    "shortcuts.center": "Centrer une fenêtre",
     "shortcuts.display": "Déplacer vers un autre écran",
     "shortcuts.allArrows": "Toutes les touches fléchées",
     "shortcuts.note": "La gestion des fenêtres nécessite l’accès à l’accessibilité. macOS peut aussi demander l’autorisation Automatisation pour rouvrir une app sans fenêtre ouverte.",
@@ -70,7 +71,11 @@ const translations = {
     "closing.button": "Commencer",
     "footer.tagline": "Conçu pour macOS. Pensé pour se faire oublier.",
     "footer.releases": "Versions",
-    "footer.support": "Assistance"
+    "footer.support": "Assistance",
+    "showcase.eyebrow": "Un aperçu plus concret",
+    "showcase.title": "DockLauncher en action",
+    "showcase.hudAlt": "HUD flottant de DockLauncher avec indicateurs de fenêtres et raccourcis numérotés",
+    "showcase.preferencesAlt": "Fenêtre des préférences de DockLauncher"
   },
   es: {
     "meta.title": "DockLauncher — Tu Dock, a un atajo de distancia",
@@ -109,11 +114,11 @@ const translations = {
     "features.instant.description": "Pulsa el modificador y un número para abrir una app o cambiar a ella. El orden del Dock se mantiene y las apps abiertas ocupan los espacios disponibles.",
     "features.instant.footnote": "⌘⌥1 a ⌘⌥0 de forma predeterminada",
     "features.preview.title": "Mira antes de cambiar",
-    "features.preview.description": "Mantén pulsado el modificador para abrir un menú flotante de apps. Ajusta el tiempo de vista previa a tu gusto.",
+    "features.preview.description": "Mantén pulsados los modificadores para mostrar el HUD en la pantalla activa. Elige entre tres estilos Liquid Glass (Transparente, Estándar y Opaco), consulta el indicador de ventanas de cada app, haz clic en los iconos mientras mantienes los modificadores y activa el pie opcional con pistas de atajos.",
     "features.windows.title": "Organiza las ventanas",
-    "features.windows.description": "Ajusta una ventana a cualquiera de los lados, maximízala, restáurala o muévela a otra pantalla con las flechas.",
+    "features.windows.description": "Ajusta las ventanas a la izquierda o a la derecha, maximízalas o restáuralas, centra una con modificador + C o muévela a otra pantalla.",
     "features.custom.title": "A tu manera",
-    "features.custom.description": "Elige el modificador, cambia el orden o excluye apps y activa solo las funciones que uses. Tus preferencias se quedan en tu Mac.",
+    "features.custom.description": "Fija apps en números del 1 al 0, importa o exporta los ajustes .plist entre Macs y usa «Buscar actualizaciones…» para abrir la página de versiones. La app no realiza ninguna solicitud de red.",
     "shortcuts.eyebrow": "Diseñado para ser sencillo",
     "shortcuts.title": "Un modificador.<br><span>Todo bajo control.</span>",
     "shortcuts.description": "Usa ⌘⌥ de forma predeterminada o elige otra combinación en Preferencias. Las indicaciones se actualizan automáticamente.",
@@ -121,6 +126,7 @@ const translations = {
     "shortcuts.preview": "Previsualizar tus apps",
     "shortcuts.hold": "mantén",
     "shortcuts.snap": "Ajustar una ventana",
+    "shortcuts.center": "Centrar una ventana",
     "shortcuts.display": "Mover a otra pantalla",
     "shortcuts.allArrows": "Todas las teclas de flecha",
     "shortcuts.note": "La gestión de ventanas requiere acceso a Accesibilidad. macOS también puede pedir permiso de Automatización para volver a abrir una app sin ventanas abiertas.",
@@ -143,7 +149,11 @@ const translations = {
     "closing.button": "Empezar",
     "footer.tagline": "Hecho para macOS. Diseñado para no estorbar.",
     "footer.releases": "Versiones",
-    "footer.support": "Ayuda"
+    "footer.support": "Ayuda",
+    "showcase.eyebrow": "Una mirada más de cerca",
+    "showcase.title": "DockLauncher en acción",
+    "showcase.hudAlt": "HUD flotante de DockLauncher con indicadores de ventanas y atajos numerados",
+    "showcase.preferencesAlt": "Ventana de preferencias de DockLauncher"
   },
   de: {
     "meta.title": "DockLauncher — Dein Dock, nur einen Kurzbefehl entfernt",
@@ -182,11 +192,11 @@ const translations = {
     "features.instant.description": "Drücke deinen Modifikator und eine Zahl, um eine App zu öffnen oder zu ihr zu wechseln. Die Dock-Reihenfolge bleibt synchron; laufende Apps füllen freie Plätze.",
     "features.instant.footnote": "Standardmäßig ⌘⌥1 bis ⌘⌥0",
     "features.preview.title": "Erst ansehen, dann wechseln",
-    "features.preview.description": "Halte den Modifikator gedrückt, um ein schwebendes App-Menü zu öffnen. Passe die Vorschauverzögerung an deinen Rhythmus an.",
+    "features.preview.description": "Halte deine Modifikatortasten gedrückt, um das HUD auf dem aktiven Bildschirm zu öffnen. Wähle Transparent, Standard oder Deckend im Liquid-Glass-Stil, sieh den Fensterstatus jeder App, klicke bei gedrückten Modifikatortasten auf ein Symbol und aktiviere die optionale Kurzbefehlsleiste.",
     "features.windows.title": "Fenster anordnen",
-    "features.windows.description": "Richte ein Fenster links oder rechts aus, maximiere oder stelle es wieder her oder verschiebe es per Pfeiltasten auf einen anderen Bildschirm.",
+    "features.windows.description": "Ordne Fenster links oder rechts an, maximiere oder stelle sie wieder her, zentriere sie mit Modifikator + C oder verschiebe sie auf einen anderen Bildschirm.",
     "features.custom.title": "Ganz nach deinem Geschmack",
-    "features.custom.description": "Wähle deinen Modifikator, ordne Apps neu, schließe Apps aus und aktiviere nur die Funktionen, die du brauchst. Deine Einstellungen bleiben auf deinem Mac.",
+    "features.custom.description": "Fixiere Apps auf den Zahlen 1–0, importiere oder exportiere .plist-Einstellungen zwischen Macs und öffne mit „Nach Updates suchen …“ die Release-Seite. Die App sendet keine Netzwerkanfragen.",
     "shortcuts.eyebrow": "Einfach durchdacht",
     "shortcuts.title": "Ein Modifikator.<br><span>Volle Kontrolle.</span>",
     "shortcuts.description": "Nutze ⌘⌥ als Standard oder wähle in den Einstellungen eine andere Kombination. Die Kurzhinweise passen sich automatisch an.",
@@ -194,6 +204,7 @@ const translations = {
     "shortcuts.preview": "Apps in der Vorschau ansehen",
     "shortcuts.hold": "halten",
     "shortcuts.snap": "Fenster anordnen",
+    "shortcuts.center": "Fenster zentrieren",
     "shortcuts.display": "Auf anderen Bildschirm verschieben",
     "shortcuts.allArrows": "Alle Pfeiltasten",
     "shortcuts.note": "Für die Fensterverwaltung ist Bedienungshilfen-Zugriff erforderlich. macOS kann außerdem beim erneuten Öffnen einer App ohne offene Fenster nach Automatisierungszugriff fragen.",
@@ -216,7 +227,11 @@ const translations = {
     "closing.button": "Los geht’s",
     "footer.tagline": "Für macOS gemacht. Hält sich dezent im Hintergrund.",
     "footer.releases": "Versionen",
-    "footer.support": "Support"
+    "footer.support": "Support",
+    "showcase.eyebrow": "Ein genauerer Blick",
+    "showcase.title": "DockLauncher in Aktion",
+    "showcase.hudAlt": "Schwebendes DockLauncher-HUD mit Fensterstatuspunkten und nummerierten Kurzbefehlen",
+    "showcase.preferencesAlt": "DockLauncher-Einstellungsfenster"
   },
   ja: {
     "meta.title": "DockLauncher — Dockをショートカットですぐに",
@@ -255,11 +270,11 @@ const translations = {
     "features.instant.description": "修飾キーと数字を押して、アプリを開くか切り替えます。Dockの順番はそのままに、起動中のアプリが空きスロットに表示されます。",
     "features.instant.footnote": "デフォルトは⌘⌥1〜⌘⌥0",
     "features.preview.title": "切り替える前に確認",
-    "features.preview.description": "修飾キーを押したままにすると、アプリメニューが表示されます。プレビューの表示時間も調整できます。",
+    "features.preview.description": "修飾キーを押し続けると、作業中のディスプレイにHUDが表示されます。Liquid Glassの3つのスタイル（クリア、標準、不透明）を選び、各アプリのウィンドウ状態ドットを確認できます。修飾キーを押しながらアイコンをクリックしたり、任意のショートカットヒントを表示したりできます。",
     "features.windows.title": "ウィンドウを整理",
-    "features.windows.description": "ウィンドウを左右に配置したり、最大化・元に戻したり、矢印キーで別のディスプレイに移動できます。",
+    "features.windows.description": "ウィンドウを左右に配置し、最大化や元に戻す操作、修飾キー + C での中央配置、別ディスプレイへの移動ができます。",
     "features.custom.title": "自分好みに設定",
-    "features.custom.description": "修飾キーの選択、アプリの並べ替えや除外、使う機能の選択ができます。設定はMacに保存されます。",
+    "features.custom.description": "アプリを1〜0の番号に固定し、.plist設定をMac間で読み込み・書き出しできます。「アップデートを確認…」はリリースページを開くオフラインのリンクです。アプリからネットワークリクエストは送信されません。",
     "shortcuts.eyebrow": "シンプルな設計",
     "shortcuts.title": "ひとつの修飾キーで<br><span>思いどおりに操作。</span>",
     "shortcuts.description": "デフォルトの⌘⌥を使うか、設定で別の組み合わせを選択できます。ショートカット表示も自動で更新されます。",
@@ -267,6 +282,7 @@ const translations = {
     "shortcuts.preview": "アプリをプレビュー",
     "shortcuts.hold": "長押し",
     "shortcuts.snap": "ウィンドウを配置",
+    "shortcuts.center": "ウィンドウを中央に配置",
     "shortcuts.display": "別のディスプレイに移動",
     "shortcuts.allArrows": "すべての矢印キー",
     "shortcuts.note": "ウィンドウ管理にはアクセシビリティの許可が必要です。ウィンドウのないアプリを再度開く際、macOSがオートメーションの許可を求める場合があります。",
@@ -289,7 +305,11 @@ const translations = {
     "closing.button": "使ってみる",
     "footer.tagline": "macOSのために。作業の邪魔をしない設計。",
     "footer.releases": "リリース",
-    "footer.support": "サポート"
+    "footer.support": "サポート",
+    "showcase.eyebrow": "画面をもっと見る",
+    "showcase.title": "DockLauncherの画面",
+    "showcase.hudAlt": "ウィンドウ状態ドットと番号付きショートカットを表示したDockLauncherのフローティングHUD",
+    "showcase.preferencesAlt": "DockLauncherの環境設定ウィンドウ"
   },
   "zh-Hans": {
     "meta.title": "DockLauncher — 一个快捷键，轻松呼出 Dock",
@@ -328,11 +348,11 @@ const translations = {
     "features.instant.description": "按下修饰键和数字即可打开或切换应用。应用顺序与 Dock 同步，正在运行的应用会填入空位。",
     "features.instant.footnote": "默认快捷键：⌘⌥1 到 ⌘⌥0",
     "features.preview.title": "切换前先预览",
-    "features.preview.description": "按住修饰键即可显示悬浮应用菜单，还能按需调整预览延迟。",
+    "features.preview.description": "按住修饰键，HUD 就会显示在当前活动的显示器上。可选择三种 Liquid Glass 样式（透明、标准、不透明），查看每个应用的窗口状态圆点，按住修饰键点击应用图标，也可启用可选的快捷键提示栏。",
     "features.windows.title": "轻松排列窗口",
-    "features.windows.description": "将窗口靠左或靠右排列、最大化、还原，或使用方向键移至另一台显示器。",
+    "features.windows.description": "将窗口靠左或靠右排列、最大化或还原；按修饰键 + C 将窗口居中，或将窗口移至另一台显示器。",
     "features.custom.title": "按你的习惯设置",
-    "features.custom.description": "自选修饰键、调整或排除应用，并启用所需功能。所有偏好设置都保存在 Mac 上。",
+    "features.custom.description": "将应用固定到 1–0 的快捷键位，在 Mac 之间导入或导出 .plist 设置，并通过“检查更新…”打开版本发布页。应用本身不会发送任何网络请求。",
     "shortcuts.eyebrow": "简洁易用",
     "shortcuts.title": "一个修饰键，<br><span>掌控一切。</span>",
     "shortcuts.description": "使用默认的 ⌘⌥ 组合，或在偏好设置中自定义。快捷键提示会自动同步更新。",
@@ -340,6 +360,7 @@ const translations = {
     "shortcuts.preview": "预览应用",
     "shortcuts.hold": "按住",
     "shortcuts.snap": "排列窗口",
+    "shortcuts.center": "将窗口居中",
     "shortcuts.display": "移至另一台显示器",
     "shortcuts.allArrows": "所有方向键",
     "shortcuts.note": "窗口管理需要辅助功能权限。重新打开没有窗口的应用时，macOS 也可能请求自动化权限。",
@@ -362,7 +383,11 @@ const translations = {
     "closing.button": "开始使用",
     "footer.tagline": "为 macOS 打造，安静融入你的工作流。",
     "footer.releases": "版本",
-    "footer.support": "支持"
+    "footer.support": "支持",
+    "showcase.eyebrow": "近距离了解",
+    "showcase.title": "DockLauncher 实际界面",
+    "showcase.hudAlt": "DockLauncher 悬浮 HUD，显示窗口状态圆点和数字快捷键",
+    "showcase.preferencesAlt": "DockLauncher 偏好设置窗口"
   },
   pt: {
     "meta.title": "DockLauncher — Seu Dock a um atalho de distância",
@@ -401,11 +426,11 @@ const translations = {
     "features.instant.description": "Pressione o modificador e um número para abrir ou alternar para um app. A ordem do Dock fica sincronizada e os apps abertos ocupam os espaços livres.",
     "features.instant.footnote": "⌘⌥1 a ⌘⌥0 por padrão",
     "features.preview.title": "Veja antes de alternar",
-    "features.preview.description": "Mantenha o modificador pressionado para abrir um menu flutuante de apps. Ajuste o tempo de pré-visualização ao seu ritmo.",
+    "features.preview.description": "Mantenha os modificadores pressionados para abrir o HUD na tela ativa. Escolha entre três estilos Liquid Glass (Transparente, Padrão e Opaco), veja o indicador de janelas de cada app, clique nos ícones enquanto mantém os modificadores pressionados e ative o rodapé opcional com dicas de atalhos.",
     "features.windows.title": "Organize as janelas",
-    "features.windows.description": "Ajuste uma janela para qualquer lado, maximize, restaure ou mova para outra tela usando as setas.",
+    "features.windows.description": "Ajuste as janelas à esquerda ou à direita, maximize ou restaure, centralize com modificador + C ou mova para outra tela.",
     "features.custom.title": "Do seu jeito",
-    "features.custom.description": "Escolha o modificador, reorganize ou exclua apps e ative apenas os recursos que usa. Suas preferências ficam no Mac.",
+    "features.custom.description": "Fixe apps nos atalhos de 1 a 0, importe ou exporte ajustes .plist entre Macs e use “Verificar atualizações…” para abrir a página de versões. O app não faz nenhuma solicitação de rede.",
     "shortcuts.eyebrow": "Simples por natureza",
     "shortcuts.title": "Um modificador.<br><span>Mais controle.</span>",
     "shortcuts.description": "Use ⌘⌥ como padrão ou escolha outra combinação nas Preferências. As dicas de atalhos são atualizadas automaticamente.",
@@ -413,6 +438,7 @@ const translations = {
     "shortcuts.preview": "Pré-visualizar seus apps",
     "shortcuts.hold": "segure",
     "shortcuts.snap": "Ajustar uma janela",
+    "shortcuts.center": "Centralizar uma janela",
     "shortcuts.display": "Mover para outra tela",
     "shortcuts.allArrows": "Todas as teclas de seta",
     "shortcuts.note": "O gerenciamento de janelas requer acesso à Acessibilidade. O macOS também pode pedir autorização de Automação ao reabrir um app sem janelas abertas.",
@@ -435,7 +461,11 @@ const translations = {
     "closing.button": "Começar",
     "footer.tagline": "Feito para macOS. Projetado para não atrapalhar.",
     "footer.releases": "Versões",
-    "footer.support": "Suporte"
+    "footer.support": "Suporte",
+    "showcase.eyebrow": "Veja mais de perto",
+    "showcase.title": "DockLauncher em ação",
+    "showcase.hudAlt": "HUD flutuante do DockLauncher com indicadores de janelas e atalhos numerados",
+    "showcase.preferencesAlt": "Janela de Preferências do DockLauncher"
   },
   ru: {
     "meta.title": "DockLauncher — Dock всегда под рукой",
@@ -474,11 +504,11 @@ const translations = {
     "features.instant.description": "Нажмите клавишу-модификатор и цифру, чтобы открыть приложение или переключиться на него. Порядок Dock сохраняется, а запущенные приложения занимают свободные места.",
     "features.instant.footnote": "По умолчанию: ⌘⌥1–⌘⌥0",
     "features.preview.title": "Сначала посмотрите",
-    "features.preview.description": "Удерживайте модификатор, чтобы открыть плавающее меню приложений. Настройте задержку предпросмотра под себя.",
+    "features.preview.description": "Удерживайте клавиши-модификаторы, чтобы открыть HUD на активном дисплее. Выберите один из трёх стилей Liquid Glass — прозрачный, стандартный или непрозрачный; смотрите на индикаторы окон приложений, нажимайте значки, удерживая модификаторы, и включите необязательную панель подсказок.",
     "features.windows.title": "Удобно размещайте окна",
-    "features.windows.description": "Прикрепляйте окна к левой или правой стороне, разворачивайте и восстанавливайте их или перемещайте на другой дисплей клавишами со стрелками.",
+    "features.windows.description": "Размещайте окна слева или справа, разворачивайте и восстанавливайте их, центрируйте сочетанием модификатор + C или перемещайте на другой дисплей.",
     "features.custom.title": "Настройте под себя",
-    "features.custom.description": "Выберите модификатор, измените порядок приложений, исключите ненужные и включите только нужные функции. Настройки остаются на Mac.",
+    "features.custom.description": "Закрепляйте приложения за цифрами 1–0, переносите настройки .plist между Mac и открывайте страницу релизов по ссылке «Проверить обновления…». Приложение не отправляет сетевых запросов.",
     "shortcuts.eyebrow": "Просто и понятно",
     "shortcuts.title": "Один модификатор.<br><span>Полный контроль.</span>",
     "shortcuts.description": "Используйте ⌘⌥ или выберите другое сочетание в настройках. Подсказки автоматически обновятся.",
@@ -486,6 +516,7 @@ const translations = {
     "shortcuts.preview": "Предпросмотр приложений",
     "shortcuts.hold": "удерживать",
     "shortcuts.snap": "Разместить окно",
+    "shortcuts.center": "Выровнять окно по центру",
     "shortcuts.display": "Переместить на другой дисплей",
     "shortcuts.allArrows": "Все клавиши со стрелками",
     "shortcuts.note": "Для управления окнами необходим доступ к Универсальному доступу. При повторном открытии приложения без окон macOS может запросить разрешение на автоматизацию.",
@@ -508,9 +539,300 @@ const translations = {
     "closing.button": "Начать",
     "footer.tagline": "Создано для macOS. Не отвлекает от работы.",
     "footer.releases": "Релизы",
-    "footer.support": "Поддержка"
+    "footer.support": "Поддержка",
+    "showcase.eyebrow": "Ближе к приложению",
+    "showcase.title": "DockLauncher в работе",
+    "showcase.hudAlt": "Плавающий HUD DockLauncher с индикаторами окон и сочетаниями клавиш по номерам",
+    "showcase.preferencesAlt": "Окно настроек DockLauncher"
   }
 };
+
+const mockupTranslations = {
+  fr: {
+    "mockup.hud.kicker": "APERÇU AU MAINTIEN",
+    "mockup.hud.title": "HUD flottant",
+    "mockup.hud.ariaLabel": "Raccourcis d’applications DockLauncher",
+    "mockup.hints.snap": "Ancrer",
+    "mockup.hints.center": "Centrer",
+    "mockup.hints.display": "Changer d’écran",
+    "mockup.glass.aria": "Apparence Liquid Glass",
+    "mockup.glass.transparent": "Transparent",
+    "mockup.glass.standard": "Standard",
+    "mockup.glass.opaque": "Opaque",
+    "mockup.preferences.title": "Préférences DockLauncher",
+    "mockup.preferences.sectionsAria": "Sections des préférences",
+    "mockup.preferences.keyboard": "Clavier",
+    "mockup.preferences.features": "Fonctionnalités",
+    "mockup.preferences.appOrder": "Ordre des apps",
+    "mockup.preferences.modifier": "Touche de modification",
+    "mockup.preferences.style": "Style Liquid Glass",
+    "mockup.preferences.orderHint": "Glisser pour réorganiser",
+    "mockup.preferences.appOrderAria": "Ordre des raccourcis d’applications",
+    "mockup.preferences.application": "Application",
+    "mockup.preferences.useShortcut": "Raccourci",
+    "mockup.preferences.pinSlot": "Épingler",
+    "mockup.preferences.automatic": "Auto",
+    "mockup.features.numberShortcuts": "Activer les raccourcis numériques",
+    "mockup.features.openWindowless": "Ouvrir les apps sans fenêtre",
+    "mockup.features.snapping": "Activer l’ancrage des fenêtres",
+    "mockup.features.displays": "Déplacer les fenêtres entre écrans",
+    "mockup.features.peekHud": "Afficher le HUD au maintien",
+    "mockup.features.center": "Activer le centrage des fenêtres",
+    "mockup.features.hints": "Afficher les raccourcis dans le HUD",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "Messages",
+    "mockup.apps.mail": "Mail",
+    "mockup.apps.maps": "Plans",
+    "mockup.apps.notes": "Notes",
+    "mockup.apps.music": "Musique",
+    "mockup.apps.terminal": "Terminal"
+  },
+  es: {
+    "mockup.hud.kicker": "MANTÉN PARA PREVISUALIZAR",
+    "mockup.hud.title": "HUD flotante",
+    "mockup.hud.ariaLabel": "Atajos de aplicaciones de DockLauncher",
+    "mockup.hints.snap": "Ajustar",
+    "mockup.hints.center": "Centrar",
+    "mockup.hints.display": "Cambiar pantalla",
+    "mockup.glass.aria": "Apariencia Liquid Glass",
+    "mockup.glass.transparent": "Transparente",
+    "mockup.glass.standard": "Estándar",
+    "mockup.glass.opaque": "Opaco",
+    "mockup.preferences.title": "Preferencias de DockLauncher",
+    "mockup.preferences.sectionsAria": "Secciones de preferencias",
+    "mockup.preferences.keyboard": "Teclado",
+    "mockup.preferences.features": "Funciones",
+    "mockup.preferences.appOrder": "Orden de apps",
+    "mockup.preferences.modifier": "Tecla modificadora",
+    "mockup.preferences.style": "Estilo Liquid Glass",
+    "mockup.preferences.orderHint": "Arrastra para reordenar",
+    "mockup.preferences.appOrderAria": "Orden de atajos de aplicaciones",
+    "mockup.preferences.application": "Aplicación",
+    "mockup.preferences.useShortcut": "Atajo",
+    "mockup.preferences.pinSlot": "Fijar",
+    "mockup.preferences.automatic": "Auto",
+    "mockup.features.numberShortcuts": "Activar atajos numéricos de apps",
+    "mockup.features.openWindowless": "Abrir apps sin ventanas",
+    "mockup.features.snapping": "Activar ajuste de ventanas",
+    "mockup.features.displays": "Mover ventanas entre pantallas",
+    "mockup.features.peekHud": "Mostrar HUD al mantener pulsado",
+    "mockup.features.center": "Activar centrado de ventanas",
+    "mockup.features.hints": "Mostrar atajos en el HUD",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "Mensajes",
+    "mockup.apps.mail": "Mail",
+    "mockup.apps.maps": "Mapas",
+    "mockup.apps.notes": "Notas",
+    "mockup.apps.music": "Música",
+    "mockup.apps.terminal": "Terminal"
+  },
+  de: {
+    "mockup.hud.kicker": "ZUM EINBLENDEN HALTEN",
+    "mockup.hud.title": "Schwebendes HUD",
+    "mockup.hud.ariaLabel": "App-Kurzbefehle von DockLauncher",
+    "mockup.hints.snap": "Anordnen",
+    "mockup.hints.center": "Zentrieren",
+    "mockup.hints.display": "Display wechseln",
+    "mockup.glass.aria": "Liquid-Glass-Erscheinungsbild",
+    "mockup.glass.transparent": "Transparent",
+    "mockup.glass.standard": "Standard",
+    "mockup.glass.opaque": "Deckend",
+    "mockup.preferences.title": "DockLauncher-Einstellungen",
+    "mockup.preferences.sectionsAria": "Einstellungsbereiche",
+    "mockup.preferences.keyboard": "Tastatur",
+    "mockup.preferences.features": "Funktionen",
+    "mockup.preferences.appOrder": "App-Reihenfolge",
+    "mockup.preferences.modifier": "Sondertaste",
+    "mockup.preferences.style": "Liquid-Glass-Stil",
+    "mockup.preferences.orderHint": "Zum Sortieren ziehen",
+    "mockup.preferences.appOrderAria": "Reihenfolge der App-Kurzbefehle",
+    "mockup.preferences.application": "App",
+    "mockup.preferences.useShortcut": "Kurzbefehl",
+    "mockup.preferences.pinSlot": "Fixieren",
+    "mockup.preferences.automatic": "Auto",
+    "mockup.features.numberShortcuts": "App-Ziffernkurzbefehle aktivieren",
+    "mockup.features.openWindowless": "Apps ohne Fenster öffnen",
+    "mockup.features.snapping": "Fensteranordnung aktivieren",
+    "mockup.features.displays": "Fenster auf andere Displays bewegen",
+    "mockup.features.peekHud": "HUD bei gedrückter Taste zeigen",
+    "mockup.features.center": "Fensterzentrierung aktivieren",
+    "mockup.features.hints": "Kurzbefehle im HUD anzeigen",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "Nachrichten",
+    "mockup.apps.mail": "Mail",
+    "mockup.apps.maps": "Karten",
+    "mockup.apps.notes": "Notizen",
+    "mockup.apps.music": "Musik",
+    "mockup.apps.terminal": "Terminal"
+  },
+  ja: {
+    "mockup.hud.kicker": "押したままプレビュー",
+    "mockup.hud.title": "フローティングHUD",
+    "mockup.hud.ariaLabel": "DockLauncherのアプリショートカット",
+    "mockup.hints.snap": "整列",
+    "mockup.hints.center": "中央",
+    "mockup.hints.display": "別ディスプレイへ",
+    "mockup.glass.aria": "Liquid Glassの外観",
+    "mockup.glass.transparent": "透明",
+    "mockup.glass.standard": "標準",
+    "mockup.glass.opaque": "不透明",
+    "mockup.preferences.title": "DockLauncherの設定",
+    "mockup.preferences.sectionsAria": "設定項目",
+    "mockup.preferences.keyboard": "キーボード",
+    "mockup.preferences.features": "機能",
+    "mockup.preferences.appOrder": "アプリの順序",
+    "mockup.preferences.modifier": "修飾キー",
+    "mockup.preferences.style": "Liquid Glassスタイル",
+    "mockup.preferences.orderHint": "ドラッグして並べ替え",
+    "mockup.preferences.appOrderAria": "アプリショートカットの順序",
+    "mockup.preferences.application": "アプリ",
+    "mockup.preferences.useShortcut": "ショートカット",
+    "mockup.preferences.pinSlot": "番号を固定",
+    "mockup.preferences.automatic": "自動",
+    "mockup.features.numberShortcuts": "数字キーのアプリショートカットを有効化",
+    "mockup.features.openWindowless": "ウィンドウがないアプリを開く",
+    "mockup.features.snapping": "ウィンドウの整列を有効化",
+    "mockup.features.displays": "別のディスプレイへウィンドウを移動",
+    "mockup.features.peekHud": "キーを押してHUDを表示",
+    "mockup.features.center": "ウィンドウの中央配置を有効化",
+    "mockup.features.hints": "HUDにショートカットを表示",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "メッセージ",
+    "mockup.apps.mail": "メール",
+    "mockup.apps.maps": "マップ",
+    "mockup.apps.notes": "メモ",
+    "mockup.apps.music": "ミュージック",
+    "mockup.apps.terminal": "ターミナル"
+  },
+  "zh-Hans": {
+    "mockup.hud.kicker": "按住以预览",
+    "mockup.hud.title": "浮动 HUD",
+    "mockup.hud.ariaLabel": "DockLauncher 应用快捷键",
+    "mockup.hints.snap": "贴靠",
+    "mockup.hints.center": "居中",
+    "mockup.hints.display": "切换显示器",
+    "mockup.glass.aria": "Liquid Glass 外观",
+    "mockup.glass.transparent": "透明",
+    "mockup.glass.standard": "标准",
+    "mockup.glass.opaque": "不透明",
+    "mockup.preferences.title": "DockLauncher 偏好设置",
+    "mockup.preferences.sectionsAria": "偏好设置栏目",
+    "mockup.preferences.keyboard": "键盘",
+    "mockup.preferences.features": "功能",
+    "mockup.preferences.appOrder": "应用顺序",
+    "mockup.preferences.modifier": "修饰键",
+    "mockup.preferences.style": "Liquid Glass 样式",
+    "mockup.preferences.orderHint": "拖动以重新排序",
+    "mockup.preferences.appOrderAria": "应用快捷键顺序",
+    "mockup.preferences.application": "应用",
+    "mockup.preferences.useShortcut": "使用快捷键",
+    "mockup.preferences.pinSlot": "固定编号",
+    "mockup.preferences.automatic": "自动",
+    "mockup.features.numberShortcuts": "启用应用数字快捷键",
+    "mockup.features.openWindowless": "打开没有窗口的应用",
+    "mockup.features.snapping": "启用窗口贴靠",
+    "mockup.features.displays": "将窗口移至其他显示器",
+    "mockup.features.peekHud": "按住快捷键显示 HUD",
+    "mockup.features.center": "启用窗口居中",
+    "mockup.features.hints": "在 HUD 中显示快捷键提示",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "信息",
+    "mockup.apps.mail": "邮件",
+    "mockup.apps.maps": "地图",
+    "mockup.apps.notes": "备忘录",
+    "mockup.apps.music": "音乐",
+    "mockup.apps.terminal": "终端"
+  },
+  pt: {
+    "mockup.hud.kicker": "MANTENHA PRESSIONADO PARA VER",
+    "mockup.hud.title": "HUD flutuante",
+    "mockup.hud.ariaLabel": "Atalhos de apps do DockLauncher",
+    "mockup.hints.snap": "Ajustar",
+    "mockup.hints.center": "Centralizar",
+    "mockup.hints.display": "Mudar de tela",
+    "mockup.glass.aria": "Aparência Liquid Glass",
+    "mockup.glass.transparent": "Transparente",
+    "mockup.glass.standard": "Padrão",
+    "mockup.glass.opaque": "Opaco",
+    "mockup.preferences.title": "Preferências do DockLauncher",
+    "mockup.preferences.sectionsAria": "Seções das preferências",
+    "mockup.preferences.keyboard": "Teclado",
+    "mockup.preferences.features": "Recursos",
+    "mockup.preferences.appOrder": "Ordem dos apps",
+    "mockup.preferences.modifier": "Tecla modificadora",
+    "mockup.preferences.style": "Estilo Liquid Glass",
+    "mockup.preferences.orderHint": "Arraste para reordenar",
+    "mockup.preferences.appOrderAria": "Ordem dos atalhos de apps",
+    "mockup.preferences.application": "Aplicativo",
+    "mockup.preferences.useShortcut": "Atalho",
+    "mockup.preferences.pinSlot": "Fixar posição",
+    "mockup.preferences.automatic": "Auto",
+    "mockup.features.numberShortcuts": "Ativar atalhos numéricos dos apps",
+    "mockup.features.openWindowless": "Abrir apps sem janelas",
+    "mockup.features.snapping": "Ativar encaixe de janelas",
+    "mockup.features.displays": "Mover janelas entre telas",
+    "mockup.features.peekHud": "Mostrar HUD ao manter pressionado",
+    "mockup.features.center": "Ativar centralização de janelas",
+    "mockup.features.hints": "Mostrar atalhos no HUD",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "Mensagens",
+    "mockup.apps.mail": "Mail",
+    "mockup.apps.maps": "Mapas",
+    "mockup.apps.notes": "Notas",
+    "mockup.apps.music": "Música",
+    "mockup.apps.terminal": "Terminal"
+  },
+  ru: {
+    "mockup.hud.kicker": "УДЕРЖИВАЙТЕ ДЛЯ ПРОСМОТРА",
+    "mockup.hud.title": "Плавающий HUD",
+    "mockup.hud.ariaLabel": "Быстрые команды приложений DockLauncher",
+    "mockup.hints.snap": "Расположить",
+    "mockup.hints.center": "По центру",
+    "mockup.hints.display": "На другой дисплей",
+    "mockup.glass.aria": "Вид Liquid Glass",
+    "mockup.glass.transparent": "Прозрачный",
+    "mockup.glass.standard": "Стандартный",
+    "mockup.glass.opaque": "Непрозрачный",
+    "mockup.preferences.title": "Настройки DockLauncher",
+    "mockup.preferences.sectionsAria": "Разделы настроек",
+    "mockup.preferences.keyboard": "Клавиатура",
+    "mockup.preferences.features": "Функции",
+    "mockup.preferences.appOrder": "Порядок приложений",
+    "mockup.preferences.modifier": "Клавиша-модификатор",
+    "mockup.preferences.style": "Стиль Liquid Glass",
+    "mockup.preferences.orderHint": "Перетащите для сортировки",
+    "mockup.preferences.appOrderAria": "Порядок быстрых команд приложений",
+    "mockup.preferences.application": "Приложение",
+    "mockup.preferences.useShortcut": "Команда",
+    "mockup.preferences.pinSlot": "Закрепить",
+    "mockup.preferences.automatic": "Авто",
+    "mockup.features.numberShortcuts": "Включить цифровые команды приложений",
+    "mockup.features.openWindowless": "Открывать приложения без окон",
+    "mockup.features.snapping": "Включить привязку окон",
+    "mockup.features.displays": "Перемещать окна между дисплеями",
+    "mockup.features.peekHud": "Показывать HUD при удержании",
+    "mockup.features.center": "Включить центрирование окон",
+    "mockup.features.hints": "Показывать подсказки в HUD",
+    "mockup.apps.finder": "Finder",
+    "mockup.apps.safari": "Safari",
+    "mockup.apps.messages": "Сообщения",
+    "mockup.apps.mail": "Почта",
+    "mockup.apps.maps": "Карты",
+    "mockup.apps.notes": "Заметки",
+    "mockup.apps.music": "Музыка",
+    "mockup.apps.terminal": "Терминал"
+  }
+};
+
+for (const [language, messages] of Object.entries(mockupTranslations)) {
+  Object.assign(translations[language], messages);
+}
 
 const supportedLanguages = ["en", "fr", "es", "de", "ja", "zh-Hans", "pt", "ru"];
 
@@ -665,3 +987,103 @@ preferencesPicker.addEventListener("focusout", () => {
    if (!preferencesPicker.contains(document.activeElement)) setLanguageMenuOpen(false);
  });
 });
+
+const hudPanel = document.querySelector(".hud-panel");
+const glassOptions = [...document.querySelectorAll("[data-glass-choice]")];
+const showcaseStyleSelect = document.querySelector("[data-showcase-style-select]");
+const glassStyles = new Set(["clear", "regular", "opaque"]);
+
+function setShowcaseGlassStyle(style) {
+  if (!glassStyles.has(style)) {
+    console.error(`Unsupported Liquid Glass showcase style: ${style}`);
+    return;
+  }
+  hudPanel.dataset.glassStyle = style;
+  showcaseStyleSelect.value = style;
+  glassOptions.forEach((option) => {
+    const selected = option.dataset.glassChoice === style;
+    option.classList.toggle("is-selected", selected);
+    option.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+glassOptions.forEach((option) => {
+  option.addEventListener("click", () => setShowcaseGlassStyle(option.dataset.glassChoice));
+});
+
+showcaseStyleSelect.addEventListener("change", (event) => {
+  setShowcaseGlassStyle(event.currentTarget.value);
+});
+
+setShowcaseGlassStyle(showcaseStyleSelect.value);
+
+const preferencesContent = document.querySelector(".preferences-content");
+const preferencesNavigation = [...document.querySelectorAll(".preferences-nav[data-preferences-target]")];
+const preferenceSections = preferencesNavigation.map((button) => (
+  document.getElementById(button.dataset.preferencesTarget)
+));
+let pendingPreferenceNavigation = null;
+let preferenceNavigationTimeout;
+
+function setActivePreferenceNavigation(activeIndex) {
+  preferencesNavigation.forEach((button, index) => {
+    const isActive = index === activeIndex;
+    button.classList.toggle("is-current", isActive);
+    if (isActive) {
+      button.setAttribute("aria-current", "location");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+}
+
+function updateActivePreferenceNavigation() {
+  if (pendingPreferenceNavigation !== null) {
+    setActivePreferenceNavigation(pendingPreferenceNavigation);
+    return;
+  }
+
+  const contentTop = preferencesContent.getBoundingClientRect().top;
+  const activationPoint = Math.min(96, preferencesContent.clientHeight * 0.3);
+  let activeIndex = 0;
+
+  preferenceSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top - contentTop <= activationPoint) {
+      activeIndex = index;
+    }
+  });
+
+  if (preferencesContent.scrollTop + preferencesContent.clientHeight >= preferencesContent.scrollHeight - 1) {
+    activeIndex = preferencesNavigation.length - 1;
+  }
+
+  setActivePreferenceNavigation(activeIndex);
+}
+
+function finishPreferenceNavigation() {
+  if (pendingPreferenceNavigation === null) return;
+  pendingPreferenceNavigation = null;
+  window.clearTimeout(preferenceNavigationTimeout);
+  updateActivePreferenceNavigation();
+}
+
+preferencesNavigation.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    const contentTop = preferencesContent.getBoundingClientRect().top;
+    const sectionTop = preferenceSections[index].getBoundingClientRect().top;
+    const targetScrollTop = preferencesContent.scrollTop + sectionTop - contentTop - 12;
+
+    pendingPreferenceNavigation = index;
+    setActivePreferenceNavigation(index);
+    preferencesContent.scrollTo({ top: Math.max(0, targetScrollTop), behavior: "smooth" });
+    window.clearTimeout(preferenceNavigationTimeout);
+    preferenceNavigationTimeout = window.setTimeout(finishPreferenceNavigation, 900);
+  });
+});
+
+preferencesContent.addEventListener("scroll", updateActivePreferenceNavigation, { passive: true });
+preferencesContent.addEventListener("scrollend", finishPreferenceNavigation);
+["wheel", "touchstart", "pointerdown", "keydown"].forEach((eventName) => {
+  preferencesContent.addEventListener(eventName, finishPreferenceNavigation, { passive: eventName !== "keydown" });
+});
+updateActivePreferenceNavigation();

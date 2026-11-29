@@ -30,8 +30,8 @@
     <meta name="twitter:image" content="https://whiptheer.github.io/DockLauncher/assets/social-preview-v5.png">
     <title data-i18n-title="meta.title">DockLauncher — Your Dock, one shortcut away</title>
     <link rel="icon" href="assets/docklauncher-icon.png" type="image/png">
-    <script src="theme.js?v=2"></script>
-    <link rel="stylesheet" href="styles.css?v=32">
+    <script src="theme.js?v=4"></script>
+    <link rel="stylesheet" href="styles.css?v=39">
   </head>
   <body id="top">
     <div class="page-progress" aria-hidden="true"><span class="page-progress-bar"></span></div>
@@ -114,6 +114,239 @@
         </div>
       </section>
 
+      <section class="section showcase-section shell" aria-labelledby="showcase-title">
+        <div class="showcase-heading">
+          <p class="eyebrow" data-i18n="showcase.eyebrow">A closer look</p>
+          <h2 id="showcase-title" data-i18n="showcase.title">DockLauncher in action</h2>
+        </div>
+        <svg class="mock-icon-definitions" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="icon-finder-light-base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29C5FF"/><stop offset="1" stop-color="#006EE6"/></linearGradient>
+            <linearGradient id="icon-finder-light-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FAFC"/><stop offset="1" stop-color="#DFE6EF"/></linearGradient>
+            <linearGradient id="icon-finder-dark-base" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222224"/><stop offset="1" stop-color="#141416"/></linearGradient>
+            <linearGradient id="icon-finder-dark-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1EC8FF"/><stop offset="1" stop-color="#0088FF"/></linearGradient>
+            <linearGradient id="icon-finder-dark-smile" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="76" y2="0"><stop stop-color="#1EC8FF"/><stop offset=".54" stop-color="#1EC8FF"/><stop offset=".58" stop-color="#0D1117"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+            <linearGradient id="icon-browser-dial" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#29B6FF"/><stop offset="1" stop-color="#005CE6"/></linearGradient>
+            <linearGradient id="icon-safari-shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECECEF"/></linearGradient>
+            <linearGradient id="icon-dark-shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#242426"/><stop offset="1" stop-color="#141416"/></linearGradient>
+            <linearGradient id="icon-green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#65F97E"/><stop offset="1" stop-color="#22C53E"/></linearGradient>
+            <linearGradient id="icon-mail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38B6FF"/><stop offset="1" stop-color="#0066E6"/></linearGradient>
+            <linearGradient id="icon-music-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2F2F5"/></linearGradient>
+            <linearGradient id="icon-music-dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222224"/><stop offset="1" stop-color="#141416"/></linearGradient>
+            <linearGradient id="icon-terminal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2E2E32"/><stop offset="1" stop-color="#141416"/></linearGradient>
+            <linearGradient id="icon-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD60A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+            <linearGradient id="icon-notes-paper-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F5F5F7"/></linearGradient>
+            <linearGradient id="icon-notes-paper-dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#242426"/><stop offset="1" stop-color="#1A1A1C"/></linearGradient>
+            <linearGradient id="icon-map-land-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#28CD41"/><stop offset="1" stop-color="#34C759"/></linearGradient>
+          </defs>
+          <symbol id="mock-icon-finder" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--finder-base, url(#icon-finder-light-base))"/>
+              <path d="M 55,0 L 100,0 L 100,100 L 57,100 C 53,84 51,69 52,54 L 41,54 C 43,38 48,20 55,0 Z" fill="var(--finder-face, url(#icon-finder-light-face))"/>
+              <rect x="28" y="31" width="5.5" height="12" rx="2.75" fill="var(--finder-left-eye, #23262B)"/>
+              <rect x="66.5" y="31" width="5.5" height="12" rx="2.75" fill="var(--finder-right-eye, #23262B)"/>
+              <path d="M 24,64 Q 50,82 76,64" fill="none" stroke="var(--finder-smile, #23262B)" stroke-width="4.5" stroke-linecap="round"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-safari" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--safari-shell, url(#icon-safari-shell))"/>
+              <circle cx="50" cy="50" r="39" fill="url(#icon-browser-dial)"/>
+              <circle cx="50" cy="50" r="37" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width=".9" stroke-dasharray="1 5.46"/>
+              <circle cx="50" cy="50" r="34" fill="none" stroke="#C9ECFF" stroke-opacity=".34" stroke-width=".8"/>
+              <g transform="rotate(45 50 50)">
+                <polygon points="50,15 55.5,50 44.5,50" fill="#FF3B30"/>
+                <polygon points="50,15 55.5,50 50,50" fill="#D70015"/>
+                <polygon points="50,85 55.5,50 44.5,50" fill="#FFFFFF"/>
+                <polygon points="50,85 55.5,50 50,50" fill="#D1D1D6"/>
+              </g>
+              <circle cx="50" cy="50" r="3.2" fill="#E5E5EA" stroke="#FFFFFF" stroke-opacity=".72" stroke-width=".8"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-messages" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--message-tile, url(#icon-green))"/>
+              <ellipse cx="50" cy="47" rx="32" ry="25" fill="var(--message-bubble, #FFFFFF)"/>
+              <path d="M 27,62 C 25,70 20,75 16,78.5 C 24.5,79 34.5,75.5 41.5,69.5 Z" fill="var(--message-bubble, #FFFFFF)"/>
+              <ellipse cx="50" cy="39" rx="23" ry="9" fill="#FFF" fill-opacity=".12"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-mail" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--mail-tile, url(#icon-mail))"/>
+              <rect x="18" y="29" width="64" height="42" rx="5" fill="var(--mail-envelope, #FFFFFF)"/>
+              <polygon points="18,71 50,48 82,71" fill="var(--mail-fold, #DCEEFF)"/>
+              <path d="M18 30 50 55 82 30v5L50 60 18 35Z" fill="var(--mail-shadow, #D8E7F5)"/>
+              <path d="M18 30 50 53 82 30Z" fill="var(--mail-flap, #FFFFFF)"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-maps" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--map-base, url(#icon-map-land-light))"/>
+              <polygon points="0,42 38,66 38,100 0,100" fill="var(--map-district-pink, #FF64B4)"/>
+              <polygon points="44,70 88,100 44,100" fill="var(--map-district-yellow, #FFCC00)"/>
+              <line x1="-8" y1="22" x2="108" y2="86" stroke="var(--map-diagonal, #FFFFFF)" stroke-width="19"/>
+              <rect x="26" y="60" width="22" height="40" fill="var(--map-lower-road, #E5E5EA)"/>
+              <rect x="26" y="0" width="22" height="58" fill="var(--map-route, #007AFF)"/>
+              <circle cx="96" cy="4" r="34" fill="none" stroke="var(--map-interchange, #FFFFFF)" stroke-width="11"/>
+              <circle cx="96" cy="4" r="34" fill="none" stroke="var(--map-interchange-detail, #D1D1D6)" stroke-width="3"/>
+              <circle cx="38" cy="60" r="23.5" fill="#007AFF" stroke="#FFFFFF" stroke-width="4.5"/>
+              <polygon points="38,47 48,70 38,65 28,70" fill="#FFFFFF"/>
+              <polygon points="38,47 48,70 38,65" fill="#E5E5EA"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-notes" viewBox="0 0 100 100">
+            <g>
+              <rect x="0" y="0" width="100" height="100" fill="var(--notes-paper, url(#icon-notes-paper-light))"/>
+              <rect x="0" y="0" width="100" height="27" fill="url(#icon-gold)"/>
+              <rect x="0" y="27" width="100" height="2" fill="#000000" fill-opacity=".12"/>
+              <rect x="19" y="47" width="62" height="1.2" fill="rgba(128,128,135,.22)"/>
+              <rect x="19" y="64" width="62" height="1.2" fill="rgba(128,128,135,.22)"/>
+              <rect x="19" y="81" width="62" height="1.2" fill="rgba(128,128,135,.22)"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-music" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="var(--music-tile, url(#icon-music-light))"/>
+              <path d="M36 27.5C36 25.5 37.5 24 39.5 23.5L68.5 16.5C70.5 16 72 17.3 72 19.3V31L36 39.8Z" fill="var(--music-note, #0B0B0D)"/>
+              <rect x="36" y="36" width="7" height="35" rx="3.5" fill="var(--music-note, #0B0B0D)"/>
+              <rect x="65" y="28" width="7" height="35" rx="3.5" fill="var(--music-note, #0B0B0D)"/>
+              <ellipse cx="31.5" cy="71" rx="11.5" ry="8.5" transform="rotate(-22 31.5 71)" fill="var(--music-note, #0B0B0D)"/>
+              <ellipse cx="60.5" cy="63" rx="11.5" ry="8.5" transform="rotate(-22 60.5 63)" fill="var(--music-note, #0B0B0D)"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+          <symbol id="mock-icon-terminal" viewBox="0 0 100 100">
+            <g>
+              <rect width="100" height="100" fill="url(#icon-terminal)"/>
+              <rect x="1.25" y="1.25" width="97.5" height="97.5" rx="22.5" fill="none" stroke="var(--terminal-bezel, #8E8E93)" stroke-opacity=".72" stroke-width="2.5"/>
+              <path d="m23 35 16 13-16 13" fill="none" stroke="#F8F8FA" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+              <path d="M47 61h24" stroke="#F8F8FA" stroke-linecap="round" stroke-width="6"/>
+              <rect width="100" height="100" rx="22.5" fill="none" stroke="var(--icon-rim)" stroke-width="1.5"/>
+            </g>
+          </symbol>
+        </svg>
+        <div class="showcase-grid">
+          <article class="showcase-frame mockup-card hud-card">
+            <div class="mockup-card-heading">
+              <div>
+                <p class="mockup-kicker" data-i18n="mockup.hud.kicker">HOLD TO PEEK</p>
+                <h3 data-i18n="mockup.hud.title">Floating HUD</h3>
+              </div>
+              <span class="mockup-modifier" aria-hidden="true">⌘⌥</span>
+            </div>
+            <div class="hud-stage">
+              <svg class="hud-wallpaper" viewBox="0 0 1400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="wallpaper-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wallpaper-sky-start)"/><stop offset="1" stop-color="var(--wallpaper-sky-end)"/></linearGradient>
+                  <linearGradient id="wallpaper-blue-wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wallpaper-blue-start)"/><stop offset="1" stop-color="var(--wallpaper-blue-end)"/></linearGradient>
+                  <linearGradient id="wallpaper-warm-wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wallpaper-warm-start)"/><stop offset="1" stop-color="var(--wallpaper-warm-end)"/></linearGradient>
+                  <radialGradient id="wallpaper-glow"><stop offset="0" stop-color="var(--wallpaper-glow)"/><stop offset="1" stop-color="var(--wallpaper-glow)" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="1400" height="460" fill="url(#wallpaper-sky)"/>
+                <circle cx="1110" cy="86" r="260" fill="url(#wallpaper-glow)"/>
+                <path d="M0 245c177-73 292-107 457-89 173 18 238 120 418 112 173-8 300-125 525-98v290H0V245Z" fill="var(--wallpaper-wave-back)"/>
+                <path d="M0 316c168-90 305-102 462-49 140 47 234 125 391 108 204-21 319-154 547-126v211H0V316Z" fill="url(#wallpaper-blue-wave)"/>
+                <path d="M0 384c194-92 353-99 516-52 168 48 277 87 432 48 180-45 285-127 452-99v179H0V384Z" fill="var(--wallpaper-wave-front)"/>
+                <path d="M0 191c170 22 272 66 431 49 143-15 257-92 390-83 146 10 226 99 359 77 80-13 148-55 220-59v114c-135-5-202 57-337 68-170 14-265-80-423-75-168 5-285 96-458 75C115 342 55 302 0 289V191Z" fill="url(#wallpaper-warm-wave)" opacity=".92"/>
+              </svg>
+              <div class="hud-panel" data-glass-style="regular" role="group" aria-label="DockLauncher app shortcuts" data-i18n-aria-label="mockup.hud.ariaLabel">
+                <div class="hud-apps" role="list">
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--finder" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-finder"/></svg></span><span class="sr-only" data-i18n="mockup.apps.finder">Finder</span><span class="hud-status is-open" aria-hidden="true"></span><span class="hud-number">1</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--safari" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-safari"/></svg></span><span class="sr-only" data-i18n="mockup.apps.safari">Safari</span><span class="hud-status is-open" aria-hidden="true"></span><span class="hud-number">2</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--messages" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-messages"/></svg></span><span class="sr-only" data-i18n="mockup.apps.messages">Messages</span><span class="hud-status is-open" aria-hidden="true"></span><span class="hud-number">3</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--mail" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-mail"/></svg></span><span class="sr-only" data-i18n="mockup.apps.mail">Mail</span><span class="hud-status" aria-hidden="true"></span><span class="hud-number">4</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--maps" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-maps"/></svg></span><span class="sr-only" data-i18n="mockup.apps.maps">Maps</span><span class="hud-status" aria-hidden="true"></span><span class="hud-number">5</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--notes" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-notes"/></svg></span><span class="sr-only" data-i18n="mockup.apps.notes">Notes</span><span class="hud-status is-open" aria-hidden="true"></span><span class="hud-number">6</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--music" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-music"/></svg></span><span class="sr-only" data-i18n="mockup.apps.music">Music</span><span class="hud-status" aria-hidden="true"></span><span class="hud-number">7</span></div>
+                  <div class="hud-app" role="listitem"><span class="mock-app-icon mock-app-icon--terminal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-terminal"/></svg></span><span class="sr-only" data-i18n="mockup.apps.terminal">Terminal</span><span class="hud-status is-open" aria-hidden="true"></span><span class="hud-number">8</span></div>
+                </div>
+                <div class="hud-hints">
+                  <span><kbd>← → ↑ ↓</kbd><span data-i18n="mockup.hints.snap">Snap</span></span>
+                  <span><kbd>C</kbd><span data-i18n="mockup.hints.center">Center</span></span>
+                  <span><kbd>+ ⇧</kbd><span data-i18n="mockup.hints.display">Move display</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="glass-picker">
+              <div class="glass-options" role="group" aria-label="Liquid Glass appearance" data-i18n-aria-label="mockup.glass.aria">
+                <button type="button" class="glass-option" data-glass-choice="clear" aria-pressed="false" data-i18n="mockup.glass.transparent">Clear</button>
+                <button type="button" class="glass-option is-selected" data-glass-choice="regular" aria-pressed="true" data-i18n="mockup.glass.standard">Regular</button>
+                <button type="button" class="glass-option" data-glass-choice="opaque" aria-pressed="false" data-i18n="mockup.glass.opaque">Opaque</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-frame mockup-card preferences-card">
+            <div class="mac-titlebar">
+              <span class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <h3 data-i18n="mockup.preferences.title">DockLauncher Preferences</h3>
+            </div>
+            <div class="preferences-mockup">
+              <nav class="preferences-sidebar" aria-label="Preferences sections" data-i18n-aria-label="mockup.preferences.sectionsAria">
+                <button class="preferences-nav is-current" type="button" data-preferences-target="pref-keyboard" aria-controls="pref-keyboard" aria-current="location" data-i18n="mockup.preferences.keyboard">Keyboard</button>
+                <button class="preferences-nav" type="button" data-preferences-target="pref-features" aria-controls="pref-features" data-i18n="mockup.preferences.features">Features</button>
+                <button class="preferences-nav" type="button" data-preferences-target="pref-app-order" aria-controls="pref-app-order" data-i18n="mockup.preferences.appOrder">App order</button>
+              </nav>
+              <div class="preferences-content">
+                <h4 id="pref-keyboard" data-i18n="mockup.preferences.keyboard">Keyboard</h4>
+                <div class="preferences-panel keyboard-panel">
+                  <div class="preferences-row">
+                    <span data-i18n="mockup.preferences.modifier">Modifier key</span>
+                    <span class="modifier-value">⌘⌥</span>
+                  </div>
+                  <div class="preferences-row">
+                    <label for="mockup-glass-style" data-i18n="mockup.preferences.style">Liquid Glass style</label>
+                    <select id="mockup-glass-style" data-showcase-style-select aria-label="Liquid Glass style" data-i18n-aria-label="mockup.preferences.style">
+                      <option value="clear" data-i18n="mockup.glass.transparent">Clear</option>
+                      <option value="regular" selected data-i18n="mockup.glass.standard">Regular</option>
+                      <option value="opaque" data-i18n="mockup.glass.opaque">Opaque</option>
+                    </select>
+                  </div>
+                </div>
+
+                <h4 id="pref-features" data-i18n="mockup.preferences.features">Features</h4>
+                <div class="preferences-panel feature-options">
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.numberShortcuts">Enable app number shortcuts</span><small>1–0</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.openWindowless">Open apps with no window</span><small>⌘⌥ + 1–0</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.snapping">Enable window snapping</span><small>⌘⌥ + ←↑↓→</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.displays">Move windows between displays</span><small>⌘⌥⇧</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.peekHud">Show hold-to-peek HUD</span><small>⌘⌥</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.center">Enable window centering</span><small>⌘⌥ + C</small></label>
+                  <label class="feature-option"><input type="checkbox" checked><span data-i18n="mockup.features.hints">Show shortcut hints in HUD</span><small>HUD</small></label>
+                </div>
+
+                <div class="preferences-order-heading" id="pref-app-order">
+                  <h4 data-i18n="mockup.preferences.appOrder">App order</h4>
+                  <span data-i18n="mockup.preferences.orderHint">Drag to reorder</span>
+                </div>
+                <div class="app-order-table" role="table" aria-label="Application shortcut order" data-i18n-aria-label="mockup.preferences.appOrderAria">
+                  <div class="app-order-row app-order-header" role="row">
+                    <span role="columnheader" data-i18n="mockup.preferences.application">Application</span>
+                    <span role="columnheader" data-i18n="mockup.preferences.useShortcut">Use shortcut</span>
+                    <span role="columnheader" data-i18n="mockup.preferences.pinSlot">Pin slot</span>
+                  </div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--finder" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-finder"/></svg></span><span data-i18n="mockup.apps.finder">Finder</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option data-i18n="mockup.preferences.automatic">Auto</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--safari" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-safari"/></svg></span><span data-i18n="mockup.apps.safari">Safari</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--messages" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-messages"/></svg></span><span data-i18n="mockup.apps.messages">Messages</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--mail" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-mail"/></svg></span><span data-i18n="mockup.apps.mail">Mail</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--maps" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-maps"/></svg></span><span data-i18n="mockup.apps.maps">Maps</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--notes" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-notes"/></svg></span><span data-i18n="mockup.apps.notes">Notes</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--music" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-music"/></svg></span><span data-i18n="mockup.apps.music">Music</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                  <div class="app-order-row" role="row"><span class="mock-app-name" role="cell"><span class="mock-app-icon mock-app-icon--terminal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mock-icon-terminal"/></svg></span><span data-i18n="mockup.apps.terminal">Terminal</span></span><span role="cell"><input class="app-shortcut-toggle" type="checkbox" checked aria-label="Use shortcut" data-i18n-aria-label="mockup.preferences.useShortcut"></span><span role="cell"><select aria-label="Pin slot" data-i18n-aria-label="mockup.preferences.pinSlot"><option selected data-i18n="mockup.preferences.automatic">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>0</option></select></span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section shell" id="features">
         <div class="section-heading">
           <p class="eyebrow" data-i18n="features.eyebrow">Less reaching. More doing.</p>
@@ -130,17 +363,17 @@
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
             <h3 data-i18n="features.preview.title">See before you switch</h3>
-            <p data-i18n="features.preview.description">Hold your modifier to bring up a floating app menu. Adjust the preview delay to match your pace.</p>
+            <p data-i18n="features.preview.description">Hold your modifiers to show the HUD on your active display. Choose Clear, Regular, or Opaque Liquid Glass, see each app’s window-status dot, click icons while holding the modifiers, and enable the optional shortcut-hint footer.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11"/></svg></div>
             <h3 data-i18n="features.windows.title">Put windows in place</h3>
-            <p data-i18n="features.windows.description">Snap a window to either side, maximize it, restore it, or move it to another display with arrow-key shortcuts.</p>
+            <p data-i18n="features.windows.description">Snap windows left or right, maximize or restore them, center one with your modifiers + C, or move it to another display.</p>
           </article>
           <article class="feature-card feature-card-wide">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
             <h3 data-i18n="features.custom.title">Make it yours</h3>
-            <p data-i18n="features.custom.description">Choose your modifier, reorder apps, exclude apps, and enable only the features you use. Your preferences stay on your Mac.</p>
+            <p data-i18n="features.custom.description">Pin apps to fixed shortcut numbers 1–0, import or export your .plist settings between Macs, and use Check for Updates… to open the release page. The app makes zero network requests.</p>
           </article>
         </div>
       </section>
@@ -156,6 +389,7 @@
             <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.open">Open an app</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>1–0</kbd></span></div>
             <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.preview">Preview your apps</span><span class="key-combo"><span class="key-hold" data-i18n="shortcuts.hold">hold</span><kbd>⌘</kbd><kbd>⌥</kbd></span></div>
             <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.snap">Snap a window</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><span class="arrow-pad" role="img" aria-label="All arrow keys" data-i18n-aria-label="shortcuts.allArrows"><kbd class="arrow-pad-up">↑</kbd><kbd class="arrow-pad-left">←</kbd><kbd class="arrow-pad-down">↓</kbd><kbd class="arrow-pad-right">→</kbd></span></span></div>
+            <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.center">Center a window</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><b>+</b><kbd>C</kbd></span></div>
             <div class="shortcut-row"><span class="shortcut-label" data-i18n="shortcuts.display">Move to another display</span><span class="key-combo"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>⇧</kbd><b>+</b><span class="arrow-pad" role="img" aria-label="All arrow keys" data-i18n-aria-label="shortcuts.allArrows"><kbd class="arrow-pad-up">↑</kbd><kbd class="arrow-pad-left">←</kbd><kbd class="arrow-pad-down">↓</kbd><kbd class="arrow-pad-right">→</kbd></span></span></div>
             <p class="shortcut-note" data-i18n="shortcuts.note">Window management requires Accessibility access. macOS may also ask for Automation consent when reopening an app with no open windows.</p>
           </div>
@@ -175,7 +409,8 @@
             <p data-i18n="install.brew.description">Install or upgrade from your Terminal.</p>
             <pre><code>brew tap Whiptheer/tap
 brew trust Whiptheer/tap
-brew install --cask docklauncher</code></pre>
+            brew install --cask docklauncher
+            brew upgrade --cask docklauncher</code></pre>
             <a class="text-link" href="https://github.com/Whiptheer/homebrew-tap"><span data-i18n="install.brew.link">View the Homebrew tap</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="install-card">
@@ -213,7 +448,7 @@ brew install --cask docklauncher</code></pre>
     <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="nav.backToTop" aria-hidden="true" tabindex="-1" hidden>
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m-4 4 4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <script src="language.js?v=10"></script>
+    <script src="language.js?v=14"></script>
     <script src="motion.js?v=3"></script>
   </body>
 </html>
