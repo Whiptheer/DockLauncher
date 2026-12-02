@@ -45,6 +45,7 @@
           <a href="#features" data-i18n="nav.features">Features</a>
           <a href="#shortcuts" data-i18n="nav.shortcuts">Shortcuts</a>
           <a href="#install" data-i18n="nav.install">Install</a>
+          <a href="https://github.com/sponsors/Whiptheer" data-i18n="nav.sponsor">Sponsor</a>
           <a class="nav-github" href="https://github.com/Whiptheer/DockLauncher">GitHub <span aria-hidden="true">↗</span></a>
           <div class="preferences-picker">
             <button class="preferences-toggle" id="preferences-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="preferences-menu">
@@ -370,6 +371,16 @@
             <h3 data-i18n="features.windows.title">Put windows in place</h3>
             <p data-i18n="features.windows.description">Snap windows left or right, maximize or restore them, center one with your modifiers + C, or move it to another display. From a half-screen snap, press Up or Down to move into a quarter; use Left or Right to switch sides.</p>
           </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M7 11h4m2 2h4"/></svg></div>
+            <h3 data-i18n="features.divider.title">Multi-column Snap Divider</h3>
+            <p data-i18n="features.divider.description">Resize three or more side-by-side windows with an independent Liquid Glass divider at each junction, limited to its adjacent pair. Higher contrast in light and dark appearances, with automatic snap-to-join when a gap separates windows and you start dragging.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5 11 15l4.8-5.2M12 3v2"/></svg></div>
+            <h3 data-i18n="features.accessibility.title">One-time Accessibility onboarding</h3>
+            <p data-i18n="features.accessibility.description">New users see a compact Liquid Glass welcome window once; existing installs are not interrupted. After Accessibility access is granted, the manual permission option disappears from the menu bar.</p>
+          </article>
           <article class="feature-card feature-card-wide">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></div>
             <h3 data-i18n="features.custom.title">Make it yours</h3>
@@ -414,7 +425,7 @@ brew trust Whiptheer/tap
             <a class="text-link" href="https://github.com/Whiptheer/homebrew-tap"><span data-i18n="install.brew.link">View the Homebrew tap</span> <span aria-hidden="true">↗</span></a>
           </article>
           <article class="install-card">
-            <div class="install-card-top"><span class="install-icon install-icon-download" aria-hidden="true">↓</span><span class="install-label" data-i18n="install.download.label">LATEST RELEASE</span></div>
+            <div class="install-card-top"><span class="install-icon install-icon-download" aria-hidden="true">↓</span><span class="install-label" data-i18n="install.download.label">v3.6.1</span></div>
             <h3 data-i18n="install.download.title">Download the app</h3>
             <p data-i18n="install.download.description">Move DockLauncher to your Applications folder and launch it from there.</p>
             <a class="button button-secondary install-download" href="https://github.com/Whiptheer/DockLauncher/releases/latest"><span data-i18n="install.download.button">Download for macOS</span> <span aria-hidden="true">↗</span></a>
@@ -441,14 +452,14 @@ brew trust Whiptheer/tap
       <div class="shell footer-content">
         <a class="brand footer-brand" href="#top"><img src="assets/docklauncher-icon.png" width="30" height="30" alt=""><span>DockLauncher</span></a>
         <p data-i18n="footer.tagline">Made for macOS. Designed to stay out of your way.</p>
-        <div class="footer-links"><a href="https://github.com/Whiptheer/DockLauncher">GitHub</a><a href="https://github.com/Whiptheer/DockLauncher/releases" data-i18n="footer.releases">Releases</a><a href="https://github.com/Whiptheer/DockLauncher/issues" data-i18n="footer.support">Support</a></div>
+        <div class="footer-links"><a href="https://github.com/Whiptheer/DockLauncher">GitHub</a><a href="https://github.com/Whiptheer/DockLauncher/releases" data-i18n="footer.releases">Releases</a><a href="https://github.com/Whiptheer/DockLauncher/issues" data-i18n="footer.support">Support</a><a href="https://github.com/sponsors/Whiptheer" data-i18n="footer.sponsor">Sponsor</a></div>
         <span class="copyright">© 2026 DockLauncher</span>
       </div>
     </footer>
     <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="nav.backToTop" aria-hidden="true" tabindex="-1" hidden>
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m-4 4 4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <script src="language.js?v=14"></script>
+    <script src="language.js?v=15"></script>
     <script src="motion.js?v=3"></script>
   </body>
 </html>
