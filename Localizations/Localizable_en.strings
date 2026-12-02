@@ -60,5 +60,12 @@
 "The selected file contains no DockLauncher preferences." = "The selected file contains no DockLauncher preferences.";
 "Could not update preferences" = "Could not update preferences";
 "Snap: ← → ↑ ↓" = "Snap: ← → ↑ ↓";
+"Resize snapped windows" = "Resize snapped windows";
 "Center: C" = "Center: C";
 "Move display: ⇧ + arrows" = "Move display: ⇧ + arrows";
+"Accessibility Access" = "Accessibility Access";
+"Accessibility onboarding title" = "Allow DockLauncher to control windows?";
+"Accessibility onboarding message" = "DockLauncher uses Accessibility only to move and resize windows with keyboard shortcuts and the divider handle. No data is collected.";
+"Allow Accessibility Access" = "Allow Accessibility Access";
+"Continue Without" = "Continue Without";
+"Allow Accessibility…" = "Allow Accessibility…";

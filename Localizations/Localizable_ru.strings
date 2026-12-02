@@ -60,5 +60,12 @@
 "The selected file contains no DockLauncher preferences." = "В выбранном файле нет настроек DockLauncher.";
 "Could not update preferences" = "Не удалось обновить настройки";
 "Snap: ← → ↑ ↓" = "Привязка: ← → ↑ ↓";
+"Resize snapped windows" = "Изменить размер привязанных окон";
 "Center: C" = "По центру: C";
 "Move display: ⇧ + arrows" = "Сменить экран: ⇧ + стрелки";
+"Accessibility Access" = "Универсальный доступ";
+"Accessibility onboarding title" = "Разрешить DockLauncher управлять окнами?";
+"Accessibility onboarding message" = "DockLauncher использует Универсальный доступ только для перемещения окон и изменения их размера с помощью сочетаний клавиш и разделителя. Данные не собираются.";
+"Allow Accessibility Access" = "Разрешить Универсальный доступ";
+"Continue Without" = "Продолжить без доступа";
+"Allow Accessibility…" = "Разрешить Универсальный доступ…";

@@ -60,5 +60,12 @@
 "The selected file contains no DockLauncher preferences." = "Die ausgewählte Datei enthält keine DockLauncher-Einstellungen.";
 "Could not update preferences" = "Einstellungen konnten nicht aktualisiert werden";
 "Snap: ← → ↑ ↓" = "Anordnen: ← → ↑ ↓";
+"Resize snapped windows" = "Angeordnete Fenster skalieren";
 "Center: C" = "Zentrieren: C";
 "Move display: ⇧ + arrows" = "Bildschirm wechseln: ⇧ + Pfeile";
+"Accessibility Access" = "Bedienungshilfen-Zugriff";
+"Accessibility onboarding title" = "DockLauncher Zugriff auf Bedienungshilfen erlauben?";
+"Accessibility onboarding message" = "DockLauncher verwendet Bedienungshilfen ausschließlich, um Fenster über Tastenkürzel und den Trennregler zu verschieben und ihre Größe zu ändern. Es werden keine Daten erfasst.";
+"Allow Accessibility Access" = "Zugriff auf Bedienungshilfen erlauben";
+"Continue Without" = "Ohne fortfahren";
+"Allow Accessibility…" = "Bedienungshilfen erlauben…";

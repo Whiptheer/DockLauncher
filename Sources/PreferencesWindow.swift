@@ -605,6 +605,9 @@ extension AppDelegate {
         if feature == .peekMenu {
             peekDelaySlider?.isEnabled = enabled
         }
+        if feature == .windowSnapping {
+            refreshSnapDividerState()
+        }
         registerHotKeys()
         refreshFeatureShortcutHints()
     }

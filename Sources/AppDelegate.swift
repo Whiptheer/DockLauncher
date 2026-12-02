@@ -2,23 +2,43 @@ import Cocoa
 import Carbon
 import ApplicationServices
 
+private final class AccessibilityOnboardingBadgeView: NSView {
+    override func draw(_ dirtyRect: NSRect) {
+        let circle = NSBezierPath(ovalIn: bounds.insetBy(dx: 0.5, dy: 0.5))
+        NSGradient(colors: [.systemBlue, .systemIndigo])?.draw(in: circle, angle: -45)
+        NSColor.separatorColor.withAlphaComponent(0.7).setStroke()
+        circle.lineWidth = 1
+        circle.stroke()
+    }
+}
+
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewDataSource, NSTableViewDelegate {
     var hotKeyRefs: [EventHotKeyRef?] = []
     var eventHandlerRef: EventHandlerRef?
     var restoreFrames: [CFHashCode: CGRect] = [:]
     var snappedFrames: [CFHashCode: CGRect] = [:]
+    var snappedWindowStates: [CFHashCode: SnappedWindowState] = [:]
     var snappedWindowGroups: [CGWindowID: SnappedWindowGroup] = [:]
+    var observedSnapDividerMinimums: [CFHashCode: CGSize] = [:]
     var snapDividerController: SnapDividerController?
     var snapDividerRefreshTimer: Timer?
+    var screenParametersObserver: NSObjectProtocol?
     var lastSnapDividerResizeTime: TimeInterval = 0
+    var leftMinWidth: CGFloat = 120
+    var rightMinWidth: CGFloat = 120
+    var snapDividerPairBounds: (pairMinX: CGFloat, pairMaxX: CGFloat, gap: CGFloat)?
     var statusItem: NSStatusItem!
     let settingsMenu = NSMenu()
+    var isBuildingSettingsMenu = false
     var globalFlagsMonitor: Any?
     var localFlagsMonitor: Any?
     var peekTimer: DispatchWorkItem?
     var peekPanel: NSPanel?
     var dockMonitor: DockMonitor?
     var settingsBackupWorkItem: DispatchWorkItem?
+    private var accessibilityOnboardingWindow: NSWindow?
+    private var accessibilityPermissionTimer: Timer?
+    private let accessibilityOnboardingDefaultsKey = "hasCompletedInitialAccessibilityOnboarding"
     var peekDelaySlider: NSSlider?
     var peekDelayValueLabel: NSTextField?
     var hudGlassStylePopup: NSPopUpButton?
@@ -65,6 +85,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     // MARK: - Cycle de vie
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let shouldPresentAccessibilityOnboarding = shouldShowInitialAccessibilityOnboarding()
         restoreUserSettingsBackup()
         NotificationCenter.default.addObserver(
             self,
@@ -88,6 +109,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             name: NSWorkspace.didWakeNotification,
             object: nil
         )
+        if shouldPresentAccessibilityOnboarding {
+            DispatchQueue.main.async { [weak self] in
+                self?.showInitialAccessibilityOnboarding()
+            }
+        }
     }
 
     @objc private func userDefaultsDidChange(_ notification: Notification) {
@@ -103,13 +129,284 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        settingsBackupWorkItem?.cancel()
-        stopSnapDividerTracking()
-        dockMonitor?.stop()
+        cleanupRuntimeResources()
         backupUserSettings()
     }
 
+    private func cleanupRuntimeResources() {
+        settingsBackupWorkItem?.cancel()
+        settingsBackupWorkItem = nil
+        NotificationCenter.default.removeObserver(self,
+                                                  name: UserDefaults.didChangeNotification,
+                                                  object: UserDefaults.standard)
+        NSWorkspace.shared.notificationCenter.removeObserver(
+            self,
+            name: NSWorkspace.didWakeNotification,
+            object: nil
+        )
+        if let preferencesScrollObserver {
+            NotificationCenter.default.removeObserver(preferencesScrollObserver)
+            self.preferencesScrollObserver = nil
+        }
+        unregisterHotKeys()
+        stopSnapDividerTracking()
+        dockMonitor?.stop()
+        dockMonitor = nil
+        cancelPeek()
+        if let eventHandlerRef {
+            RemoveEventHandler(eventHandlerRef)
+            self.eventHandlerRef = nil
+        }
+        if let globalFlagsMonitor {
+            NSEvent.removeMonitor(globalFlagsMonitor)
+            self.globalFlagsMonitor = nil
+        }
+        if let localFlagsMonitor {
+            NSEvent.removeMonitor(localFlagsMonitor)
+            self.localFlagsMonitor = nil
+        }
+        accessibilityPermissionTimer?.invalidate()
+        accessibilityPermissionTimer = nil
+    }
+
+    private func shouldShowInitialAccessibilityOnboarding() -> Bool {
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: accessibilityOnboardingDefaultsKey) as? Bool != true else {
+            return false
+        }
+
+        let hasExistingConfiguration = defaults.object(forKey: "customOrder") != nil
+        guard !AXIsProcessTrusted(), !hasExistingConfiguration else {
+            defaults.set(true, forKey: accessibilityOnboardingDefaultsKey)
+            return false
+        }
+        return true
+    }
+
+    private func showInitialAccessibilityOnboarding() {
+        guard accessibilityOnboardingWindow == nil else { return }
+        let onboardingWidth: CGFloat = 420
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: onboardingWidth, height: 300),
+                              styleMask: [.titled, .fullSizeContentView],
+                              backing: .buffered,
+                              defer: false)
+        window.title = tr("Accessibility Access")
+        window.isReleasedWhenClosed = false
+        window.titlebarAppearsTransparent = true
+        window.titleVisibility = .hidden
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        window.isMovableByWindowBackground = true
+        window.level = .floating
+        window.standardWindowButton(.closeButton)?.isHidden = true
+        window.standardWindowButton(.miniaturizeButton)?.isHidden = true
+        window.standardWindowButton(.zoomButton)?.isHidden = true
+
+        let glassSurface: NSView
+        if let glassType = NSClassFromString("NSGlassEffectView") as? NSView.Type {
+            let glass = glassType.init(frame: NSRect(x: 0, y: 0, width: onboardingWidth, height: 300))
+            if glass.responds(to: NSSelectorFromString("setCornerRadius:")) {
+                glass.setValue(20, forKey: "cornerRadius")
+            }
+            glassSurface = glass
+        } else {
+            let effect = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: onboardingWidth, height: 300))
+            effect.material = .hudWindow
+            effect.blendingMode = .behindWindow
+            effect.state = .active
+            glassSurface = effect
+        }
+        glassSurface.wantsLayer = true
+        glassSurface.layer?.cornerRadius = 20
+        glassSurface.layer?.masksToBounds = true
+        glassSurface.layer?.borderWidth = 1
+        glassSurface.layer?.borderColor = NSColor.white.withAlphaComponent(0.18).cgColor
+        window.contentView = glassSurface
+
+        let header = NSView()
+        header.translatesAutoresizingMaskIntoConstraints = false
+        let appIcon = NSImageView()
+        appIcon.translatesAutoresizingMaskIntoConstraints = false
+        appIcon.image = NSApp.applicationIconImage
+        appIcon.imageScaling = .scaleProportionallyUpOrDown
+        header.addSubview(appIcon)
+
+        let badge = AccessibilityOnboardingBadgeView()
+        badge.translatesAutoresizingMaskIntoConstraints = false
+        badge.wantsLayer = true
+        badge.layer?.cornerRadius = 11
+        badge.layer?.masksToBounds = true
+        header.addSubview(badge)
+
+        let accessibilitySymbol = NSImageView()
+        accessibilitySymbol.translatesAutoresizingMaskIntoConstraints = false
+        let symbol = NSImage(systemSymbolName: "accessibility",
+                             accessibilityDescription: tr("Accessibility Access"))
+            ?? NSImage(systemSymbolName: "hand.raised.fill",
+                       accessibilityDescription: tr("Accessibility Access"))
+        accessibilitySymbol.image = symbol?.withSymbolConfiguration(
+            NSImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
+        )
+        accessibilitySymbol.contentTintColor = .white
+        badge.addSubview(accessibilitySymbol)
+
+        let title = NSTextField(labelWithString: tr("Accessibility onboarding title"))
+        title.font = .systemFont(ofSize: 17, weight: .semibold)
+        title.alignment = .center
+        title.maximumNumberOfLines = 0
+        title.preferredMaxLayoutWidth = onboardingWidth - 56
+        title.cell?.wraps = true
+        title.cell?.isScrollable = false
+
+        let message = NSTextField(wrappingLabelWithString: tr("Accessibility onboarding message"))
+        message.font = .systemFont(ofSize: 13)
+        message.textColor = .secondaryLabelColor
+        message.alignment = .center
+        message.maximumNumberOfLines = 0
+        message.preferredMaxLayoutWidth = 310
+        message.setContentCompressionResistancePriority(.required, for: .vertical)
+
+        let continueButton = NSButton(title: tr("Continue Without"),
+                                      target: self,
+                                      action: #selector(continueWithoutAccessibility))
+        continueButton.bezelStyle = .rounded
+        continueButton.controlSize = .large
+        continueButton.keyEquivalent = "\u{1b}"
+
+        let allowButton = NSButton(title: tr("Allow Accessibility Access"),
+                                   target: self,
+                                   action: #selector(authorizeAccessibilityFromOnboarding))
+        allowButton.bezelStyle = .rounded
+        allowButton.bezelColor = .controlAccentColor
+        allowButton.contentTintColor = .white
+        allowButton.controlSize = .large
+        allowButton.keyEquivalent = "\r"
+
+        let actions = NSStackView(views: [continueButton, allowButton])
+        actions.orientation = .horizontal
+        actions.alignment = .centerY
+        actions.distribution = .fill
+        actions.spacing = 10
+
+        let stack = NSStackView(views: [header, title, message, actions])
+        stack.orientation = .vertical
+        stack.alignment = .centerX
+        stack.distribution = .fill
+        stack.spacing = 0
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        stack.setCustomSpacing(14, after: header)
+        stack.setCustomSpacing(10, after: title)
+        stack.setCustomSpacing(22, after: message)
+
+        glassSurface.addSubview(stack)
+        NSLayoutConstraint.activate([
+            header.widthAnchor.constraint(equalToConstant: 64),
+            header.heightAnchor.constraint(equalToConstant: 64),
+            appIcon.widthAnchor.constraint(equalToConstant: 64),
+            appIcon.heightAnchor.constraint(equalToConstant: 64),
+            appIcon.centerXAnchor.constraint(equalTo: header.centerXAnchor),
+            appIcon.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+            badge.widthAnchor.constraint(equalToConstant: 22),
+            badge.heightAnchor.constraint(equalToConstant: 22),
+            badge.trailingAnchor.constraint(equalTo: header.trailingAnchor),
+            badge.bottomAnchor.constraint(equalTo: header.bottomAnchor),
+            accessibilitySymbol.widthAnchor.constraint(equalToConstant: 14),
+            accessibilitySymbol.heightAnchor.constraint(equalToConstant: 14),
+            accessibilitySymbol.centerXAnchor.constraint(equalTo: badge.centerXAnchor),
+            accessibilitySymbol.centerYAnchor.constraint(equalTo: badge.centerYAnchor),
+            title.widthAnchor.constraint(lessThanOrEqualToConstant: onboardingWidth - 56),
+            message.widthAnchor.constraint(lessThanOrEqualToConstant: 310),
+            actions.widthAnchor.constraint(lessThanOrEqualToConstant: onboardingWidth - 56),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: glassSurface.leadingAnchor, constant: 28),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: glassSurface.trailingAnchor, constant: -28),
+            stack.topAnchor.constraint(equalTo: glassSurface.topAnchor, constant: 24),
+            stack.bottomAnchor.constraint(equalTo: glassSurface.bottomAnchor, constant: -24),
+            stack.centerXAnchor.constraint(equalTo: glassSurface.centerXAnchor)
+        ])
+
+        glassSurface.layoutSubtreeIfNeeded()
+        window.setContentSize(NSSize(width: onboardingWidth, height: stack.fittingSize.height + 48))
+        window.center()
+        accessibilityOnboardingWindow = window
+        DispatchQueue.main.async { [weak self, weak window] in
+            guard let self,
+                  let window,
+                  self.accessibilityOnboardingWindow === window else {
+                return
+            }
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+        }
+    }
+
+    @objc private func authorizeAccessibilityFromOnboarding() {
+        completeInitialAccessibilityOnboarding()
+        requestAccessibilityPermission()
+    }
+
+    @objc private func continueWithoutAccessibility() {
+        completeInitialAccessibilityOnboarding()
+    }
+
+    private func completeInitialAccessibilityOnboarding() {
+        UserDefaults.standard.set(true, forKey: accessibilityOnboardingDefaultsKey)
+        accessibilityOnboardingWindow?.close()
+        accessibilityOnboardingWindow = nil
+    }
+
+    @objc private func requestAccessibilityPermissionFromMenu() {
+        requestAccessibilityPermission()
+    }
+
+    private func requestAccessibilityPermission() {
+        let promptKey = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+        _ = AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary)
+
+        if let settingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"),
+           !NSWorkspace.shared.open(settingsURL) {
+            NSLog("DockLauncher: could not open Accessibility settings")
+        }
+        monitorAccessibilityPermission()
+    }
+
+    private func monitorAccessibilityPermission() {
+        accessibilityPermissionTimer?.invalidate()
+        if AXIsProcessTrusted() {
+            accessibilityPermissionDidBecomeTrusted()
+            return
+        }
+
+        var remainingChecks = 60
+        accessibilityPermissionTimer = Timer.scheduledTimer(withTimeInterval: 1,
+                                                             repeats: true) { [weak self] timer in
+            guard let self else {
+                timer.invalidate()
+                return
+            }
+            if AXIsProcessTrusted() {
+                timer.invalidate()
+                self.accessibilityPermissionTimer = nil
+                self.accessibilityPermissionDidBecomeTrusted()
+                return
+            }
+            remainingChecks -= 1
+            if remainingChecks == 0 {
+                timer.invalidate()
+                self.accessibilityPermissionTimer = nil
+            }
+        }
+    }
+
+    private func accessibilityPermissionDidBecomeTrusted() {
+        accessibilityPermissionTimer?.invalidate()
+        accessibilityPermissionTimer = nil
+        registerHotKeys()
+        refreshSnapDividerState()
+        buildSettingsMenu()
+    }
+
     func dockStateDidChange() {
+        refreshSnapDividerState()
         if settingsWindow?.isVisible == true {
             refreshPreferences()
         }
@@ -125,25 +422,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
     }
 
     deinit {
-        settingsBackupWorkItem?.cancel()
-        NotificationCenter.default.removeObserver(self,
-                                                  name: UserDefaults.didChangeNotification,
-                                                  object: UserDefaults.standard)
-        unregisterHotKeys()
-        stopSnapDividerTracking()
-        dockMonitor?.stop()
-        cancelPeek()
-        if let eventHandlerRef = eventHandlerRef {
-            RemoveEventHandler(eventHandlerRef)
-        }
-        if let monitor = globalFlagsMonitor { NSEvent.removeMonitor(monitor) }
-        if let monitor = localFlagsMonitor { NSEvent.removeMonitor(monitor) }
+        cleanupRuntimeResources()
     }
 
     // MARK: - Barre des menus (même menu pour tous les types de clic)
 
     func setupStatusItem() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        if statusItem == nil {
+            statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+            settingsMenu.delegate = self
+            statusItem.menu = settingsMenu
+        }
 
         if let button = statusItem.button {
             if let icon = NSImage(named: "MenuBarIcon") {
@@ -154,23 +443,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
             }
         }
 
-        settingsMenu.delegate = self
-        statusItem.menu = settingsMenu
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        if menu === settingsMenu {
-            buildSettingsMenu()
-        }
-    }
-
-    func menuWillOpen(_ menu: NSMenu) {
-        if menu === settingsMenu {
-            buildSettingsMenu()
-        }
+        guard menu === settingsMenu else { return }
+        buildSettingsMenu()
     }
 
     func buildSettingsMenu() {
+        guard !isBuildingSettingsMenu else { return }
+        isBuildingSettingsMenu = true
+        defer { isBuildingSettingsMenu = false }
         settingsMenu.removeAllItems()
 
         let shortcutHeader = NSMenuItem(title: tr("Keyboard shortcut"), action: nil, keyEquivalent: "")
@@ -233,6 +516,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         let preferencesItem = NSMenuItem(title: tr("Preferences…"), action: #selector(showPreferences), keyEquivalent: ",")
         preferencesItem.target = self
         settingsMenu.addItem(preferencesItem)
+
+        if !AXIsProcessTrusted() {
+            settingsMenu.addItem(NSMenuItem.separator())
+            let accessibilityItem = NSMenuItem(title: tr("Allow Accessibility…"),
+                                               action: #selector(requestAccessibilityPermissionFromMenu),
+                                               keyEquivalent: "")
+            accessibilityItem.target = self
+            settingsMenu.addItem(accessibilityItem)
+        }
 
         settingsMenu.addItem(NSMenuItem.separator())
         let quitItem = NSMenuItem(title: tr("Quit DockLauncher"), action: #selector(quitApp), keyEquivalent: "q")
