@@ -65,7 +65,7 @@
 "Move display: ⇧ + arrows" = "Trocar tela: ⇧ + setas";
 "Accessibility Access" = "Acesso à Acessibilidade";
 "Accessibility onboarding title" = "Permitir que o DockLauncher controle as janelas?";
-"Accessibility onboarding message" = "O DockLauncher usa a Acessibilidade somente para mover e redimensionar janelas com atalhos de teclado e a alça divisória. Nenhum dado é coletado.";
+"Accessibility onboarding message" = "O DockLauncher usa Acessibilidade somente para mover e redimensionar janelas com atalhos de teclado e o divisor de janelas. Nenhum dado é coletado. Dependendo das ações usadas, o macOS também pode solicitar acesso a Gestão de aplicações ou Controlo do dispositivo e acesso a dados.";
 "Allow Accessibility Access" = "Permitir acesso à Acessibilidade";
 "Continue Without" = "Continuar sem acesso";
 "Allow Accessibility…" = "Permitir Acessibilidade…";

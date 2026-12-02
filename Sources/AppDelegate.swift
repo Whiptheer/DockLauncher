@@ -450,6 +450,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSTableViewD
         buildSettingsMenu()
     }
 
+    func menuWillOpen(_ menu: NSMenu) {
+        guard menu === settingsMenu else { return }
+        buildSettingsMenu()
+    }
+
     func buildSettingsMenu() {
         guard !isBuildingSettingsMenu else { return }
         isBuildingSettingsMenu = true

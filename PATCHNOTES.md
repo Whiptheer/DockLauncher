@@ -3,11 +3,12 @@
 ## v3.6.0 — December 2, 2026
 
 ### New
-- **One-time Accessibility onboarding**: new users see a compact Liquid Glass prompt on first launch explaining why Accessibility access is required for window snapping and resizing, with a direct shortcut to System Settings. Existing users updating from an earlier version are not interrupted.
+- **One-time Accessibility onboarding**: new users see a compact Liquid Glass prompt on first launch explaining why Accessibility access is required for window snapping and resizing, and that macOS may also request App Management or Device Control & Data Access depending on the actions used. The prompt links directly to System Settings; existing users updating from an earlier version are not interrupted.
 - **Multi-column Snap Divider**: support 3 or more windows side by side with independent divider pills per junction, scoped strictly to each adjacent pair so neighboring columns stay untouched.
 
 ### Improved
 - **Liquid Glass Snap Divider**: redesigned the divider pill with higher contrast in dark and light appearances, a wider click target to prevent pass-through clicks, reliable focus persistence across left and right windows, and automatic snap-to-join when dragging windows separated by a gap.
+- The manual Accessibility authorization option is automatically hidden from the menu bar menu once access is granted.
 
 ## v3.5.0 — November 29, 2026
 
@@ -61,7 +62,7 @@
 - Activating a running app with no windows sends the standard reopen event, then uses a targeted Command+N fallback if the app still has no window.
 
 ### Changed
-- macOS Automation consent may be requested to reopen a running app with no windows; Accessibility access is required for window snapping and display movement.
+- Depending on the actions used, macOS may request App Management or Device Control & Data Access; Accessibility access is required for window snapping and display movement.
 - User preferences are backed up in `~/Library/Application Support/DockLauncher/UserPreferences.plist` and restored only when their UserDefaults values are missing.
 - Window snapping and display movement use the selected DockLauncher modifier plus arrow keys. Add Shift to move displays, or Control when the selected modifiers already include Shift.
 - Preferences now has independent switches for app shortcuts, windowless-app reopening, window snapping, display movement, the hold-to-peek menu, Option-click to quit, and Finder-specific behavior.
@@ -90,7 +91,7 @@
 - When no Finder window exists, LaunchServices opens `FileManager.default.homeDirectoryForCurrentUser` through the Finder.
 
 ### Removed
-- No Accessibility, Screen Recording, Input Monitoring, AppleScript or Automation permission is requested.
+- In v2.0, no Accessibility, Screen Recording, Input Monitoring, AppleScript or Automation permission was requested.
 - No `kCGWindowName`, Accessibility API, event-tap, AppleScript or ScriptingBridge code is used.
 
 ### Requirements

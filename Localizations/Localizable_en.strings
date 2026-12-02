@@ -65,7 +65,7 @@
 "Move display: ⇧ + arrows" = "Move display: ⇧ + arrows";
 "Accessibility Access" = "Accessibility Access";
 "Accessibility onboarding title" = "Allow DockLauncher to control windows?";
-"Accessibility onboarding message" = "DockLauncher uses Accessibility only to move and resize windows with keyboard shortcuts and the divider handle. No data is collected.";
+"Accessibility onboarding message" = "DockLauncher uses Accessibility only to move and resize windows with keyboard shortcuts and the snap divider. No data is collected. Depending on the actions you use, macOS may also ask for App Management or Device Control and Data Access.";
 "Allow Accessibility Access" = "Allow Accessibility Access";
 "Continue Without" = "Continue Without";
 "Allow Accessibility…" = "Allow Accessibility…";

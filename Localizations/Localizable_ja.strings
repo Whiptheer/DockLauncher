@@ -65,7 +65,7 @@
 "Move display: ⇧ + arrows" = "画面移動：⇧ + 矢印";
 "Accessibility Access" = "アクセシビリティアクセス";
 "Accessibility onboarding title" = "DockLauncherによるウィンドウ操作を許可しますか？";
-"Accessibility onboarding message" = "DockLauncherは、キーボードショートカットと仕切りハンドルでウィンドウを移動・サイズ変更する目的に限り、アクセシビリティを使用します。データは収集しません。";
+"Accessibility onboarding message" = "DockLauncherは、キーボードショートカットとスナップの仕切りでウィンドウを移動・サイズ変更する目的に限り、アクセシビリティを使用します。データは収集しません。使用する操作によっては、macOSが「アプリ管理」または「デバイスの制御とデータへのアクセス」の許可も求めることがあります。";
 "Allow Accessibility Access" = "アクセシビリティを許可";
 "Continue Without" = "許可せずに続ける";
 "Allow Accessibility…" = "アクセシビリティを許可…";
