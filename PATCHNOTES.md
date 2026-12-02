@@ -1,5 +1,14 @@
 # Patch notes
 
+## v3.6.0 — December 2, 2026
+
+### New
+- **One-time Accessibility onboarding**: new users see a compact Liquid Glass prompt on first launch explaining why Accessibility access is required for window snapping and resizing, with a direct shortcut to System Settings. Existing users updating from an earlier version are not interrupted.
+- **Multi-column Snap Divider**: support 3 or more windows side by side with independent divider pills per junction, scoped strictly to each adjacent pair so neighboring columns stay untouched.
+
+### Improved
+- **Liquid Glass Snap Divider**: redesigned the divider pill with higher contrast in dark and light appearances, a wider click target to prevent pass-through clicks, reliable focus persistence across left and right windows, and automatic snap-to-join when dragging windows separated by a gap.
+
 ## v3.5.0 — November 29, 2026
 
 ### New

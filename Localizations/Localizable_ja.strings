@@ -60,5 +60,12 @@
 "The selected file contains no DockLauncher preferences." = "選択したファイルに DockLauncher の設定がありません。";
 "Could not update preferences" = "設定を更新できませんでした";
 "Snap: ← → ↑ ↓" = "スナップ：← → ↑ ↓";
+"Resize snapped windows" = "スナップしたウィンドウをサイズ変更";
 "Center: C" = "中央：C";
 "Move display: ⇧ + arrows" = "画面移動：⇧ + 矢印";
+"Accessibility Access" = "アクセシビリティアクセス";
+"Accessibility onboarding title" = "DockLauncherによるウィンドウ操作を許可しますか？";
+"Accessibility onboarding message" = "DockLauncherは、キーボードショートカットと仕切りハンドルでウィンドウを移動・サイズ変更する目的に限り、アクセシビリティを使用します。データは収集しません。";
+"Allow Accessibility Access" = "アクセシビリティを許可";
+"Continue Without" = "許可せずに続ける";
+"Allow Accessibility…" = "アクセシビリティを許可…";

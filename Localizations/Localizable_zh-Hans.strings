@@ -60,5 +60,12 @@
 "The selected file contains no DockLauncher preferences." = "所选文件不包含 DockLauncher 偏好设置。";
 "Could not update preferences" = "无法更新偏好设置";
 "Snap: ← → ↑ ↓" = "贴靠：← → ↑ ↓";
+"Resize snapped windows" = "调整贴靠窗口大小";
 "Center: C" = "居中：C";
 "Move display: ⇧ + arrows" = "切换显示器：⇧ + 方向键";
+"Accessibility Access" = "辅助功能权限";
+"Accessibility onboarding title" = "允许 DockLauncher 管理窗口吗？";
+"Accessibility onboarding message" = "DockLauncher 仅使用辅助功能权限通过键盘快捷键和分隔手柄移动及调整窗口大小，不会收集任何数据。";
+"Allow Accessibility Access" = "允许辅助功能访问";
+"Continue Without" = "暂不允许，继续使用";
+"Allow Accessibility…" = "允许辅助功能访问…";
