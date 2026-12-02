@@ -7,7 +7,7 @@
   <a href="https://github.com/sponsors/Whiptheer"><img src="https://img.shields.io/badge/Sponsor-♥-ea4aaa?style=flat" alt="Sponsor on GitHub"></a>
 </div>
 
-DockLauncher brings your Dock apps to your keyboard. Press **⌘⌥1–9** or **⌘⌥0** to activate an app. Hold the modifiers to open a floating app HUD, or use the arrow keys to arrange windows. Requires macOS 11 or later.
+DockLauncher brings your Dock apps to your keyboard. Press <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>1–9</kbd> or <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>0</kbd> to activate an app. Hold the modifiers to open a floating app HUD, or use the arrow keys to arrange windows. Requires macOS 11 or later.
 
 ## Features
 
@@ -33,16 +33,16 @@ DockLauncher brings your Dock apps to your keyboard. Press **⌘⌥1–9** or **
 
 | Shortcut (default) | Action |
 |---|---|
-| **⌘⌥1–9**, **⌘⌥0** | Activate the app in that slot |
-| **Hold ⌘⌥** | Open the floating app HUD |
-| **⌘⌥← / →** | Snap the active window left or right |
-| **⌘⌥↑ / ↓** | Maximize, restore, or move between half and quarter layouts |
-| **⌘⌥C** | Center the active window |
+| <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>1–9</kbd>, <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>0</kbd> | Activate the app in that slot |
+| Hold <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> | Open the floating app HUD |
+| <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Snap the active window left or right |
+| <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Maximize, restore, or move between half and quarter layouts |
+| <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>C</kbd> | Center the active window |
 
 - Drag a Snap Divider pill to resize the two adjacent windows; the divider stays scoped to that pair.
-- Add **Shift** to move a window to an adjacent display. If Shift is already a configured modifier, use **Control** instead.
-- While the HUD is open, select an app with its number shortcut or click an icon while holding **⌘ + Option**.
-- Use **Option-click** on a running app in the menu bar list to quit it.
+- Add <kbd>⇧ Shift</kbd> to the configured modifiers to move a window to an adjacent display. If Shift is already a configured modifier, use <kbd>⌃ Control</kbd> instead.
+- While the HUD is open, select an app with its number shortcut or click an icon while holding <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd>.
+- Use <kbd>⌥ Option</kbd>-click on a running app in the menu bar list to quit it.
 - Configure the modifier combination and feature switches in Preferences.
 
 ## Installation
@@ -59,7 +59,7 @@ Update with `brew upgrade --cask docklauncher`.
 
 ### GitHub Releases
 
-Download the latest `DockLauncher-v*.zip` from [Releases](https://github.com/Whiptheer/DockLauncher/releases), extract `DockLauncher.app` to `/Applications`, then launch that copy. The app is ad-hoc signed; if macOS blocks it, Control-click the app, choose **Open**, and confirm. Grant Accessibility access when prompted to use window controls.
+Download the latest `DockLauncher-v*.zip` from [Releases](https://github.com/Whiptheer/DockLauncher/releases), extract `DockLauncher.app` to `/Applications`, then launch that copy. The app is ad-hoc signed; if macOS blocks it, <kbd>⌃ Control</kbd>-click the app, choose **Open**, and confirm. Grant Accessibility access when prompted to use window controls.
 
 ### Build from source
 
