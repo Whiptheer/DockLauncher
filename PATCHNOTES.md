@@ -1,5 +1,10 @@
 # Patch notes
 
+## v3.6.1 — December 2, 2026
+
+### Improved
+- Accessibility onboarding now uses the exact localized App Management and Device Control & Data Access labels shown in macOS. The manual Accessibility authorization option also disappears from the menu bar menu once access is granted.
+
 ## v3.6.0 — December 2, 2026
 
 ### New
