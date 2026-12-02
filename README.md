@@ -39,6 +39,9 @@ DockLauncher brings your Dock apps to your keyboard. Press <kbd>⌘ Cmd</kbd> + 
 | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> | Maximize, restore, or move between half and quarter layouts |
 | <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> + <kbd>C</kbd> | Center the active window |
 
+> [!TIP]
+> If you frequently snap windows or move them between displays—especially across multiple monitors—disable **Enable hold-to-peek app menu** in **Preferences > Features**. The HUD uses the same <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd> modifiers, so holding them while chaining window actions can open the floating HUD unexpectedly.
+
 - Drag a Snap Divider pill to resize the two adjacent windows; the divider stays scoped to that pair.
 - Add <kbd>⇧ Shift</kbd> to the configured modifiers to move a window to an adjacent display. If Shift is already a configured modifier, use <kbd>⌃ Control</kbd> instead.
 - While the HUD is open, select an app with its number shortcut or click an icon while holding <kbd>⌘ Cmd</kbd> + <kbd>⌥ Option</kbd>.
