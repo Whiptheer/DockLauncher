@@ -21,7 +21,7 @@ DockLauncher brings your Dock apps to your keyboard. Press **⌘⌥1–9** or **
 
 - Snap windows to halves or quarters, maximize or restore them, and move windows between displays.
 - Drag a divider pill to resize adjacent snapped windows. Each junction is independent, including layouts with three or more windows.
-- Center the active window with a shortcut, and preserve the gap between windows when starting a divider drag.
+- Center the active window with a shortcut; dragging a divider automatically snaps windows together when they are separated by a gap.
 
 ### Preferences & Localization
 
@@ -84,12 +84,14 @@ rm -rf "$HOME/Library/Application Support/DockLauncher"
 
 ## Privacy
 
-DockLauncher uses Accessibility only for window management and does not collect data, capture keystrokes, or make automatic network requests. macOS may also request Automation consent to reopen a running app without windows.
+DockLauncher uses Accessibility only for window management and does not collect data, capture keystrokes, or make automatic network requests. Depending on the actions you use, macOS may also request **App Management** or **Device Control & Data Access** when inspecting or reopening apps.
 
 ## Repository contents
 
 | File | Purpose |
 |---|---|
+| `.github/FUNDING.yml` | GitHub Sponsors profile |
+| `.github/workflows/pages.yml`, `.github/workflows/release.yml` | Website and release workflows |
 | `Sources/main.swift` | Application entry point |
 | `Sources/AppDelegate.swift` | App lifecycle, menu bar, and Accessibility onboarding |
 | `Sources/DockMonitor.swift` | Dock monitoring and app ordering |
@@ -101,10 +103,14 @@ DockLauncher uses Accessibility only for window management and does not collect 
 | `Sources/PreferencesStore.swift` | Settings persistence and backup |
 | `Sources/Localization.swift` | Localization and feature types |
 | `Localizations/Localizable_*.strings` | Eight supported languages |
-| `.github/FUNDING.yml` | GitHub Sponsors profile |
+| `AppIcon.icns`, `AppIcon.iconset/*` | Application icon assets |
+| `MenuBarIcon.png`, `MenuBarIcon@2x.png` | Menu bar icon assets |
+| `docs/index.html`, `docs/styles.css`, `docs/{language,motion,theme}.js` | Project website |
+| `docs/assets/*` | Website icons and social preview images |
+| `DockLauncher.app.zip` | Packaged application archive |
 | `Info.plist` | App metadata and version |
 | `build.sh` | Universal build and ad-hoc signing |
-| `PATCHNOTES.md` | Version history |
+| `README.md`, `PATCHNOTES.md` | Project guide and version history |
 
 ## Support
 

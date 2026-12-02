@@ -65,7 +65,7 @@
 "Move display: ⇧ + arrows" = "Changer d’écran : ⇧ + flèches";
 "Accessibility Access" = "Accès à l’accessibilité";
 "Accessibility onboarding title" = "Autoriser DockLauncher à gérer les fenêtres ?";
-"Accessibility onboarding message" = "DockLauncher utilise l’accessibilité uniquement pour déplacer et redimensionner les fenêtres avec les raccourcis clavier et la poignée de séparation. Aucune donnée n’est collectée.";
+"Accessibility onboarding message" = "DockLauncher utilise l’accessibilité uniquement pour déplacer et redimensionner les fenêtres avec les raccourcis clavier et la poignée de séparation. Aucune donnée n’est collectée. Selon les actions utilisées, macOS peut aussi demander l’accès à Gestion des apps ou à Contrôle de l’appareil et accès aux données.";
 "Allow Accessibility Access" = "Autoriser l’accès";
 "Continue Without" = "Continuer sans";
 "Allow Accessibility…" = "Autoriser l’accessibilité…";

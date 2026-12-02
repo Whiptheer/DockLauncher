@@ -65,7 +65,7 @@
 "Move display: ⇧ + arrows" = "切换显示器：⇧ + 方向键";
 "Accessibility Access" = "辅助功能权限";
 "Accessibility onboarding title" = "允许 DockLauncher 管理窗口吗？";
-"Accessibility onboarding message" = "DockLauncher 仅使用辅助功能权限通过键盘快捷键和分隔手柄移动及调整窗口大小，不会收集任何数据。";
+"Accessibility onboarding message" = "DockLauncher 仅使用辅助功能权限通过键盘快捷键和窗口分隔条移动及调整窗口大小，不会收集任何数据。根据你使用的操作，macOS 也可能请求“App管理”或“设备控制和数据访问”权限。";
 "Allow Accessibility Access" = "允许辅助功能访问";
 "Continue Without" = "暂不允许，继续使用";
 "Allow Accessibility…" = "允许辅助功能访问…";
